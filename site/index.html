@@ -831,7 +831,10 @@ const play=async()=>{
  await wait(600);if(id!==run)return;
  const d=await botSay('Reminder: table for 4 at Pandan & Co., Sat 2pm.\nReply 1 to confirm or 2 to cancel.',id,'remind');if(!d)return;
  await wait(900);if(id!==run)return;
- add('Your turn. Ask anything, or tap a question below.','note');playing=false;
+ add('Your turn. Ask anything, or tap a question below.','note');
+ if(reduce){playing=false;return}
+ await wait(5000);if(id!==run)return;
+ play();
 };
 const stop=()=>{if(playing){playing=false;run++;q.value='';book=null;aiHist=[];status.textContent='Sample café · online';msgs.querySelectorAll('.typing').forEach(n=>n.remove())}};
 ['Are you open on Monday?','Do you have oat milk?','Is it halal?','Book a table','Birthday cake?','Can I bring my dog?'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{stop();ask(t,run,true)});chips.appendChild(b)});
@@ -923,8 +926,7 @@ const showDish=i=>{const m=MENU[i];
  $('dWo').textContent=m.w;$('dWo').hidden=!m.w;openD(dish)};
 $('menuGrid').addEventListener('click',e=>{const b=e.target.closest('.dish');if(b)showDish(+b.dataset.i)});
 $('cmenu').innerHTML=MENU.map((m,i)=>'<button type="button" class="mrow" data-i="'+i+'" aria-label="'+m.n+', '+cash(m.p)+'"><span class="pic">'+pic(m.k)+'</span><span><b>'+m.n+'</b><span class="icons">'+m.a.map(a=>icon(a)).join('')+'</span></span><span class="pr">'+cash(m.p)+'</span></button>').join('');
-$('cmenu').addEventListener('click',e=>{const b=e.target.closest('.mrow');if(b)showDish(+b.dataset.i)});
-$('csite').addEventListener('pointerdown',e=>{if(!e.target.closest('#fab'))stop()});
+$('cmenu').addEventListener('click',e=>{const b=e.target.closest('.mrow');if(b){stop();showDish(+b.dataset.i)}});
 $('fab').addEventListener('click',()=>{stop();openChat();if(!msgs.children.length)add("Hi! I'm the Pandan & Co. assistant. Ask me about our menu, hours, bookings or cakes.",'bot');setTimeout(()=>{try{q.focus({preventScroll:true})}catch(e){}},450)});
 $('chatClose').addEventListener('click',()=>{stop();closeChat()});
 /* onboarding */
@@ -1087,7 +1089,8 @@ window.addEventListener('hashchange',route);
 const roT=new ResizeObserver(()=>moveInd());roT.observe(tabsEl);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
 route();
-play();
+{const ph=document.querySelector('[aria-label="Sample café website with a chat assistant"]');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play()}},{threshold:.35});io.observe(ph)}else play()}
 }
 </script>
 </body>
