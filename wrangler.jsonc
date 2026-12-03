@@ -1,0 +1,8 @@
+{
+  // Cloudflare deploy settings: serve the website in ./site as static files.
+  "name": "hxe-ai",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site"
+  }
+}

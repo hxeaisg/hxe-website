@@ -1,0 +1,11 @@
+{
+  "name": "hxe-website",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^6.1.2"
+  }
+}
