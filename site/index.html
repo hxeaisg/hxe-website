@@ -331,9 +331,36 @@ footer{flex:none}
 @keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(max-width:1020px){.tabs{order:3;flex-basis:100%;margin:4px 0 0}nav .wrap{justify-content:space-between}}
 @media(max-width:420px){.nbtn .btn{padding:0 14px}.nbtn{gap:8px}}
+.site{position:absolute;inset:0;display:flex;flex-direction:column;background:#fbfaf7;color:#1d1d1b}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px;background:#fff;border-bottom:1px solid #ececec}
+.sh b{font-size:17px;letter-spacing:-.02em}
+.sh span{font-size:12.5px;color:#5c5c5c;white-space:nowrap}
+.sbody{flex:1;overflow-y:auto;padding-bottom:90px;scrollbar-width:none}
+.sbody::-webkit-scrollbar{display:none}
+.shero{margin:12px;border-radius:16px;background:#2f5e46;color:#fff;padding:18px 16px;display:grid;gap:4px}
+.shero b{font-size:20px;letter-spacing:-.02em;line-height:1.15}
+.shero span{font-size:13px;opacity:.85}
+.slabel{margin:6px 16px 4px;font-size:13px;color:#5c5c5c}
+.mrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 16px;border:0;border-bottom:1px solid #eeeae2;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mrow:hover{background:#f3f0e9}
+.mrow .pic{width:64px;height:48px;border-radius:10px;overflow:hidden;display:block}
+.mrow .pic svg{width:100%;height:100%;display:block}
+.mrow b{display:block;font-size:14px;font-weight:600;line-height:1.3;margin-bottom:5px}
+.mrow .icons{gap:4px}
+.mrow .alg{width:20px;height:20px;border-width:1px}
+.mrow .alg svg{width:12px;height:12px}
+.mrow .pr{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fab{position:absolute;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;border:0;background:#0a0a0a;color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.28);cursor:pointer;z-index:2;transition:transform .15s}
+.fab.press{transform:scale(.86)}
+.fdot{position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:#ef476f;border:2px solid #fff}
+.fabtip{position:absolute;right:84px;bottom:30px;background:#0a0a0a;color:#fff;font-size:12.5px;padding:7px 11px;border-radius:12px;white-space:nowrap;z-index:2;animation:pop .3s ease-out}
+.fabtip[hidden]{display:none}
+.chatp{position:absolute;inset:0;display:flex;flex-direction:column;background:#f4f4f4;transform:translateY(104%);transition:transform .42s cubic-bezier(.3,.7,.2,1);z-index:3}
+.chatp.open{transform:none}
+.xc{width:36px;height:36px;margin-left:6px;border-radius:50%;border:1px solid #d9d9d9;background:#fff;color:#0a0a0a;display:grid;place-items:center;cursor:pointer;flex:none}
 .m{animation:pop .25s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.exsw .th{transition:none}.pg:not([hidden]){animation:none}.tabs .ind{transition:none}html{scroll-behavior:auto}.m,.typing i,.tap{animation:none}.per .thumb,.pie svg circle,.tap{transition:none}}
+@media(prefers-reduced-motion:reduce){.chatp,.fab{transition:none}.fabtip{animation:none}.exsw .th{transition:none}.pg:not([hidden]){animation:none}.tabs .ind{transition:none}html{scroll-behavior:auto}.m,.typing i,.tap{animation:none}.per .thumb,.pie svg circle,.tap{transition:none}}
 </style>
 </head>
 <body>
@@ -355,15 +382,28 @@ footer{flex:none}
       <div class="ctas hbtns"><button type="button" class="btn" data-jump="sec-how">How it works <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><button type="button" class="btn ghost" data-jump="sec-who">Who it's for <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
     </div>
     <div class="dev">
-      <p class="cap">Customer end</p>
-      <div class="phone" aria-label="Live demo chat with a sample café">
+      <p class="cap">Customer end · a café website we build</p>
+      <div class="phone" aria-label="Sample café website with a chat assistant">
         <div class="screen">
-          <div class="bar"><div class="av">P&amp;</div><div style="flex:1"><b>Pandan &amp; Co.</b><small id="status">Sample café · online</small></div><button type="button" id="replay" class="rp" aria-label="Replay the demo">Replay</button></div>
+          <div class="site" id="csite">
+            <div class="sh"><b>Pandan &amp; Co.</b><span>Menu · Book · Visit</span></div>
+            <div class="sbody" id="sbody">
+              <div class="shero"><b>Coffee, kaya and cakes</b><span>Tue–Sun · 8am–6pm · 12 Sample Street</span></div>
+              <p class="slabel">Menu · tap a dish for allergens</p>
+              <div id="cmenu"></div>
+            </div>
+            <span class="fabtip" id="fabTip">Questions? Ask us</span>
+            <button type="button" class="fab" id="fab" aria-label="Open chat"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="fdot"></span></button>
+          </div>
+          <div class="chatp" id="chatp" aria-hidden="true">
+          <div class="bar"><div class="av">P&amp;</div><div style="flex:1"><b>Pandan &amp; Co.</b><small id="status">Sample café · online</small></div><button type="button" id="replay" class="rp" aria-label="Replay the demo">Replay</button><button type="button" id="chatClose" class="xc" aria-label="Close chat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
           <div class="msgs" id="msgs" aria-live="polite"></div>
           <div class="chips" id="chips"></div>
           <form class="send" id="send"><label for="q" style="position:absolute;left:-9999px">Message</label><input id="q" autocomplete="off" placeholder="Ask about the menu, hours, bookings…"><button aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 20 21 12 3 4v6l12 2-12 2z" fill="currentColor"/></svg></button></form>
+          </div>
         </div>
       </div>
+
     </div>
     <div class="dev">
       <p class="cap">Owner's end</p>
@@ -769,9 +809,20 @@ const ask=async(t,id,user)=>{add(t,'me');
  if(user&&aiState!=='off'&&await aiAsk(t,id))return;
  const r=reply(t);render();if(r)await botSay(r,id)};
 const typeIn=async(t,id)=>{for(const ch of t){if(id!==run)return false;q.value+=ch;await wait(45)}await wait(250);if(id!==run)return false;q.value='';return true};
+const chatp=$('chatp');
+const openChat=()=>{chatp.classList.add('open');chatp.removeAttribute('aria-hidden');$('fabTip').hidden=true};
+const closeChat=()=>{chatp.classList.remove('open');chatp.setAttribute('aria-hidden','true');$('fabTip').hidden=false};
 const script=['Hi! Are you open on Monday?','Do you have oat milk?','Can I book a table for Saturday?','4','Sat 2pm'];
 const play=async()=>{
  const id=++run;playing=true;aiHist=[];stats={a:0,s:0,b:0,topics:{}};book=null;msgs.textContent='';q.value='';render();
+ closeChat();const sb=$('sbody');sb.scrollTop=0;
+ await wait(1600);if(id!==run)return;
+ try{sb.scrollTo({top:220,behavior:reduce?'auto':'smooth'})}catch(e){sb.scrollTop=220}
+ await wait(1500);if(id!==run)return;
+ try{sb.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}catch(e){sb.scrollTop=0}
+ await wait(900);if(id!==run)return;
+ const fab=$('fab');fab.classList.add('press');await wait(220);fab.classList.remove('press');if(id!==run)return;
+ openChat();await wait(500);if(id!==run)return;
  add('Demo: a customer chatting with a sample café','note');
  await wait(500);if(id!==run)return;
  for(const t of script){if(!(await typeIn(t,id)))return;await ask(t,id);if(id!==run)return;await wait(700)}
@@ -866,10 +917,16 @@ const closeD=d=>{try{d.close()}catch(e){d.removeAttribute('open')}};
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeD(b.closest('dialog'))));
 const dish=$('dish');
 dish.addEventListener('click',e=>{if(e.target===dish)closeD(dish)});
-$('menuGrid').addEventListener('click',e=>{const b=e.target.closest('.dish');if(!b)return;const m=MENU[+b.dataset.i];
+const showDish=i=>{const m=MENU[i];
  $('dPic').innerHTML=pic(m.k);$('dName').textContent=m.n;$('dPrice').textContent=cash(m.p);$('dDesc').textContent=m.d;
  $('dAl').innerHTML=m.a.map(a=>'<li>'+icon(a,false)+'<span>Contains '+ALG[a][0].toLowerCase()+'</span></li>').join('');
- $('dWo').textContent=m.w;$('dWo').hidden=!m.w;openD(dish)});
+ $('dWo').textContent=m.w;$('dWo').hidden=!m.w;openD(dish)};
+$('menuGrid').addEventListener('click',e=>{const b=e.target.closest('.dish');if(b)showDish(+b.dataset.i)});
+$('cmenu').innerHTML=MENU.map((m,i)=>'<button type="button" class="mrow" data-i="'+i+'" aria-label="'+m.n+', '+cash(m.p)+'"><span class="pic">'+pic(m.k)+'</span><span><b>'+m.n+'</b><span class="icons">'+m.a.map(a=>icon(a)).join('')+'</span></span><span class="pr">'+cash(m.p)+'</span></button>').join('');
+$('cmenu').addEventListener('click',e=>{const b=e.target.closest('.mrow');if(b)showDish(+b.dataset.i)});
+$('csite').addEventListener('pointerdown',e=>{if(!e.target.closest('#fab'))stop()});
+$('fab').addEventListener('click',()=>{stop();openChat();if(!msgs.children.length)add("Hi! I'm the Pandan & Co. assistant. Ask me about our menu, hours, bookings or cakes.",'bot');setTimeout(()=>{try{q.focus({preventScroll:true})}catch(e){}},450)});
+$('chatClose').addEventListener('click',()=>{stop();closeChat()});
 /* onboarding */
 const onb=$('onb'),oform=$('onbForm'),steps=[...oform.querySelectorAll('fieldset')];let cur=0;
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Public holidays'];
