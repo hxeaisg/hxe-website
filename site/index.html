@@ -711,6 +711,22 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 .ssw button[aria-pressed=true] i{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
 .ssw button[aria-pressed=true]{color:#fff;font-weight:600}
 .sseg{display:flex;flex-wrap:wrap;gap:6px}
+.ssw{grid-template-columns:repeat(4,1fr)!important;row-gap:12px}
+.slrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sshuf{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid #333;background:#1a1a1a;color:#e5e5e5;font:600 12.5px Geist,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.sshuf:hover{border-color:#777;background:#222}.sshuf svg{transition:transform .5s cubic-bezier(.16,1,.3,1)}.sshuf:active svg{transform:rotate(180deg)}
+.cols{display:grid;gap:6px}
+.crow{display:grid;grid-template-columns:38px minmax(0,1fr) 112px;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:14px;background:#181818;border:1px solid #242424}
+.crow label{display:grid;gap:1px;font-size:13.5px;font-weight:600;color:#f2f2f2;cursor:pointer}
+.crow label small{font-size:11.5px;font-weight:400;color:#8f8f8f}
+.cpick{position:relative;width:38px;height:38px;border-radius:11px;overflow:hidden;border:1px solid #3a3a3a;background:var(--c,#888);transition:background-color .3s}.cpick:focus-within{outline:2px solid #fff;outline-offset:2px}
+.cpick input{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;opacity:0}
+.chex{width:100%;min-height:36px;border-radius:10px;border:1px solid #333;background:#101010;color:#e5e5e5;font:500 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;padding:0 8px;text-transform:uppercase;letter-spacing:.02em}
+.chex:focus{outline:2px solid #fff;outline-offset:1px}.chex.bad{border-color:#c0392b}
+.cwarn{margin:2px 0 0;font-size:12.5px;color:#f0c36a;line-height:1.45}.cwarn button{margin-left:6px;border:0;background:none;color:#fff;font:600 12.5px Geist,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.sctl{max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:thin}
+@media(max-width:1100px){.sctl{max-height:none;overflow:visible}}
+
 .sseg button{flex:1;min-height:38px;padding:0 6px;border-radius:999px;border:1px solid #333;background:transparent;color:#d4d4d4;font:inherit;font-size:13.5px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .sseg button[aria-pressed=true]{background:#fff;color:#0a0a0a;border-color:#fff;font-weight:600}
 .sctl input{width:100%;min-height:42px;padding:0 14px;border-radius:12px;border:1px solid #333;background:#0a0a0a;color:#fafafa;font:inherit;font-size:15px}
@@ -1091,12 +1107,15 @@ nav.hide{transform:translateY(-100%)}
     <div class="studio">
       <div class="sctl" aria-label="Customise the sample website">
         <div class="sg"><span class="sl" id="lTheme">Colour theme</span><div class="ssw" id="stTheme" role="group" aria-labelledby="lTheme"></div></div>
+        <div class="sg"><div class="slrow"><span class="sl" id="lCol">Your colours</span><button type="button" class="sshuf" id="stShuf"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Surprise me</button></div>
+          <div class="cols" id="stCols" role="group" aria-labelledby="lCol"></div>
+          <p class="cwarn" id="stWarn" hidden></p></div>
         <div class="sg"><span class="sl" id="lFont">Font style</span><div class="sseg" id="stFont" role="group" aria-labelledby="lFont"></div></div>
         <div class="sg"><span class="sl" id="lCorner">Corners</span><div class="sseg" id="stCorner" role="group" aria-labelledby="lCorner"></div></div>
         <div class="sg"><label class="sl" for="stBot">Chat assistant name</label><input type="text" id="stBot" maxlength="40" value="Pandan &amp; Co."></div>
         <div class="sg"><label class="sl" for="stGreet">Greeting message</label><input type="text" id="stGreet" maxlength="200" placeholder="Hi! Ask me about our menu or bookings."></div>
         <div class="sg"><span class="sl" id="lPos">Chat button</span><div class="sseg" id="stPos" role="group" aria-labelledby="lPos"></div></div>
-        <p class="snote">These are a few presets to play with. Your real site uses your own logo, photos, colours and menu.</p>
+        <p class="snote">Start from a preset, then fine-tune any colour. Your real site uses your own logo, photos, colours and menu.</p>
         <div class="sbtns"><button type="button" class="btn" data-onb>Get a website like this</button><button type="button" class="btn ghost" id="stReset">Reset</button></div>
       </div>
       <div class="bwx">
@@ -2080,20 +2099,42 @@ if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es.som
 
 /* design studio: live theming of the sample site */
 {
-const TH=[['pandan','Pandan','#2f5e46','#f7f1e6'],['kopi','Kopi','#6b4226','#f6efe8'],['ocean','Ocean','#1f5f8b','#f2f6f9'],['blossom','Blossom','#c2547a','#fbf3f5'],['midnight','Midnight','#e9c46a','#15161a']];
+const TH=[['pandan','Pandan','#2f5e46','#b7791f','#f7f1e6','#1d1d1b','#ffffff'],['kopi','Kopi','#6b4226','#c46a2b','#f6efe8','#2a1e17','#ffffff'],['ocean','Ocean','#1f5f8b','#d9644a','#f2f6f9','#14212b','#ffffff'],['blossom','Blossom','#c2547a','#3f8f7a','#fbf3f5','#2b1a20','#ffffff'],['midnight','Midnight','#e9c46a','#7fb8a4','#15161a','#f4f1ea','#1e2026'],['matcha','Matcha','#5f7f45','#c2703d','#f4f5ec','#1f2419','#ffffff'],['terracotta','Terracotta','#b5532f','#2f6e5e','#fbf3ec','#2a1a14','#ffffff'],['lavender','Lavender','#6c5ba7','#d9952e','#f6f4fb','#1f1a2e','#ffffff']];
+const CK=[['p','Primary','Buttons and header'],['s','Secondary','Prices and highlights'],['bg','Background','Page colour'],['tx','Text','Headings and words'],['cd','Cards','Menu cards and panels']];
+const palOf=k=>{const t=TH.find(x=>x[0]===k)||TH[0];return{p:t[2],s:t[3],bg:t[4],tx:t[5],cd:t[6]}};
 const FO=[['classic','Classic'],['modern','Modern'],['friendly','Friendly'],['elegant','Elegant']];
 const CO=[['sharp','Sharp'],['soft','Soft'],['round','Round']];
 const PO=[['left','Left'],['right','Right']];
-const DEF={theme:'pandan',font:'classic',corners:'soft',pos:'right',bot:'Pandan & Co.',greet:''};
+const DEF={theme:'pandan',font:'classic',corners:'soft',pos:'right',bot:'Pandan & Co.',greet:'',colors:palOf('pandan')};
 let ST={...DEF};
 const fr=$('stFrame');
-$('stTheme').innerHTML=TH.map(t=>'<button type="button" data-v="'+t[0]+'" aria-pressed="false"><i style="--a:'+t[2]+';--b:'+t[3]+'"></i>'+t[1]+'</button>').join('');
+$('stTheme').innerHTML=TH.map(t=>'<button type="button" data-v="'+t[0]+'" aria-pressed="false"><i style="--a:'+t[2]+';--b:'+t[4]+'"></i>'+t[1]+'</button>').join('');
+$('stCols').innerHTML=CK.map(c=>'<div class="crow"><span class="cpick"><input type="color" id="sc_'+c[0]+'" data-k="'+c[0]+'" aria-label="'+c[1]+' colour"></span><label for="sc_'+c[0]+'">'+c[1]+'<small>'+c[2]+'</small></label><input class="chex" id="sh_'+c[0]+'" data-k="'+c[0]+'" maxlength="7" spellcheck="false" autocomplete="off" aria-label="'+c[1]+' hex code"></div>').join('');
+const hx2=h=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]};
+const lum2=h=>{const c=hx2(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum2(a),y=lum2(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const warn=()=>{const c=ST.colors,w=[];if(cr(c.tx,c.bg)<4.5)w.push('text on the background');if(cr(c.tx,c.cd)<4.5)w.push('text on cards');if(cr(c.s,c.bg)<2.5)w.push('the secondary colour on the background');$('stWarn').hidden=!w.length;$('stWarn').innerHTML=w.length?'Heads up: '+w.join(', ')+' may be hard to read.<button type="button" id="stFix">Fix it for me</button>':''};
+const mx=(a,b,t)=>{const A=hx2(a),B=hx2(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const segs=[['stFont',FO,'font'],['stCorner',CO,'corners'],['stPos',PO,'pos']];
 segs.forEach(([id,L])=>{$(id).innerHTML=L.map(x=>'<button type="button" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>').join('')});
-const ui=()=>{$('stTheme').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST.theme));segs.forEach(([id,,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST[k])));$('stBot').value=ST.bot;$('stGreet').value=ST.greet};
+const ui=()=>{$('stTheme').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST.theme));CK.forEach(([k])=>{$('sc_'+k).value=ST.colors[k];$('sc_'+k).parentNode.style.setProperty('--c',ST.colors[k]);const h=$('sh_'+k);if(document.activeElement!==h){h.value=ST.colors[k].toUpperCase();h.classList.remove('bad')}});warn();segs.forEach(([id,,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST[k])));$('stBot').value=ST.bot;$('stGreet').value=ST.greet};
 const push=()=>{try{fr.contentWindow.postMessage({type:'hxe-theme',...ST},'*')}catch(e){}
- const q=new URLSearchParams();for(const k in ST)if(ST[k]!==DEF[k])q.set(k,ST[k]);$('stOpen').href='cafe.html'+(q.toString()?'?'+q:'')};
-$('stTheme').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.theme=b.dataset.v;ui();push()});
+ const q=new URLSearchParams();for(const k in ST)if(k!=='colors'&&ST[k]!==DEF[k])q.set(k,ST[k]);if(ST.theme==='custom')for(const k in ST.colors)q.set(k,ST.colors[k].slice(1));$('stOpen').href='cafe.html'+(q.toString()?'?'+q:'')};
+$('stTheme').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.theme=b.dataset.v;ST.colors=palOf(ST.theme);ui();push()});
+let cT=0;const setCol=(k,v)=>{ST.colors={...ST.colors,[k]:v.toLowerCase()};ST.theme='custom';ui();clearTimeout(cT);cT=setTimeout(push,60)};
+$('stCols').addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;
+ if(el.type==='color')setCol(k,el.value);
+ else{let v=el.value.trim();if(v&&v[0]!=='#')v='#'+v;const ok=/^#[0-9a-f]{6}$/i.test(v);el.classList.toggle('bad',!ok&&v.length>=7);if(ok)setCol(k,v)}});
+$('stWarn').addEventListener('click',e=>{if(!e.target.closest('#stFix'))return;const c={...ST.colors},light=lum2(c.bg)>.35;
+ c.tx=light?mx(c.tx,'#141414',cr(c.tx,c.bg)<4.5?.85:0):mx(c.tx,'#f6f3ee',cr(c.tx,c.bg)<4.5?.85:0);
+ if(cr(c.tx,c.cd)<4.5)c.cd=light?'#ffffff':mx(c.bg,'#ffffff',.07);
+ if(cr(c.s,c.bg)<2.5)c.s=light?mx(c.s,'#000000',.35):mx(c.s,'#ffffff',.45);
+ ST.colors=c;ST.theme='custom';ui();push()});
+$('stCols').addEventListener('focusout',e=>{if(e.target.classList.contains('chex'))ui()});
+const hsl=(h,s_,l)=>{s_/=100;l/=100;const f=n=>{const k=(n+h/30)%12,a=s_*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return '#'+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')};
+$('stShuf').addEventListener('click',()=>{const h=Math.floor(Math.random()*360),dark=Math.random()<.2,h2=(h+150+Math.floor(Math.random()*60))%360;
+ ST.colors=dark?{p:hsl(h,65,68),s:hsl(h2,55,62),bg:hsl(h,14,9),tx:hsl(h,20,94),cd:hsl(h,12,14)}:{p:hsl(h,48,34),s:hsl(h2,58,42),bg:hsl(h,40,96),tx:hsl(h,25,12),cd:'#ffffff'};
+ ST.theme='custom';ui();push()});
 segs.forEach(([id,,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST[k]=b.dataset.v;ui();push()}));
 let tT=0;const typed=()=>{clearTimeout(tT);tT=setTimeout(()=>{ST.bot=$('stBot').value;ST.greet=$('stGreet').value;push()},250)};
 $('stBot').addEventListener('input',typed);$('stGreet').addEventListener('input',typed);
