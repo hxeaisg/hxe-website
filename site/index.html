@@ -763,6 +763,20 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 .phv::after{content:"+";font-size:20px;color:#a3a3a3}
 .item.hasimg .phv::after{content:none}
 .item.hasimg .phb{border-style:solid}
+/* onboarding help */
+.ohelp{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #d4d4d4;background:#fff;color:#0a0a0a;font:600 14px Geist,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.ohelp:hover,.ohelp[aria-expanded=true]{border-color:#0a0a0a;background:#f4f4f4}
+.onb{position:fixed}
+.obh{position:absolute;right:16px;bottom:78px;z-index:5;width:min(360px,calc(100% - 32px));height:min(500px,calc(100% - 170px));display:flex;flex-direction:column;background:#fff;border:1px solid #e4e4e4;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden;transform-origin:bottom right;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
+.obh.on{opacity:1;transform:none}
+.obhh{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0a0a0a;color:#fff}
+.obhi{width:32px;height:32px;border-radius:50%;background:#fff;color:#0a0a0a;display:grid;place-items:center;font-weight:700}
+.obhh b{display:block;font-size:15px}.obhh small{font-size:12px;color:#a3a3a3}
+.obhh button{margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}
+.obhm{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:#f6f6f6}
+.obh .hxb{font-size:14px}
+@media(max-width:600px){.ohelp span{display:none}.ohelp{padding:0 11px}.obh{right:8px;left:8px;width:auto;bottom:72px;height:calc(100% - 150px)}}
+@media(prefers-reduced-motion:reduce){.obh{transition:none}}
 </style>
 </head>
 <body>
@@ -1089,7 +1103,7 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
   <p class="hxft">Instant answers. For anything else: <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a></p>
 </div>
 <dialog class="onb" id="onb" aria-labelledby="onbT">
-  <div class="oh"><span class="logo">h<i>X</i>e</span><small id="onbT">Onboarding · <span id="stepTxt">Step 1 of 6</span></small><button type="button" class="x" data-close aria-label="Close onboarding">×</button></div>
+  <div class="oh"><span class="logo">h<i>X</i>e</span><small id="onbT">Onboarding · <span id="stepTxt">Step 1 of 6</span></small><button type="button" class="ohelp" id="obHelpBtn" aria-expanded="false" aria-controls="obHelp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 2-2.2 3.2M12 16.3h.01"/></svg><span>Need help?</span></button><button type="button" class="x" data-close aria-label="Close onboarding">×</button></div>
   <div class="prog"><i id="progBar" style="width:16.6%"></i></div>
   <form class="ob" id="onbForm" novalidate>
     <fieldset data-s="Business details">
@@ -1234,6 +1248,12 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
     </fieldset>
   </form>
   <div class="of"><button type="button" class="btn ghost" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  <div class="obh" id="obHelp" role="dialog" aria-label="Help with the onboarding questions" hidden>
+    <div class="obhh"><span class="obhi">?</span><div><b>Onboarding help</b><small>Ask about any question on this form</small></div><button type="button" id="obhClose" aria-label="Close help">×</button></div>
+    <div class="obhm" id="obhMsgs" aria-live="polite"></div>
+    <div class="hxqc" id="obhQc"></div>
+    <form class="hxsend" id="obhSend"><label for="obhQ" class="sr">Your question</label><input id="obhQ" autocomplete="off" placeholder="e.g. What is a POS?"><button aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 20 21 12 3 4v6l12 2-12 2z" fill="currentColor"/></svg></button></form>
+  </div>
 </dialog>
 
 <script>
@@ -1865,6 +1885,72 @@ $('stBot').addEventListener('input',typed);$('stGreet').addEventListener('input'
 $('stReset').addEventListener('click',()=>{ST={...DEF};ui();push()});
 fr.addEventListener('load',push);
 ui();
+}
+
+/* onboarding helper: answers questions about the form, step by step */
+{
+const P=$('obHelp'),M=$('obhMsgs'),Q=$('obhQ');let started=false,busy=false;
+const CH={
+ 'Business details':['What\'s the difference between the setup options?','Which questions must I answer?','Can I finish later?'],
+ 'Website and branding':['Which website option should I pick?','I don\'t have a logo','How do I send you photos?'],
+ 'Opening hours and location':['How do I mark a day as closed?','What about public holidays?','Why do you ask about parking?'],
+ 'Menu and allergens':['Do I have to add every item?','Which allergens should I tick?','What are pre-orders?'],
+ 'Reservations':['What does holding a table mean?','Should I take a deposit?','How do reminders work?'],
+ 'Policies, tone and handover':['What does handover mean?','What topics should it not answer?','Which tone should I pick?'],
+ 'Reports and consent':['What is a POS?','What is a CSV or Excel file?','What am I agreeing to?'],
+ 'Review':['How do I send my answers?','What happens after I send?','Can I change my answers later?']
+};
+const KB=[
+ [/setup option|own it|run it|option a|option b|difference/,'Two ways to set up hXe:\n• <b>We run it for you</b>: we host and manage everything, including updates and reports. You pay monthly.\n• <b>You own it</b>: we build it into your own website and accounts, so customer data stays with you. You pay once, plus your own AI and WhatsApp costs.\nMost cafés pick "We run it" because there\'s nothing to manage.'],
+ [/must|required|mandatory|compulsory|skip|don.?t know|not sure|unsure|leave (it )?blank|empty/,'Only three things are required: your <b>business name</b>, a <b>setup option</b>, and the <b>three tick boxes</b> on the last step. Skip anything you\'re unsure about. We\'ll go through the rest with you on a call.'],
+ [/save|later|come back|lose|continue|close/,'Your answers save automatically on this device as you type. You can close the form and continue later on the same phone or computer.'],
+ [/which website|website option|new website|existing website|no website|add chat/,'• <b>A new website</b>: pick this if you don\'t have a site, or want a nicer one. We design it in your style with the chat built in.\n• <b>Add chat to my website</b>: keep your current site, and we add the chat button.\n• <b>No website for now</b>: customers chat through a table QR code and WhatsApp.'],
+ [/logo/,'No logo? No problem. We can start with a clean text logo in your café\'s name, and you can add a proper one later. Just leave the box empty.'],
+ [/photo|image|picture|drive|upload|attach/,'For each menu item, tap "Add a photo of this item". For your logo and other photos, paste a Google Drive link, or send them to us on Instagram (@hxeai.sg) or email after you submit. Photos can\'t go into the email automatically, so please attach them when it opens.'],
+ [/closed|day off|rest day/,'Tick the <b>Closed</b> box next to that day. You can leave its opening and closing times empty.'],
+ [/public holiday|\bph\b|holiday/,'Public holidays have their own row at the bottom of the hours table. Fill it in if your hours are different on public holidays, or tick Closed.'],
+ [/parking|mrt|bus|direction|getting there/,'Customers often ask "how do I get there?" or "is there parking?". Your answers here let the assistant reply straight away.'],
+ [/every item|all (my )?items|whole menu|long menu|too many|menu photo/,'No need to type everything. Add your main or best-selling items, then attach photos of your full menu. We\'ll type the rest in for you.'],
+ [/allergen|nut|gluten|dairy|egg|which to tick/,'Tick an allergen if the dish contains it, including sauces, toppings and garnishes. If you\'re not sure, check the ingredient labels or leave a note in the description. The assistant always tells customers to mention allergies to your staff too.'],
+ [/pre.?order/,'Pre-orders are things customers order <b>in advance</b>, like whole cakes or party trays. Tick "Pre-orders" and you\'ll get three quick questions: what can be pre-ordered, how much notice you need, and how customers pay.'],
+ [/hold|late guest|late/,'This is how long you keep a booked table if guests are late, before giving it to someone else. For example, 15 minutes.'],
+ [/deposit/,'A deposit is money customers pay upfront to secure a booking, so fewer people don\'t turn up. It\'s optional. Many cafés only ask for one for big groups.'],
+ [/reminder/,'Before each booking, guests get a WhatsApp message like "Reminder: table for 4, Sat 2pm. Reply 1 to confirm or 2 to cancel." Pick when it goes out: 24 hours before, 3 hours before, or both.'],
+ [/handover|hand over|take over|takes over|staff/,'Handover is who the assistant passes a chat to when it can\'t answer, for example a big catering order or a complaint. Add that person\'s name and WhatsApp number.'],
+ [/not answer|shouldn.?t|topics|avoid|must not/,'Things you\'d rather your staff handle, for example refunds and complaints, catering quotes, job applications, or medical questions about allergies. The assistant will pass these to your staff instead.'],
+ [/tone|sound|singlish|casual|professional/,'This is how your assistant talks. <b>Friendly and casual</b> suits most cafés. <b>Polite and professional</b> suits restaurants. <b>A bit of Singlish</b> adds a local touch, like "Can lah!".'],
+ [/language|chinese|malay|tamil/,'List the languages your customers use, like English and Chinese. The assistant replies in the customer\'s language.'],
+ [/\bpos\b|till|cash register|ordering system/,'POS means <b>point of sale</b>: the till, tablet or app you use to ring up orders and take payment, like Square, StoreHub or Qashier. Pick yours from the list, or "No POS" if you use a cash register or write orders by hand.'],
+ [/csv|excel|spreadsheet|export|download/,'A CSV or Excel file is a spreadsheet of your sales. Most POS systems have a "Download" or "Export" button in their reports. We use it to make your sales report. Not sure? Pick "Not sure" and we\'ll check with you.'],
+ [/report/,'Your report is a short summary we send you: what customers asked, things they wanted that you don\'t sell yet, bookings and no-shows, reviews, and sales if your POS can export them. Tell us who should get it, how often, and how to send it.'],
+ [/consent|agree|pdpa|privacy|licen[cs]e|tick box|checkbox/,'The three boxes say:\n1. Your info is correct, and you\'ll tell us when prices or hours change.\n2. We can use your customers\' messages only to answer them, send reminders and make your reports, under Singapore\'s PDPA.\n3. hXe is licensed for your business and outlets, so it can\'t be copied or resold.'],
+ [/send|submit|email|instagram|copy/,'On the last step, tap <b>Send by email</b> to open an email with your answers already filled in. If email doesn\'t open, tap <b>Copy answers</b> and paste them into an email to hxeai.sg@gmail.com or an Instagram message to @hxeai.sg.'],
+ [/after|what happens|next step|how long|when will/,'We\'ll reply within one working day. Then we set everything up and test it, and you check the answers before anything goes live. Most cafés are live within a few days.'],
+ [/change|edit|update|wrong|mistake/,'Yes, anytime. Just message us when your prices, hours or menu change and we\'ll update your assistant and website.'],
+ [/payment|paynow|nets|card|pay (by|with|using)|accept|crypto|cash/,'Tick every payment method your café accepts. If yours isn\'t listed, type it in the box and tap Add.'],
+ [/price|cost|how much|fee/,'Monthly plans start from S$79 a month plus a setup fee, or there\'s a one-time option if you\'d rather own it. You\'ll find the details on the Pricing page.'],
+ [/theme|colou?r|font|look|style|brand/,'Pick the look closest to what you like. It\'s only a starting point, and we\'ll tailor it to your brand colours, logo and photos.'],
+ [/halal/,'Pick what\'s true for your café: not halal, no pork or lard, or halal-certified. Customers ask this a lot, so it really helps.'],
+ [/service charge|gst/,'Choose whether your prices include GST and service charge, so the assistant can answer "is it nett?" correctly.'],
+ [/payment|paynow|nets|card/,'Tick every payment method you accept. If yours isn\'t listed, type it in the box and tap Add.']
+];
+const reply=raw=>{const s=raw.toLowerCase();if(/^(hi|hello|hey)\b/.test(s)&&s.length<15)return 'Hi! Ask me about any question on this form.';if(/thank/.test(s))return 'You\'re welcome! Anything else on this step?';
+ const h=KB.find(k=>k[0].test(s));return h?h[1]:'Good question. You can leave a note in <b>Extra comments</b> on the last step, or email hxeai.sg@gmail.com and we\'ll help you.'};
+const add=(h,me)=>{const d=document.createElement('div');d.className='hxb'+(me?' me':'');d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight;return d};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const stepName=()=>{const f=[...oform.querySelectorAll('fieldset')].find(x=>!x.hidden);return f?f.dataset.s:'Business details'};
+const chips=()=>{$('obhQc').innerHTML=(CH[stepName()]||[]).map(t=>'<button type="button">'+esc(t)+'</button>').join('')};
+const openH=()=>{P.hidden=false;requestAnimationFrame(()=>P.classList.add('on'));$('obHelpBtn').setAttribute('aria-expanded','true');
+ if(!started){started=true;add('Hi! Stuck on a question? Ask me, or tap one below. I\'ll explain it in plain words.')}chips();setTimeout(()=>{try{Q.focus({preventScroll:true})}catch(e){}},300)};
+const closeH=()=>{P.classList.remove('on');$('obHelpBtn').setAttribute('aria-expanded','false');setTimeout(()=>{if(!P.classList.contains('on'))P.hidden=true},300)};
+$('obHelpBtn').addEventListener('click',()=>P.classList.contains('on')?closeH():openH());$('obhClose').addEventListener('click',closeH);
+const say=async t=>{t=t.trim();if(!t||busy)return;busy=true;add(esc(t),true);const ty=add('<i></i><i></i><i></i>');ty.classList.add('ty');
+ await new Promise(r=>setTimeout(r,reduce?0:650));ty.remove();const d=add(reply(t));M.scrollTop=Math.max(0,d.offsetTop-M.offsetTop-10);busy=false};
+$('obhSend').addEventListener('submit',e=>{e.preventDefault();const t=Q.value;Q.value='';say(t)});
+$('obhQc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)say(b.textContent)});
+P.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();closeH();$('obHelpBtn').focus()}});
+['next','back'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(()=>{if(P.classList.contains('on'))chips()},50)));
+onb.addEventListener('close',()=>{P.classList.remove('on');P.hidden=true});
 }
 
 }
