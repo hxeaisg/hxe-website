@@ -1824,7 +1824,7 @@ const playBk=async(v,id)=>{const w=ms=>fvWait(ms,id);const sl=[...v.querySelecto
   set(5,'free');say('Table for 2 cancelled','16:00 slot is free again',false);if(!await w(2200))return;
   set(3,'ok');say('Jun confirmed','Reminder sent 11:00 am · replied “1”',true);if(!await w(3600))return}};
 const playRp=async(v,id)=>{const w=ms=>fvWait(ms,id);const ks=[...v.querySelectorAll('.dk b')],bars=[...v.querySelectorAll('.bars2 i')],md=[...v.querySelectorAll('.mdr i')],rv=v.querySelector('.rvq');
- const count=(dur)=>new Promise(res=>{const t0=performance.now();const f=now=>{if(id!==fvRun)return res(false);const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,3);ks.forEach((b,i)=>b.textContent=fmtK(RK[i][0]*e,RK[i]));if(t<1)requestAnimationFrame(f);else res(true)};requestAnimationFrame(f)});
+ const count=(dur)=>new Promise(res=>{const t0=performance.now();const f=now=>{if(id!==fvRun)return res(false);const t=Math.max(0,Math.min(1,(now-t0)/dur)),e=1-Math.pow(1-t,3);ks.forEach((b,i)=>b.textContent=fmtK(RK[i][0]*e,RK[i]));if(t<1)requestAnimationFrame(f);else res(true)};requestAnimationFrame(f)});
  for(;;){v.classList.add('rz');bars.forEach(b=>b.style.height='0%');md.forEach(m=>m.style.width='0%');rv.classList.add('off');ks.forEach((b,i)=>b.textContent=fmtK(0,RK[i]));if(!await w(700))return;v.classList.remove('rz');
   bars.forEach((b,i)=>setTimeout(()=>{if(id===fvRun)b.style.height=RBARS[i][1]+'%'},i*110));md.forEach((m,i)=>setTimeout(()=>{if(id===fvRun)m.style.width=(RMD[i][1]/12*100)+'%'},400+i*160));
   if(!await count(1500))return;rv.classList.remove('off');if(!await w(5200))return}};
