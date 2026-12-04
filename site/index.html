@@ -745,6 +745,24 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 @media(max-width:900px){.stylewrap{grid-template-columns:minmax(0,1fr)}.tmini{height:330px}}
 @media(max-width:600px){.sctl{grid-template-columns:minmax(0,1fr)}.studio .bwx iframe{height:640px}.tm{width:78%;height:230px}}
 @media(prefers-reduced-motion:reduce){.tm,.sw button i,.seg button{transition:none}}
+/* onboarding extras */
+.ob .sub{display:grid;gap:14px;padding:16px;border:1px solid #e4e4e4;border-radius:16px;background:#fafafa}
+.ob .sub>b{font-size:16px}
+.hint2{font-size:13px;color:#737373;line-height:1.45}
+.pmadd{display:flex;gap:8px;margin-top:4px}
+.pmadd input{flex:1;min-width:0}
+.pmadd .btn{min-height:44px;padding:0 18px}
+.chk .pmx{background:#f4f4f4}
+.chk .pmx input{opacity:.6}
+.pmrm{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;padding:0 0 0 2px;color:#737373}
+.pmrm:hover{color:#0a0a0a}
+.iph .phb{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:1px dashed #c8c8c8;border-radius:12px;cursor:pointer;font-size:14px;color:#525252;transition:border-color .2s,background .2s}
+.iph .phb:hover{border-color:#0a0a0a;background:#fafafa}
+.iph .phb:focus-within{outline:2px solid #0a0a0a;outline-offset:2px}
+.phv{width:56px;height:42px;border-radius:8px;background:#f0f0f0 center/cover no-repeat;flex:none;display:grid;place-items:center}
+.phv::after{content:"+";font-size:20px;color:#a3a3a3}
+.item.hasimg .phv::after{content:none}
+.item.hasimg .phb{border-style:solid}
 </style>
 </head>
 <body>
@@ -1113,7 +1131,7 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
         <label><input type="radio" name="Theme" value="Match my own brand colours"><i style="background:conic-gradient(#e4572e,#f2b632,#2fbf71,#1f5f8b,#c2547a,#e4572e)"></i>My brand</label>
       </div></div>
       <div class="g2">
-        <div class="f"><label for="o_font">Font style</label><select id="o_font" name="Font style"><option>Classic (elegant serif headings)</option><option>Modern (clean and bold)</option><option>Friendly (soft and rounded)</option><option>Elegant (fine serif)</option><option>Not sure, you decide</option></select></div>
+        <div class="f"><label for="o_font">Font style</label><select id="o_font" name="Font style"><option value="">Choose…</option><option>Classic (elegant serif headings)</option><option>Modern (clean and bold)</option><option>Friendly (soft and rounded)</option><option>Elegant (fine serif)</option><option>Not sure, you decide</option></select></div>
         <div class="f"><label for="o_brand">Brand colours (if you have them)</label><input type="text" id="o_brand" name="Brand colours" placeholder="e.g. dark green and cream"></div>
         <div class="f"><label for="o_bot">Name for your chat assistant</label><input type="text" id="o_bot" name="Assistant name" placeholder="e.g. Pandan &amp; Co. or a fun name"></div>
         <div class="f"><label for="o_logo">Logo and photos</label><input type="text" id="o_logo" name="Logo and photos" placeholder="Google Drive link, or we'll ask later"></div>
@@ -1125,7 +1143,7 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
       <div class="hrs" id="hrs"><span class="hh">Day</span><span class="hh">Open</span><span class="hh">Close</span><span class="hh"></span></div>
       <div class="g2">
         <div class="f"><label for="o_mrt">Nearest MRT / bus stop</label><input type="text" id="o_mrt" name="Nearest MRT"></div>
-        <div class="f"><label for="o_park">Parking nearby</label><input type="text" id="o_park" name="Parking"></div>
+        <div class="f"><label for="o_park">Parking nearby</label><select id="o_park" name="Parking"><option value="">Choose…</option><option>Free parking</option><option>Paid carpark nearby</option><option>Street parking only</option><option>No parking nearby</option></select></div>
       </div>
       <div class="f"><label for="o_closures">Planned closures (dates)</label><input type="text" id="o_closures" name="Planned closures"></div>
     </fieldset>
@@ -1136,20 +1154,25 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
       <button type="button" class="btn ghost" id="addItem" style="justify-self:start">Add another item</button>
       <div class="f"><label for="o_photos">Or attach menu photos (send them to us when we contact you)</label><input type="file" id="o_photos" accept="image/*,.pdf" multiple></div>
       <div class="g2">
-        <div class="f"><label for="o_halal">Halal status</label><select id="o_halal" name="Halal status"><option>Not halal</option><option>No pork, no lard</option><option>Halal-certified</option></select></div>
-        <div class="f"><label for="o_milk">Milk alternatives and charge</label><input type="text" id="o_milk" name="Milk alternatives"></div>
+        <div class="f"><label for="o_halal">Halal status</label><select id="o_halal" name="Halal status"><option value="">Choose…</option><option>Not halal</option><option>No pork, no lard</option><option>Halal-certified</option></select></div>
+        <div class="f"><label for="o_milkc">Extra charge for other milk</label><input type="text" id="o_milkc" name="Milk alternative charge" placeholder="e.g. +$0.80, or free"></div>
       </div>
+      <div class="f"><span>Milk options you offer</span><div class="chk"><label><input type="checkbox" name="Milk alternatives" value="Oat">Oat</label><label><input type="checkbox" name="Milk alternatives" value="Soy">Soy</label><label><input type="checkbox" name="Milk alternatives" value="Almond">Almond</label><label><input type="checkbox" name="Milk alternatives" value="Lactose-free">Lactose-free</label><label><input type="checkbox" name="Milk alternatives" value="None">None</label></div></div>
       <div class="f"><span>How can customers order?</span><div class="chk"><label><input type="checkbox" name="Ordering" value="Dine-in">Dine-in</label><label><input type="checkbox" name="Ordering" value="Takeaway">Takeaway</label><label><input type="checkbox" name="Ordering" value="Delivery apps">Delivery apps</label><label><input type="checkbox" name="Ordering" value="Pre-orders">Pre-orders</label><label><input type="checkbox" name="Ordering" value="Catering">Catering</label></div></div>
-      <div class="f"><label for="o_pre">Pre-orders: what, notice needed, payment</label><textarea id="o_pre" name="Pre-orders"></textarea></div>
+      <div class="sub" id="preBox" hidden>
+        <b>Pre-orders</b>
+        <div class="f"><label for="o_pre">What can customers pre-order?</label><input type="text" id="o_pre" name="Pre-order items" placeholder="e.g. whole cakes, party trays, bulk coffee"></div>
+        <div class="g2"><div class="f"><label for="o_pren">How much notice do you need?</label><select id="o_pren" name="Pre-order notice"><option value="">Choose…</option><option>Same day</option><option>1 day</option><option>2 days</option><option>3 days</option><option>1 week</option><option>Depends on the order</option></select></div><div class="f"><label for="o_prep">How do customers pay for pre-orders?</label><select id="o_prep" name="Pre-order payment"><option value="">Choose…</option><option>Pay in full when ordering</option><option>Deposit first, rest on collection</option><option>Pay on collection</option></select></div></div>
+      </div>
     </fieldset>
     <fieldset data-s="Reservations" hidden>
       <legend>Reservations</legend>
       <div class="f"><span>Do you take reservations?</span><div class="chk"><label><input type="radio" name="Takes reservations" value="Yes" style="accent-color:#0a0a0a;width:18px;height:18px">Yes</label><label><input type="radio" name="Takes reservations" value="No" style="accent-color:#0a0a0a;width:18px;height:18px">No</label></div></div>
       <div class="g2">
-        <div class="f"><label for="o_group">Smallest and largest group</label><input type="text" id="o_group" name="Group sizes"></div>
-        <div class="f"><label for="o_ahead">How far ahead customers can book</label><input type="text" id="o_ahead" name="Book ahead"></div>
-        <div class="f"><label for="o_hold">Table held for late guests</label><input type="text" id="o_hold" name="Late hold"></div>
-        <div class="f"><label for="o_dep">Deposit (if any)</label><input type="text" id="o_dep" name="Deposit"></div>
+        <div class="f"><label for="o_group">Largest group you take</label><input type="text" id="o_group" name="Largest group" placeholder="e.g. 12 people"></div>
+        <div class="f"><label for="o_ahead">How far ahead can customers book?</label><select id="o_ahead" name="Book ahead"><option value="">Choose…</option><option>Up to 1 week</option><option>Up to 2 weeks</option><option>Up to 1 month</option><option>Up to 3 months</option></select></div>
+        <div class="f"><label for="o_hold">How long do you hold a table for late guests?</label><select id="o_hold" name="Late hold"><option value="">Choose…</option><option>10 minutes</option><option>15 minutes</option><option>20 minutes</option><option>30 minutes</option></select></div>
+        <div class="f"><label for="o_dep">Deposit for bookings</label><select id="o_dep" name="Deposit"><option value="">Choose…</option><option>No deposit</option><option>Only for big groups</option><option>For all bookings</option></select></div><div class="f"><label for="o_depa">Deposit amount (if any)</label><input type="text" id="o_depa" name="Deposit amount" placeholder="e.g. $20 per table"></div>
       </div>
       <div class="f"><label for="o_cancel">Cancellation policy</label><textarea id="o_cancel" name="Cancellation policy"></textarea></div>
       <div class="f"><span>Send reminders</span><div class="chk"><label><input type="checkbox" name="Reminders" value="24 hours before">24 hours before</label><label><input type="checkbox" name="Reminders" value="3 hours before">3 hours before</label></div></div>
@@ -1157,11 +1180,12 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
     <fieldset data-s="Policies, tone and handover" hidden>
       <legend>Policies, tone and handover</legend>
       <div class="g2">
-        <div class="f"><label for="o_pets">Pets</label><input type="text" id="o_pets" name="Pets"></div>
-        <div class="f"><label for="o_wifi">Wi-Fi and laptops</label><input type="text" id="o_wifi" name="Wi-Fi"></div>
-        <div class="f"><label for="o_pay">Payment methods</label><input type="text" id="o_pay" name="Payment methods"></div>
-        <div class="f"><label for="o_svc">Service charge and GST</label><input type="text" id="o_svc" name="Service charge / GST"></div>
+        <div class="f"><label for="o_pets">Pets</label><select id="o_pets" name="Pets"><option value="">Choose…</option><option>Allowed inside</option><option>Outdoor seating only</option><option>Not allowed</option><option>Service animals only</option></select></div>
+        <div class="f"><label for="o_wifi">Wi-Fi</label><select id="o_wifi" name="Wi-Fi"><option value="">Choose…</option><option>Free Wi-Fi</option><option>No Wi-Fi</option></select></div>
+        <div class="f"><label for="o_lap">Laptops</label><select id="o_lap" name="Laptops"><option value="">Choose…</option><option>Welcome anytime</option><option>Weekdays only</option><option>Not during peak hours</option><option>Not allowed</option></select></div>
+        <div class="f"><label for="o_svc">Service charge and GST</label><select id="o_svc" name="Service charge / GST"><option value="">Choose…</option><option>Prices include everything</option><option>GST only</option><option>Service charge and GST</option><option>No service charge or GST</option></select></div>
       </div>
+      <div class="f"><span>Payment methods you accept</span><div class="chk"><label><input type="checkbox" name="Payment methods" value="Cash">Cash</label><label><input type="checkbox" name="Payment methods" value="PayNow">PayNow</label><label><input type="checkbox" name="Payment methods" value="NETS">NETS</label><label><input type="checkbox" name="Payment methods" value="Visa / Mastercard">Visa / Mastercard</label><label><input type="checkbox" name="Payment methods" value="Apple Pay / Google Pay">Apple Pay / Google Pay</label><label><input type="checkbox" name="Payment methods" value="GrabPay">GrabPay</label><label><input type="checkbox" name="Payment methods" value="CDC vouchers">CDC vouchers</label></div><div class="pmadd"><input type="text" id="pmNew" placeholder="Add another, e.g. Amex, ShopeePay" aria-label="Add another payment method"><button type="button" class="btn ghost" id="pmBtn">Add</button></div><input type="hidden" name="Other payment methods" id="pmOther"></div>
       <div class="f"><label for="o_faq">Other questions customers often ask, with answers</label><textarea id="o_faq" name="Other FAQs"></textarea></div>
       <div class="f"><span>How should your assistant sound?</span><div class="chk"><label><input type="radio" name="Tone" value="Friendly and casual" style="accent-color:#0a0a0a;width:18px;height:18px">Friendly and casual</label><label><input type="radio" name="Tone" value="Polite and professional" style="accent-color:#0a0a0a;width:18px;height:18px">Polite and professional</label><label><input type="radio" name="Tone" value="A bit of Singlish" style="accent-color:#0a0a0a;width:18px;height:18px">A bit of Singlish</label></div></div>
       <div class="g2">
@@ -1172,11 +1196,25 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
     </fieldset>
     <fieldset data-s="Reports and consent" hidden>
       <legend>Reports and consent</legend>
+      <p class="hint">Your report is a short summary of what customers asked, what they wanted, bookings and sales. Tell us where to send it.</p>
       <div class="g2">
-        <div class="f"><label for="o_rep">Who receives reports</label><input type="text" id="o_rep" name="Reports to"></div>
-        <div class="f"><label for="o_freq">How often</label><select id="o_freq" name="Report frequency"><option>Weekly</option><option>Monthly</option></select></div>
-        <div class="f"><label for="o_pos">POS system</label><input type="text" id="o_pos" name="POS system"></div>
-        <div class="f"><label for="o_exp">Can you export weekly sales (CSV/Excel)?</label><select id="o_exp" name="Sales export"><option>Not sure</option><option>Yes</option><option>No</option></select></div>
+        <div class="f"><label for="o_rep">Who should get the reports?</label><input type="text" id="o_rep" name="Reports to" placeholder="Name and email or WhatsApp"></div>
+        <div class="f"><label for="o_freq">How often?</label><select id="o_freq" name="Report frequency"><option value="">Choose…</option><option>Every week</option><option>Every month</option><option>Both</option></select></div>
+      </div>
+      <div class="f"><span>How should we send it?</span><div class="chk"><label><input type="checkbox" name="Report delivery" value="Email">Email</label><label><input type="checkbox" name="Report delivery" value="WhatsApp">WhatsApp</label><label><input type="checkbox" name="Report delivery" value="Google Sheet">Google Sheet</label></div></div>
+      <div class="f"><span>What would you like in your reports?</span><div class="chk"><label><input type="checkbox" name="Report contents" value="Questions customers asked">Questions customers asked</label><label><input type="checkbox" name="Report contents" value="Things customers wanted but you don't sell">Things customers wanted but you don't sell</label><label><input type="checkbox" name="Report contents" value="Reviews">Reviews</label><label><input type="checkbox" name="Report contents" value="Bookings and no-shows">Bookings and no-shows</label><label><input type="checkbox" name="Report contents" value="Sales and best sellers">Sales and best sellers</label></div></div>
+      <div class="g2">
+        <div class="f"><label for="o_pos">Which till or ordering system do you use? (your POS)</label><select id="o_pos" name="POS system"><option value="">Choose…</option><option>No POS, cash register or manual</option><option>Square</option><option>StoreHub</option><option>Qashier</option><option>Eats365</option><option>iChef</option><option>Raptor</option><option>FoodZaps</option><option>Other</option></select><span class="hint2">This is the system you use to ring up orders and take payment.</span></div>
+        <div class="f"><label for="o_exp">Can it download your sales as a spreadsheet?</label><select id="o_exp" name="Sales export"><option value="">Choose…</option><option>Yes</option><option>No</option><option>Not sure</option></select><span class="hint2">For example a CSV or Excel file. We use it for sales reports. Not sure? We'll check with you.</span></div>
+      </div>
+      <div class="sub">
+        <b>Anything else?</b>
+        <div class="g2">
+          <div class="f"><span>Best way to reach you</span><div class="chk"><label><input type="checkbox" name="Contact by" value="WhatsApp">WhatsApp</label><label><input type="checkbox" name="Contact by" value="Phone call">Phone call</label><label><input type="checkbox" name="Contact by" value="Email">Email</label></div></div>
+          <div class="f"><label for="o_when">Best time to contact you</label><select id="o_when" name="Best time to contact"><option value="">Choose…</option><option>Mornings</option><option>Afternoons</option><option>Evenings</option><option>Anytime</option></select></div>
+        </div>
+        <div class="f"><span>Extra options</span><div class="chk"><label><input type="checkbox" name="Extra requests" value="Help me write my menu descriptions">Help me write my menu descriptions</label><label><input type="checkbox" name="Extra requests" value="Translate the chat to Chinese / Malay">Translate the chat to Chinese / Malay</label><label><input type="checkbox" name="Extra requests" value="Set up a table QR code poster">Set up a table QR code poster</label><label><input type="checkbox" name="Extra requests" value="Train my staff on how to use it">Train my staff on how to use it</label></div></div>
+        <div class="f"><label for="o_extra">Extra comments or requests</label><textarea id="o_extra" name="Extra comments" placeholder="Anything we haven't asked about"></textarea></div>
       </div>
       <div class="f"><span>Consent *</span>
         <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px"><input type="checkbox" name="Consent" value="Information is accurate" required style="accent-color:#0a0a0a;width:18px;height:18px;margin-top:3px;flex:none">The information is accurate, and I'll tell hXe when prices, hours or policies change.</label>
@@ -1191,6 +1229,7 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
       <p class="hint">Check your answers, then send them to us. We'll reply within one working day.</p>
       <div class="sum" id="sum"></div>
       <div class="sendrow"><a class="btn" id="sendMail" href="mailto:hxeai.sg@gmail.com">Send by email</a><a class="btn ghost" href="https://ig.me/m/hxeai.sg" target="_blank" rel="noopener">Message us on Instagram</a><button type="button" class="btn ghost" id="copySum">Copy answers</button></div>
+      <p class="hint" id="photoMsg" hidden style="margin:0"><b>Item photos:</b> photos can't be added to the email automatically. Please attach them to the email when it opens, or send them to us on Instagram.</p>
       <p class="hint" id="copyMsg" style="margin:0">Email didn't open? Copy your answers and send them to hxeai.sg@gmail.com, or paste them into an Instagram message to @hxeai.sg.</p>
     </fieldset>
   </form>
@@ -1401,16 +1440,18 @@ const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunda
 $('hrs').insertAdjacentHTML('beforeend',DAYS.map((d,i)=>'<span>'+d+'</span><input type="time" aria-label="'+d+' opening time" data-h="'+i+'o"><input type="time" aria-label="'+d+' closing time" data-h="'+i+'c"><label class="c"><input type="checkbox" data-h="'+i+'x" style="accent-color:#0a0a0a;width:18px;height:18px">Closed</label>').join(''));
 const itemsBox=$('items');
 const addItem=(v={})=>{const w=document.createElement('div');w.className='item';
- w.innerHTML='<div class="top3"><div class="f"><label>Item name</label><input type="text" data-f="n"></div><div class="f"><label>Price ($)</label><input type="text" inputmode="decimal" data-f="p"></div><button type="button" class="rm">Remove</button></div><div class="f"><label>Short description</label><input type="text" data-f="d"></div><div class="f"><span>Allergens</span><div class="atog">'+Object.keys(ALG).map(k=>'<button type="button" data-a="'+k+'" aria-pressed="false">'+icon(k,false)+ALG[k][0]+'</button>').join('')+'</div></div>';
+ w.innerHTML='<div class="top3"><div class="f"><label>Item name</label><input type="text" data-f="n"></div><div class="f"><label>Price ($)</label><input type="text" inputmode="decimal" data-f="p"></div><button type="button" class="rm">Remove</button></div><div class="f"><label>Short description</label><input type="text" data-f="d"></div><div class="iph"><label class="phb"><input type="file" accept="image/*" data-f="img" class="sr"><span class="phv" aria-hidden="true"></span><span class="pht">Add a photo of this item</span></label></div><div class="f"><span>Allergens</span><div class="atog">'+Object.keys(ALG).map(k=>'<button type="button" data-a="'+k+'" aria-pressed="false">'+icon(k,false)+ALG[k][0]+'</button>').join('')+'</div></div>';
  ['n','p','d'].forEach(f=>{w.querySelector('[data-f="'+f+'"]').value=v[f]||''});
+ if(v.img){w.dataset.img=v.img;w.querySelector('.pht').textContent='Photo: '+v.img+' (add again to preview)'}
  (v.a||[]).forEach(a=>{const b=w.querySelector('[data-a="'+a+'"]');if(b)b.setAttribute('aria-pressed','true')});
  itemsBox.appendChild(w)};
 itemsBox.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.a){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');save()}
  else if(t.classList.contains('rm')){t.closest('.item').remove();if(!itemsBox.children.length)addItem();save()}});
 $('addItem').addEventListener('click',()=>{addItem();itemsBox.lastChild.querySelector('input').focus()});
-const items=()=>[...itemsBox.children].map(w=>({n:w.querySelector('[data-f="n"]').value.trim(),p:w.querySelector('[data-f="p"]').value.trim(),d:w.querySelector('[data-f="d"]').value.trim(),a:[...w.querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.a)}));
-const KEY='hxe-onboarding';
+const items=()=>[...itemsBox.children].map(w=>({n:w.querySelector('[data-f="n"]').value.trim(),p:w.querySelector('[data-f="p"]').value.trim(),d:w.querySelector('[data-f="d"]').value.trim(),a:[...w.querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.a),img:w.dataset.img||''}));
+itemsBox.addEventListener('change',e=>{const f=e.target.closest('[data-f="img"]');if(!f||!f.files[0])return;const w=f.closest('.item'),file=f.files[0];w.dataset.img=file.name;const r=new FileReader();r.onload=()=>{w.querySelector('.phv').style.backgroundImage='url('+r.result+')';w.classList.add('hasimg');w.querySelector('.pht').textContent=file.name+' · tap to change'};r.readAsDataURL(file);save()});
+const KEY='hxe-onboarding-v2';
 const save=()=>{const o={f:{},h:{},items:items()};
  oform.querySelectorAll('[name]').forEach((el,i)=>{if(el.type==='file')return;o.f[i]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value});
  oform.querySelectorAll('[data-h]').forEach(el=>{o.h[el.dataset.h]=el.type==='checkbox'?el.checked:el.value});
@@ -1420,10 +1461,18 @@ const load=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}c
   oform.querySelectorAll('[data-h]').forEach(el=>{const v=o.h[el.dataset.h];if(v===undefined)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v})}
  itemsBox.textContent='';((o&&o.items&&o.items.length)?o.items:[{}]).forEach(addItem)};
 oform.addEventListener('input',save);oform.addEventListener('change',save);
+/* extra payment methods: chips that the owner adds */
+const pmChips=()=>{const box=$('pmBtn').closest('.f').querySelector('.chk');box.querySelectorAll('.pmx').forEach(x=>x.remove());($('pmOther').value?$('pmOther').value.split(', '):[]).forEach(v=>box.insertAdjacentHTML('beforeend','<label class="pmx"><input type="checkbox" checked disabled>'+v.replace(/[<>&"]/g,'')+'<button type="button" class="pmrm" data-v="'+v.replace(/"/g,'')+'" aria-label="Remove '+v.replace(/"/g,'')+'">×</button></label>'))};
+const pmAdd=()=>{const v=$('pmNew').value.trim().replace(/,/g,' ');if(!v)return;const l=$('pmOther').value?$('pmOther').value.split(', '):[];if(!l.includes(v))l.push(v);$('pmOther').value=l.join(', ');$('pmNew').value='';pmChips();save()};
+$('pmBtn').addEventListener('click',pmAdd);$('pmNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pmAdd()}});
+$('pmBtn').closest('.f').addEventListener('click',e=>{const b=e.target.closest('.pmrm');if(!b)return;e.preventDefault();$('pmOther').value=$('pmOther').value.split(', ').filter(x=>x&&x!==b.dataset.v).join(', ');pmChips();save()});
+/* pre-order questions only when pre-orders are ticked */
+const preSync=()=>{$('preBox').hidden=!oform.querySelector('[name="Ordering"][value="Pre-orders"]').checked};
+oform.addEventListener('change',e=>{if(e.target.name==='Ordering')preSync()});
 const summary=()=>{const out=['hXe onboarding'];
  steps.slice(0,-1).forEach((fs,si)=>{out.push('','== '+fs.dataset.s+' ==');
-  if(si===1){DAYS.forEach((d,i)=>{const x=oform.querySelector('[data-h="'+i+'x"]').checked,o=oform.querySelector('[data-h="'+i+'o"]').value,c=oform.querySelector('[data-h="'+i+'c"]').value;if(x)out.push(d+': closed');else if(o||c)out.push(d+': '+(o||'?')+' to '+(c||'?'))})}
-  if(si===2){items().filter(it=>it.n).forEach(it=>out.push('- '+it.n+(it.p?' ($'+it.p+')':'')+(it.d?': '+it.d:'')+' | Allergens: '+(it.a.length?it.a.map(a=>ALG[a][0]).join(', '):'none')))}
+  if(fs.dataset.s==='Opening hours and location'){DAYS.forEach((d,i)=>{const x=oform.querySelector('[data-h="'+i+'x"]').checked,o=oform.querySelector('[data-h="'+i+'o"]').value,c=oform.querySelector('[data-h="'+i+'c"]').value;if(x)out.push(d+': closed');else if(o||c)out.push(d+': '+(o||'?')+' to '+(c||'?'))})}
+  if(fs.dataset.s==='Menu and allergens'){items().filter(it=>it.n).forEach(it=>out.push('- '+it.n+(it.p?' ($'+it.p+')':'')+(it.d?': '+it.d:'')+' | Allergens: '+(it.a.length?it.a.map(a=>ALG[a][0]).join(', '):'none')+(it.img?' | Photo: '+it.img:'')))}
   const g={};fs.querySelectorAll('[name]').forEach(el=>{if(el.type==='file')return;const v=(el.type==='checkbox'||el.type==='radio')?(el.checked?el.value:''):el.value.trim();if(!v)return;(g[el.name]=g[el.name]||[]).push(v)});
   Object.entries(g).forEach(([k,v])=>out.push(k+': '+v.join(', ')));
  });
@@ -1434,7 +1483,7 @@ const setC2=()=>{const a=oform.querySelector('[name="Setup option"]:checked');co
 const show=i=>{cur=i;setC2();steps.forEach((s,j)=>s.hidden=j!==i);const last=steps.length-1;
  $('stepTxt').textContent=i<last?'Step '+(i+1)+' of '+last:'Review';$('progBar').style.width=((i+1)/steps.length*100)+'%';
  $('back').disabled=i===0;$('back').style.visibility=i===0?'hidden':'visible';$('next').textContent=i===last?'Done':(i===last-1?'Review':'Next');
- if(i===last){const t=summary();$('sum').textContent=t;$('sendMail').href='mailto:hxeai.sg@gmail.com?subject='+encodeURIComponent('hXe onboarding: '+($('o_name').value.trim()||'new business'))+'&body='+encodeURIComponent(t)}
+ if(i===last){$('photoMsg').hidden=!items().some(it=>it.img);const t=summary();$('sum').textContent=t;$('sendMail').href='mailto:hxeai.sg@gmail.com?subject='+encodeURIComponent('hXe onboarding: '+($('o_name').value.trim()||'new business'))+'&body='+encodeURIComponent(t)}
  oform.scrollTop=0};
 const valid=()=>{if(cur===0){const nm=!!$('o_name').value.trim(),op=!!oform.querySelector('[name="Setup option"]:checked'),ok=nm&&op;$('err1').hidden=ok;if(!nm)$('o_name').focus();return ok}
  if(cur===steps.length-2){const ok=[...oform.querySelectorAll('[name="Consent"]')].every(c=>c.checked);$('err6').hidden=ok;return ok}return true};
@@ -1442,7 +1491,7 @@ $('next').addEventListener('click',()=>{if(cur===steps.length-1){closeD(onb);ret
 $('back').addEventListener('click',()=>{if(cur>0)show(cur-1)});
 $('copySum').addEventListener('click',async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into an email to hxeai.sg@gmail.com or an Instagram message to @hxeai.sg.'}catch(e){$('copyMsg').textContent='Copy didn\'t work here. Select the text above and copy it.'}});
 let loaded=false;
-document.addEventListener('click',e=>{if(!e.target.closest('[data-onb]'))return;if(!loaded){load();loaded=true}show(0);openD(onb)});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-onb]'))return;if(!loaded){load();loaded=true;pmChips();preSync()}show(0);openD(onb)});
 const REV=[['Rachel T.',5,'g','2 days ago','Best pandan latte in the east. Staff remembered my oat milk order!'],
  ['Marcus L.',5,'w','3 days ago','Ordered the whole ondeh-ondeh cake for my mum\'s birthday. Booking through the chat took a minute.'],
  ['Priya S.',3,'g','5 days ago','Food was great, but we waited 25 minutes for a table on Saturday.'],
