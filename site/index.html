@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hXe AI Assistant</title>
-<meta name="description" content="hXe is an AI front counter for cafés and small businesses in Singapore. It answers customers on your website, WhatsApp and a table QR code, takes bookings, sends reminders and reports back on customers and sales.">
-<meta property="og:title" content="hXe: your business's AI front counter, open 24/7">
+<meta name="description" content="hXe builds custom websites for small businesses in Singapore, with an AI chatbot built in. It answers customers on your website, WhatsApp and a table QR code, takes bookings, sends reminders and reports back to you.">
+<meta property="og:title" content="hXe: custom websites with an AI chatbot built in">
 <link rel="icon" type="image/png" href="icon-180.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="Answers customers, takes bookings, sends reminders and reports back to you. Built for cafés and small businesses in Singapore.">
+<meta property="og:description" content="Your website, designed in your style, with an AI assistant that answers customers 24/7, takes bookings and reports back to you. For small businesses in Singapore.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -699,6 +699,52 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 .hxft a{color:#0a0a0a}
 @media(max-width:520px){.hxfab .hxt{display:none}.hxfab{padding:6px}.hxp{right:12px;bottom:12px;height:calc(100dvh - 24px)}}
 @media(prefers-reduced-motion:reduce){.hxfab,.hxp,.hxp:not(.on){transition:none}.hxb,.hxnudge{animation:none}.hxb.ty i{animation:none}}
+/* design studio */
+.studio{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start;margin-top:30px}
+.sctl{display:grid;gap:18px;padding:20px;border-radius:22px;background:#111;border:1px solid #262626;position:sticky;top:110px}
+.sg{display:grid;gap:8px}
+.sl{font-size:13px;font-weight:600;color:#a3a3a3;letter-spacing:.02em}
+.ssw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ssw button{display:grid;justify-items:center;gap:6px;padding:0;border:0;background:none;color:#d4d4d4;font:inherit;font-size:11.5px;cursor:pointer}
+.ssw button i{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);border:2px solid #333;transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s}
+.ssw button:hover i{transform:scale(1.08)}
+.ssw button[aria-pressed=true] i{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.ssw button[aria-pressed=true]{color:#fff;font-weight:600}
+.sseg{display:flex;flex-wrap:wrap;gap:6px}
+.sseg button{flex:1;min-height:38px;padding:0 6px;border-radius:999px;border:1px solid #333;background:transparent;color:#d4d4d4;font:inherit;font-size:13.5px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.sseg button[aria-pressed=true]{background:#fff;color:#0a0a0a;border-color:#fff;font-weight:600}
+.sctl input{width:100%;min-height:42px;padding:0 14px;border-radius:12px;border:1px solid #333;background:#0a0a0a;color:#fafafa;font:inherit;font-size:15px}
+.sctl input:focus{outline:2px solid #fff;outline-offset:1px}
+.snote{margin:0;font-size:13px;color:#a3a3a3;line-height:1.5}
+.sbtns{display:grid;gap:8px}
+.sbtns .btn{width:100%;min-height:46px;padding:0 14px}
+.studio .bwx iframe{height:min(820px,86vh)}
+/* home: custom websites section */
+.stylewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.tmini{position:relative;height:380px}
+.tm{position:absolute;width:68%;height:270px;border-radius:18px;background:var(--b);border:1px solid rgba(0,0,0,.08);box-shadow:0 24px 50px rgba(0,0,0,.14);overflow:hidden;padding:44px 20px 20px;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.tm .tb{position:absolute;inset:0 0 auto;height:30px;background:rgba(0,0,0,.06)}
+.tm .tb::before{content:"";position:absolute;left:12px;top:11px;width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.2);box-shadow:13px 0 0 rgba(0,0,0,.2),26px 0 0 rgba(0,0,0,.2)}
+.tm b{display:block;width:62%;height:18px;border-radius:var(--r);background:var(--ink)}
+.tm s{display:block;width:84%;height:9px;margin-top:12px;border-radius:9px;background:var(--ink);opacity:.25}
+.tm s.sh{width:58%;margin-top:8px}
+.tm em{display:block;width:96px;height:30px;margin-top:18px;border-radius:var(--r);background:var(--a)}
+.tm u{position:absolute;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;background:var(--a)}
+.tm.t1{--a:#2f5e46;--b:#f7f1e6;--ink:#1d1d1b;--r:6px;left:0;top:0;transform:rotate(-5deg)}
+.tm.t2{--a:#c2547a;--b:#fbf3f5;--ink:#2b1a20;--r:16px;left:16%;top:50px;transform:rotate(2deg)}
+.tm.t3{--a:#e9c46a;--b:#15161a;--ink:#f4f1ea;--r:2px;left:32%;top:100px;transform:rotate(6deg)}
+.tmini:hover .t1{transform:rotate(-8deg) translate(-14px,-6px)}.tmini:hover .t3{transform:rotate(9deg) translate(14px,8px)}
+/* onboarding theme picker */
+.thpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.thpick label{display:grid;justify-items:center;gap:6px;padding:10px 6px;border:1px solid var(--line);border-radius:14px;font-size:13.5px;cursor:pointer;position:relative}
+.thpick input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.thpick i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);border:1px solid rgba(0,0,0,.15)}
+.thpick label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.thpick label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:1100px){.studio{grid-template-columns:minmax(0,1fr)}.sctl{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.sctl .sg:first-child,.snote,.sbtns{grid-column:1/-1}.sbtns{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.stylewrap{grid-template-columns:minmax(0,1fr)}.tmini{height:330px}}
+@media(max-width:600px){.sctl{grid-template-columns:minmax(0,1fr)}.studio .bwx iframe{height:640px}.tm{width:78%;height:230px}}
+@media(prefers-reduced-motion:reduce){.tm,.sw button i,.seg button{transition:none}}
 </style>
 </head>
 <body>
@@ -715,8 +761,8 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
   <div class="wrap stage">
     <div class="copyb">
       <div class="biglogo" aria-label="hXe">h<i>X</i>e</div>
-      <h1>Your business's AI front counter, open 24/7</h1>
-      <p class="lead">hXe answers your customers on your website, WhatsApp and a table QR code. It takes bookings, sends reminders, and reports back to you on customers and sales.</p>
+      <h1>Custom websites with an AI assistant built in</h1>
+      <p class="lead">We design your website in your style and build in an AI chatbot that answers customers 24/7, on your site, WhatsApp and a table QR code. It takes bookings, sends reminders, and reports back to you.</p>
       <div class="ctas hbtns"><button type="button" class="btn" data-jump="sec-how">How it works <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><button type="button" class="btn ghost" data-jump="sec-who">Who it's for <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
     </div>
     <div class="dev">
@@ -791,6 +837,28 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 </header>
 
 
+<section class="band" id="sec-style">
+  <div class="wrap stylewrap">
+    <div>
+      <p class="eyebrow">Custom websites</p>
+      <h2>A website made for you, with AI built in</h2>
+      <p class="lead" style="margin-top:14px">No cookie-cutter templates. We design your site around your brand, menu and customers, then build in an AI assistant that knows your business inside out.</p>
+      <ul class="fpts">
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Your colours, fonts, logo and photos</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Menu, bookings and allergen info built in</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> An AI chatbot with your name and your tone</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Already have a website? We add the chatbot to it</li>
+      </ul>
+      <div class="ctas" style="margin-top:26px"><a class="btn" href="#mockup">Try the design studio</a></div>
+    </div>
+    <div class="tmini" aria-hidden="true">
+      <div class="tm t1"><i class="tb"></i><b></b><s></s><s class="sh"></s><em></em><u></u></div>
+      <div class="tm t2"><i class="tb"></i><b></b><s></s><s class="sh"></s><em></em><u></u></div>
+      <div class="tm t3"><i class="tb"></i><b></b><s></s><s class="sh"></s><em></em><u></u></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="sec-features">
   <div class="wrap">
     <h2>One assistant, four jobs</h2>
@@ -851,13 +919,24 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 </section>
 <section class="band dark mock" id="sec-mock">
   <div class="wrap">
-    <p class="eyebrow">Live mock-up</p>
-    <h2>Step inside a sample café website</h2>
-    <p class="lead">This is the kind of website we build, with hXe built in. Everything works: browse the menu, filter out allergens, book a table, or ask the chat anything.</p>
-    <div class="mtry"><span><b>Try:</b> tap a dish</span><span>Hide dishes with nuts</span><span>Book a table for Saturday</span><span>Ask the chat “is the kaya toast nut-free?”</span></div>
-    <div class="bwx">
-      <div class="bwb"><i></i><i></i><i></i><span>pandanco.sg</span><a href="cafe.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
-      <iframe src="cafe.html" title="Sample café website: Pandan &amp; Co." loading="lazy"></iframe>
+    <p class="eyebrow">Design studio</p>
+    <h2>Step inside a sample website, then make it yours</h2>
+    <p class="lead">Every website we build is designed around your brand, with the AI chat built in. Change the colours, fonts and chat assistant below and the sample site updates live. Everything inside it works too.</p>
+    <div class="studio">
+      <div class="sctl" aria-label="Customise the sample website">
+        <div class="sg"><span class="sl" id="lTheme">Colour theme</span><div class="ssw" id="stTheme" role="group" aria-labelledby="lTheme"></div></div>
+        <div class="sg"><span class="sl" id="lFont">Font style</span><div class="sseg" id="stFont" role="group" aria-labelledby="lFont"></div></div>
+        <div class="sg"><span class="sl" id="lCorner">Corners</span><div class="sseg" id="stCorner" role="group" aria-labelledby="lCorner"></div></div>
+        <div class="sg"><label class="sl" for="stBot">Chat assistant name</label><input type="text" id="stBot" maxlength="40" value="Pandan &amp; Co."></div>
+        <div class="sg"><label class="sl" for="stGreet">Greeting message</label><input type="text" id="stGreet" maxlength="200" placeholder="Hi! Ask me about our menu or bookings."></div>
+        <div class="sg"><span class="sl" id="lPos">Chat button</span><div class="sseg" id="stPos" role="group" aria-labelledby="lPos"></div></div>
+        <p class="snote">These are a few presets to play with. Your real site uses your own logo, photos, colours and menu.</p>
+        <div class="sbtns"><button type="button" class="btn" data-onb>Get a website like this</button><button type="button" class="btn ghost" id="stReset">Reset</button></div>
+      </div>
+      <div class="bwx">
+        <div class="bwb"><i></i><i></i><i></i><span>pandanco.sg</span><a id="stOpen" href="cafe.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <iframe id="stFrame" src="cafe.html" title="Sample café website: Pandan &amp; Co." loading="lazy"></iframe>
+      </div>
     </div>
   </div>
 </section>
@@ -890,7 +969,8 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
   <div class="wrap" style="max-width:860px">
     <h2 style="margin-bottom:22px">Questions owners ask</h2>
     <details><summary>Will it give customers wrong answers?</summary><p>It only answers from the information you approve. If it isn't sure, it says so and passes the chat to your staff.</p></details>
-    <details><summary>I don't have a website. Can I still use it?</summary><p>Yes. Customers can scan a QR code on your tables or tap the link in your Instagram bio, or message you on WhatsApp.</p></details>
+    <details><summary>I don't have a website. Can I still use it?</summary><p>Yes. We can design one for you in your style, with the chat built in. Or skip the website: customers can scan a QR code on your tables, tap the link in your Instagram bio, or message you on WhatsApp.</p></details>
+    <details><summary>Can I choose how my website and chatbot look?</summary><p>Yes. Your colours, fonts, logo, photos, and your chat assistant's name and greeting. Try a few looks in the <a href="#mockup">design studio</a>.</p></details>
     <details><summary>Can my staff still reply on WhatsApp themselves?</summary><p>Yes. Your number keeps working on the WhatsApp Business app, so staff can jump into any chat.</p></details>
     <details><summary>What about my customers' data?</summary><p>Chats are used only to answer customers and build your report. We follow Singapore's PDPA, and diners can opt out of reminders anytime.</p></details>
     <details><summary>How much does it cost?</summary><p>Plans start from S$79 a month, or a one-time fee if you'd rather own it. See the <a href="#pricing">pricing page</a> for details.</p></details>
@@ -957,7 +1037,7 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 </section>
 </main>
 <footer class="band dark" style="padding-block:32px">
-  <div class="wrap"><b>hXe · AI front counter for small businesses · Singapore</b><span>Instagram: <a href="https://www.instagram.com/hxeai.sg/" target="_blank" rel="noopener">@hxeai.sg</a> · Email: <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a> · <a href="#privacy">Privacy</a> · The café in the demo is fictional.</span></div>
+  <div class="wrap"><b>hXe · Custom websites and AI chatbots · Singapore</b><span>Instagram: <a href="https://www.instagram.com/hxeai.sg/" target="_blank" rel="noopener">@hxeai.sg</a> · Email: <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a> · <a href="#privacy">Privacy</a> · The café in the demo is fictional.</span></div>
 </footer>
 
 <dialog class="dd" id="dish" aria-labelledby="dName">
@@ -1014,6 +1094,31 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
         </div>
       </div>
       <p class="err" id="err1" hidden>Please enter your business name and choose a setup option.</p>
+    </fieldset>
+    <fieldset data-s="Website and branding" hidden>
+      <legend>Website and branding</legend>
+      <div class="f"><span>What do you need?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Website" value="Build me a new website with the chat built in"><b>A new website</b><span>We design and build it in your style, with the AI chat built in.</span></label>
+          <label class="opt"><input type="radio" name="Website" value="Add the chat to my existing website"><b>Add chat to my website</b><span>Keep your current site. We add the chat button to it.</span></label>
+          <label class="opt"><input type="radio" name="Website" value="No website: QR code and WhatsApp only"><b>No website for now</b><span>Customers chat through a table QR code and WhatsApp.</span></label>
+        </div>
+      </div>
+      <div class="f"><span>Pick a starting look (we'll tailor it to your brand)</span><div class="thpick">
+        <label><input type="radio" name="Theme" value="Pandan (green and cream)"><i style="--a:#2f5e46;--b:#f7f1e6"></i>Pandan</label>
+        <label><input type="radio" name="Theme" value="Kopi (brown and latte)"><i style="--a:#6b4226;--b:#f6efe8"></i>Kopi</label>
+        <label><input type="radio" name="Theme" value="Ocean (blue and white)"><i style="--a:#1f5f8b;--b:#f2f6f9"></i>Ocean</label>
+        <label><input type="radio" name="Theme" value="Blossom (pink and blush)"><i style="--a:#c2547a;--b:#fbf3f5"></i>Blossom</label>
+        <label><input type="radio" name="Theme" value="Midnight (dark and gold)"><i style="--a:#e9c46a;--b:#15161a"></i>Midnight</label>
+        <label><input type="radio" name="Theme" value="Match my own brand colours"><i style="background:conic-gradient(#e4572e,#f2b632,#2fbf71,#1f5f8b,#c2547a,#e4572e)"></i>My brand</label>
+      </div></div>
+      <div class="g2">
+        <div class="f"><label for="o_font">Font style</label><select id="o_font" name="Font style"><option>Classic (elegant serif headings)</option><option>Modern (clean and bold)</option><option>Friendly (soft and rounded)</option><option>Elegant (fine serif)</option><option>Not sure, you decide</option></select></div>
+        <div class="f"><label for="o_brand">Brand colours (if you have them)</label><input type="text" id="o_brand" name="Brand colours" placeholder="e.g. dark green and cream"></div>
+        <div class="f"><label for="o_bot">Name for your chat assistant</label><input type="text" id="o_bot" name="Assistant name" placeholder="e.g. Pandan &amp; Co. or a fun name"></div>
+        <div class="f"><label for="o_logo">Logo and photos</label><input type="text" id="o_logo" name="Logo and photos" placeholder="Google Drive link, or we'll ask later"></div>
+      </div>
+      <div class="f"><label for="o_like">Websites you like the look of (optional)</label><textarea id="o_like" name="Websites they like"></textarea></div>
     </fieldset>
     <fieldset data-s="Opening hours and location" hidden>
       <legend>Opening hours and location</legend>
@@ -1622,7 +1727,7 @@ route();
 const hxP=$('hxPanel'),hxM=$('hxMsgs'),hxQ=$('hxQ'),hxFab=$('hxFab');let hxStarted=false,hxBusy=false,hxFlow=null;
 const hxEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const hxAdd=(html,cls)=>{const d=document.createElement('div');d.className='hxb'+(cls?' '+cls:'');d.innerHTML=html;hxM.appendChild(d);hxM.scrollTop=hxM.scrollHeight;return d};
-const HXA={pricing:['See pricing','#pricing'],showcase:['See the Showcase','#showcase'],mockup:['Try the mock-up site','#mockup'],chat:['Website chat demo','#chat'],whatsapp:['WhatsApp demo','#whatsapp'],bookings:['Bookings demo','#bookings'],reports:['Reports demo','#reports'],faq:['Read the FAQ','#faq'],contact:['Contact us','#contact'],privacy:['Privacy notice','#privacy'],start:['Start onboarding','onb'],plan:['Help me pick a plan','plan']};
+const HXA={pricing:['See pricing','#pricing'],showcase:['See the Showcase','#showcase'],mockup:['Try the design studio','#mockup'],chat:['Website chat demo','#chat'],whatsapp:['WhatsApp demo','#whatsapp'],bookings:['Bookings demo','#bookings'],reports:['Reports demo','#reports'],faq:['Read the FAQ','#faq'],contact:['Contact us','#contact'],privacy:['Privacy notice','#privacy'],start:['Start onboarding','onb'],plan:['Help me pick a plan','plan']};
 const PLANB=PL.B,PLANA=PL.A;
 const planLine=p=>'<b>'+p.n+'</b>: S$'+p.p+'/month + S$'+p.s+' setup. '+p.d+'.';
 const KB=[
@@ -1632,11 +1737,12 @@ const KB=[
  {k:/yearly|annual|discount|cheaper|promo/,a:'Pay yearly and you get 12 months for the price of 10, so 2 months free.',acts:['pricing']},
  {k:/outlet|branch|location|more than one|multiple shop/,a:'Each extra outlet adds 50% to the monthly price and S$100 to setup. One plan covers all the outlets you choose.',acts:['pricing']},
  {k:/price|cost|how much|\bfees?\b|\bplans?\b|cheap|expensive|afford|budget|subscription|pay/,a:'Monthly plans (we run everything):\n'+PLANB.map(planLine).join('\n')+'\nAI and WhatsApp costs are included up to each plan\'s limit. There\'s also a one-time option if you\'d rather own it.',acts:['pricing','plan']},
- {k:/what (is|does) hxe|who are you|what do you (do|sell|offer)|about hxe/,a:'hXe is an AI front counter for small businesses, starting with cafés and restaurants in Singapore. It does four jobs:\n• answers customers on your website and a table QR code\n• replies on your WhatsApp number\n• takes bookings and sends reminders\n• sends you a weekly report on what customers asked and wanted',acts:['showcase','plan']},
+ {k:/what (is|does) hxe|who are you|what do you (do|sell|offer)|about hxe/,a:'hXe builds custom websites with an AI chatbot built in, for small businesses in Singapore (starting with cafés and restaurants). Your site is designed in your style, and the assistant does four jobs:\n• answers customers on your website and a table QR code\n• replies on your WhatsApp number\n• takes bookings and sends reminders\n• sends you a weekly report on what customers asked and wanted',acts:['showcase','plan']},
  {k:/whatsapp|whats app/,a:'Customers message the WhatsApp number they already know, and hXe replies in seconds, day or night. Your staff can still jump into any chat from the WhatsApp Business app. WhatsApp is included from the Growth plan.',acts:['whatsapp']},
  {k:/book|reserv|reminder|no.?show|table/,a:'hXe takes bookings in the chat and sends a WhatsApp reminder before each one. Guests reply to confirm or cancel, and cancelled slots open up straight away. Included from the Growth plan.',acts:['bookings']},
  {k:/report|insight|analytic|data on|missed|dashboard|weekly|\bpos\b|sales|revenue/,a:'Every week you get a short report: questions answered, what customers asked for that you don\'t offer (missed demand), reviews, bookings and no-shows. On Pro, we add sales from your POS exports: revenue, best sellers and busy days.',acts:['reports']},
- {k:/no website|don.?t have a (web)?site|without a website|need a website|build.*website|make.*website/,a:'You don\'t need one. Customers can scan a QR code on your tables, tap the link in your Instagram bio, or message you on WhatsApp. We can also build you a simple website with your menu and the chat built in, like our mock-up.',acts:['mockup']},
+ {k:/theme|design|\bcustomi[sz]|\bcustom (website|site|design)|colou?r|font|\blooks?\b|brand|\bstyle|logo|personali[sz]e/,a:'Every website we build is made in your style: your colours, fonts, logo and photos. You can also name your chat assistant and choose its greeting. Try a few looks in the design studio, and the sample site changes live.',acts:['mockup']},
+ {k:/no website|don.?t have a (web)?site|without a website|need a website|build.*website|make.*website/,a:'You don\'t need one. Customers can scan a QR code on your tables, tap the link in your Instagram bio, or message you on WhatsApp. We can also design a website for you, in your style, with your menu and the chat built in.',acts:['mockup']},
  {k:/existing website|my website|wix|squarespace|wordpress|shopify|already have|plug|embed|add it to/,a:'Yes, we add a small chat button to your existing site with one snippet of code. It works with most website builders that allow code snippets, like Wix, Squarespace, WordPress and Shopify. We handle it for you.',acts:['chat']},
  {k:/wrong|mistake|accura|hallucin|make things up|reliable|trust|\blie\b/,a:'It only answers from the information you approve. If it isn\'t sure, it says so and passes the chat to your staff, so customers never get a made-up answer. Questions it couldn\'t answer show up in your report so you can fill the gaps.',acts:['faq']},
  {k:/allerg|halal|dietary|vegetarian|gluten|\bnuts?\b/,a:'Your menu gets allergen icons on every dish, and the assistant answers allergy and dietary questions from the details you provide. For safety, it always reminds customers to tell your staff about allergies when ordering.',acts:['mockup']},
@@ -1686,6 +1792,30 @@ hxM.addEventListener('click',e=>{const b=e.target.closest('[data-hxa]');if(!b)re
 /* gentle nudge once per visit; hide the button over the mock-up on small screens */
 try{if(!sessionStorage.getItem('hxSeen'))setTimeout(()=>{if(!hxStarted){$('hxNudge').hidden=false;setTimeout(()=>{$('hxNudge').hidden=true},7000)}},9000)}catch(e){}
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting)&&innerWidth<900;hxFab.classList.toggle('away',v||hxP.classList.contains('on'))},{threshold:.15}).observe($('sec-mock'));
+}
+
+/* design studio: live theming of the sample site */
+{
+const TH=[['pandan','Pandan','#2f5e46','#f7f1e6'],['kopi','Kopi','#6b4226','#f6efe8'],['ocean','Ocean','#1f5f8b','#f2f6f9'],['blossom','Blossom','#c2547a','#fbf3f5'],['midnight','Midnight','#e9c46a','#15161a']];
+const FO=[['classic','Classic'],['modern','Modern'],['friendly','Friendly'],['elegant','Elegant']];
+const CO=[['sharp','Sharp'],['soft','Soft'],['round','Round']];
+const PO=[['left','Left'],['right','Right']];
+const DEF={theme:'pandan',font:'classic',corners:'soft',pos:'right',bot:'Pandan & Co.',greet:''};
+let ST={...DEF};
+const fr=$('stFrame');
+$('stTheme').innerHTML=TH.map(t=>'<button type="button" data-v="'+t[0]+'" aria-pressed="false"><i style="--a:'+t[2]+';--b:'+t[3]+'"></i>'+t[1]+'</button>').join('');
+const segs=[['stFont',FO,'font'],['stCorner',CO,'corners'],['stPos',PO,'pos']];
+segs.forEach(([id,L])=>{$(id).innerHTML=L.map(x=>'<button type="button" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>').join('')});
+const ui=()=>{$('stTheme').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST.theme));segs.forEach(([id,,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST[k])));$('stBot').value=ST.bot;$('stGreet').value=ST.greet};
+const push=()=>{try{fr.contentWindow.postMessage({type:'hxe-theme',...ST},'*')}catch(e){}
+ const q=new URLSearchParams();for(const k in ST)if(ST[k]!==DEF[k])q.set(k,ST[k]);$('stOpen').href='cafe.html'+(q.toString()?'?'+q:'')};
+$('stTheme').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.theme=b.dataset.v;ui();push()});
+segs.forEach(([id,,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST[k]=b.dataset.v;ui();push()}));
+let tT=0;const typed=()=>{clearTimeout(tT);tT=setTimeout(()=>{ST.bot=$('stBot').value;ST.greet=$('stGreet').value;push()},250)};
+$('stBot').addEventListener('input',typed);$('stGreet').addEventListener('input',typed);
+$('stReset').addEventListener('click',()=>{ST={...DEF};ui();push()});
+fr.addEventListener('load',push);
+ui();
 }
 
 }
