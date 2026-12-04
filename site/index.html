@@ -879,6 +879,17 @@ nav.hide{transform:translateY(-100%)}
  .fx{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
  .hxfab{bottom:calc(16px + env(safe-area-inset-bottom));right:14px}
 }
+/* website add-on on pricing */
+.addon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;margin-top:28px;padding:26px 28px;border:1px solid var(--line);border-radius:22px;background:#fafafa}
+.addon h3{font-size:24px;letter-spacing:-.02em}
+.addon p{margin:8px 0 0;color:var(--muted);max-width:60ch}
+.addon .mlink{display:inline-block;margin-top:8px}
+.ap{display:grid;justify-items:end;gap:2px;text-align:right}
+.ap b{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.ap span{color:var(--muted)}
+.ap small{color:var(--muted);font-size:14px}
+.ap em{font-style:normal;margin-top:8px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#0a0a0a;color:#fff}
+@media(max-width:700px){.addon{grid-template-columns:minmax(0,1fr);padding:20px}.ap{justify-items:start;text-align:left}}
 </style>
 </head>
 <body>
@@ -1092,6 +1103,10 @@ nav.hide{transform:translateY(-100%)}
     <div class="plans" id="plans"></div>
     <p class="note" id="pNote"></p>
     <p class="note" id="pLic"></p>
+    <div class="addon">
+      <div><span class="eyebrow" style="margin:0 0 8px;display:block">Add-on</span><h3>Need a website?</h3><p>A café website made in your style: Home, Menu with allergen icons, Book and Visit pages, with the AI chat built in. One round of changes included. Already have a website? We add the chat to it for free.</p><a class="mlink" href="#mockup">See a sample website →</a></div>
+      <div class="ap"><b>S$490</b><span>one-time</span><small>or S$45 a month for 12 months</small><em>Founding cafés: S$290</em></div>
+    </div>
     <h2 style="margin:56px 0 20px;font-size:clamp(26px,3vw,34px)">Compare plans</h2>
     <div class="scroll"><table class="cmp" id="cmp"></table></div>
     <button type="button" class="btn" data-onb style="margin-top:32px">Start onboarding</button>
@@ -1108,6 +1123,7 @@ nav.hide{transform:translateY(-100%)}
     <details><summary>Can my staff still reply on WhatsApp themselves?</summary><p>Yes. Your number keeps working on the WhatsApp Business app, so staff can jump into any chat.</p></details>
     <details><summary>What about my customers' data?</summary><p>Chats are used only to answer customers and build your report. We follow Singapore's PDPA, and diners can opt out of reminders anytime.</p></details>
     <details><summary>How much does it cost?</summary><p>Plans start from S$79 a month, or a one-time fee if you'd rather own it. See the <a href="#pricing">pricing page</a> for details.</p></details>
+    <details><summary>How much is a website?</summary><p>S$490 one-time, or S$45 a month for 12 months, on top of your plan. That covers a café website in your style with Home, Menu, Book and Visit pages and the chat built in. If you already have a website, we add the chat to it for free.</p></details>
   </div>
 </section>
 </main>
@@ -1241,8 +1257,8 @@ nav.hide{transform:translateY(-100%)}
       <legend>Website and branding</legend>
       <div class="f"><span>What do you need?</span>
         <div class="opts">
-          <label class="opt"><input type="radio" name="Website" value="Build me a new website with the chat built in"><b>A new website</b><span>We design and build it in your style, with the AI chat built in.</span></label>
-          <label class="opt"><input type="radio" name="Website" value="Add the chat to my existing website"><b>Add chat to my website</b><span>Keep your current site. We add the chat button to it.</span></label>
+          <label class="opt"><input type="radio" name="Website" value="Build me a new website with the chat built in"><b>A new website</b><span>We design and build it in your style, with the AI chat built in. S$490 one-time, or S$45 a month for 12 months.</span></label>
+          <label class="opt"><input type="radio" name="Website" value="Add the chat to my existing website"><b>Add chat to my website</b><span>Keep your current site. We add the chat button to it, at no extra cost.</span></label>
           <label class="opt"><input type="radio" name="Website" value="No website: QR code and WhatsApp only"><b>No website for now</b><span>Customers chat through a table QR code and WhatsApp.</span></label>
         </div>
       </div>
@@ -1963,6 +1979,7 @@ const planLine=p=>'<b>'+p.n+'</b>: S$'+p.p+'/month + S$'+p.s+' setup. '+p.d+'.';
 const KB=[
  {k:/how (does it|do you|it) work|process|steps|set ?up|onboard|how long|how fast|\btech\b|install|get it running/,a:'Three steps:\n1. Fill in the onboarding form (menu, hours, FAQs, policies). It takes about 15 minutes.\n2. We set everything up and test it with you. You\'re live in a few days, no tech skills needed.\n3. Customers get answered 24/7 and you get your reports.',acts:['start','faq']},
  {k:/feature|can it do|what can|include|capabilit/,a:'Here\'s what hXe can do:\n• <b>Website and table QR chat</b>: menu, prices, allergens, hours, halal, pets, delivery\n• <b>WhatsApp auto-replies</b> on your usual number\n• <b>Bookings and reminders</b>, with one-tap confirm or cancel\n• <b>Owner reports</b>: missed demand, reviews, bookings and POS sales\nPick one to see it in action:',acts:['chat','whatsapp','bookings','reports']},
+ {k:/(website|site).*(cost|price|how much|fee|charge)|(cost|price|how much|fee).*(website|site)/,a:'A café website is <b>S$490 one-time</b>, or S$45 a month for 12 months, on top of your plan. It includes Home, Menu (with allergen icons), Book and Visit pages in your style, with the chat built in, plus one round of changes. Already have a website? We add the chat for free.',acts:['mockup','pricing']},
  {k:/one.?time|own it|buy outright|self.?host|you own|skeleton|my own account|lifetime/,a:'If you\'d rather own it, there\'s a one-time option set up in your own accounts:\n'+PLANA.map(p=>'<b>'+p.n+'</b>: S$'+p.p.toLocaleString('en-SG')+' one-time. '+p.d+'.').join('\n')+'\nYou then pay your own AI and WhatsApp usage directly. Each copy is licensed per outlet.',acts:['pricing']},
  {k:/yearly|annual|discount|cheaper|promo/,a:'Pay yearly and you get 12 months for the price of 10, so 2 months free.',acts:['pricing']},
  {k:/outlet|branch|location|more than one|multiple shop/,a:'Each extra outlet adds 50% to the monthly price and S$100 to setup. One plan covers all the outlets you choose.',acts:['pricing']},
@@ -2068,7 +2085,7 @@ const KB=[
  [/setup option|own it|run it|option a|option b|difference/,'Two ways to set up hXe:\n• <b>We run it for you</b>: we host and manage everything, including updates and reports. You pay monthly.\n• <b>You own it</b>: we build it into your own website and accounts, so customer data stays with you. You pay once, plus your own AI and WhatsApp costs.\nMost cafés pick "We run it" because there\'s nothing to manage.'],
  [/must|required|mandatory|compulsory|skip|don.?t know|not sure|unsure|leave (it )?blank|empty/,'Only three things are required: your <b>business name</b>, a <b>setup option</b>, and the <b>three tick boxes</b> on the last step. Skip anything you\'re unsure about. We\'ll go through the rest with you on a call.'],
  [/save|later|come back|lose|continue|close/,'Your answers save automatically on this device as you type. You can close the form and continue later on the same phone or computer.'],
- [/which website|website option|new website|existing website|no website|add chat/,'• <b>A new website</b>: pick this if you don\'t have a site, or want a nicer one. We design it in your style with the chat built in.\n• <b>Add chat to my website</b>: keep your current site, and we add the chat button.\n• <b>No website for now</b>: customers chat through a table QR code and WhatsApp.'],
+ [/which website|website option|new website|existing website|no website|add chat/,'• <b>A new website</b>: pick this if you don\'t have a site, or want a nicer one. We design it in your style with the chat built in (S$490 one-time, or S$45 a month for 12 months).\n• <b>Add chat to my website</b>: keep your current site, and we add the chat button for free.\n• <b>No website for now</b>: customers chat through a table QR code and WhatsApp.'],
  [/logo/,'No logo? No problem. We can start with a clean text logo in your café\'s name, and you can add a proper one later. Just leave the box empty.'],
  [/photo|image|picture|drive|upload|attach/,'For each menu item, tap "Add a photo of this item". For your logo and other photos, paste a Google Drive link, or send them to us on Instagram (@hxeai.sg) or email after you submit. Photos can\'t go into the email automatically, so please attach them when it opens.'],
  [/closed|day off|rest day/,'Tick the <b>Closed</b> box next to that day. You can leave its opening and closing times empty.'],
