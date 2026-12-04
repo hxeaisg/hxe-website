@@ -6,6 +6,14 @@
 <title>hXe AI Assistant</title>
 <meta name="description" content="hXe is an AI front counter for cafés and small businesses in Singapore. It answers customers on your website, WhatsApp and a table QR code, takes bookings, sends reminders and reports back on customers and sales.">
 <meta property="og:title" content="hXe: your business's AI front counter, open 24/7">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hxe-ai.hxeai-sg.workers.dev/">
+<meta property="og:image" content="https://hxe-ai.hxeai-sg.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Answers customers, takes bookings, sends reminders and reports back to you. Built for cafés and small businesses in Singapore.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -287,6 +295,8 @@ footer{flex:none}
 .plan .btn{justify-self:stretch}
 .plan.pop .btn{--btn:#fff;--btnink:#0a0a0a}
 .note{margin-top:22px;color:var(--muted);font-size:15px;max-width:80ch}
+#pLic{margin-top:10px}
+#pLic b{color:var(--ink)}
 .cmp{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 .cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center}
 .cmp th:first-child,.cmp td:first-child{text-align:left}
@@ -536,6 +546,7 @@ footer{flex:none}
   <div class="wrap">
     <div class="plans" id="plans"></div>
     <p class="note" id="pNote"></p>
+    <p class="note" id="pLic"></p>
     <h2 style="margin:56px 0 20px;font-size:clamp(26px,3vw,34px)">Compare plans</h2>
     <div class="scroll"><table class="cmp" id="cmp"></table></div>
     <button type="button" class="btn" data-onb style="margin-top:32px">Start onboarding</button>
@@ -717,9 +728,10 @@ footer{flex:none}
       <div class="f"><span>Consent *</span>
         <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px"><input type="checkbox" name="Consent" value="Information is accurate" required style="accent-color:#0a0a0a;width:18px;height:18px;margin-top:3px;flex:none">The information is accurate, and I'll tell hXe when prices, hours or policies change.</label>
         <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px"><input type="checkbox" name="Consent" id="c2" value="PDPA processing agreed" required style="accent-color:#0a0a0a;width:18px;height:18px;margin-top:3px;flex:none"><span id="c2t">hXe may process my customers' messages and bookings only to answer them, send reminders and prepare my reports, in line with Singapore's PDPA.</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px"><input type="checkbox" name="Consent" value="Licence terms agreed" required style="accent-color:#0a0a0a;width:18px;height:18px;margin-top:3px;flex:none">I agree that hXe is licensed to my business for the outlets I've listed, and I won't copy, resell or share it with another business.</label>
       </div>
       <p class="hint" style="margin:0">Read our <a href="#privacy" data-close>privacy notice</a>.</p>
-      <p class="err" id="err6" hidden>Please tick both consent boxes to continue.</p>
+      <p class="err" id="err6" hidden>Please tick all three boxes to continue.</p>
     </fieldset>
     <fieldset data-s="Review" hidden>
       <legend>Review and send</legend>
@@ -1054,6 +1066,7 @@ const renderPricing=()=>{
   return '<div class="plan'+(p.pop?' pop':'')+'">'+(p.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p><button type="button" class="btn'+(p.pop?'':' ghost')+'" data-onb>Get started</button><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul></div>'}).join('');
  $('pNote').textContent=A?'You pay your own AI and WhatsApp usage directly, roughly S$10–30 a month for a small café. Optional care plan: S$39 a month for menu and price updates, fixes and check-ins, or S$29 per change. Each extra outlet adds 50% to the price.'
   :'Each extra outlet adds 50% to the monthly price and S$100 to setup. Yearly billing: pay for 10 months, get 12. AI and WhatsApp costs are included up to each plan\'s limit.';
+ $('pLic').innerHTML=A?'<b>Licensed per outlet.</b> Your copy is for your business and the outlets you pay for. It can\'t be resold, shared or reused for another business.':'<b>Licensed per outlet.</b> Your plan covers the outlets you choose. Each new outlet is added to your plan.';
  const hd='<thead><tr><th></th>'+PL[pr.mode].map(p=>'<th>'+p.n+'</th>').join('')+'</tr></thead>';
  $('cmp').innerHTML=hd+'<tbody>'+ROWS[pr.mode].map(([l,v])=>'<tr><td>'+l+'</td>'+v.map(x=>x===1?'<td aria-label="Included">'+CK.replace('<svg','<svg width="18" height="18"')+'</td>':x===0?'<td class="no" aria-label="Not included">–</td>':'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>';
 };
