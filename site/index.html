@@ -211,7 +211,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .dd .al li{display:flex;align-items:center;gap:10px}
 .dd .warn{font-size:13px;color:#5c5c5c}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0a0a0a;font-size:22px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.onb{width:min(780px,100vw);max-width:100vw;height:min(92vh,920px);max-height:100vh;border-radius:22px;overflow:hidden}
+.onb{width:min(780px,100vw);max-width:100vw;height:min(92vh,920px);height:min(92dvh,920px);max-height:100vh;max-height:100dvh;border-radius:22px;overflow:hidden}
 .onb[open]{display:flex;flex-direction:column}
 .oh{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid #ececec}
 .oh .logo{margin:0;color:#0a0a0a;font-size:22px}
@@ -329,7 +329,7 @@ footer{flex:none}
 .arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .arrow:hover{border-color:var(--ink)}
 .arrow:disabled{opacity:.35;cursor:default}
-.exs{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:start;margin-top:30px;border-top:1px solid var(--line)}
+.exs{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;overflow-y:hidden;transition:height .7s cubic-bezier(.65,0,.35,1);scroll-snap-type:x mandatory;scrollbar-width:none;align-items:start;margin-top:30px;border-top:1px solid var(--line)}
 .exs::-webkit-scrollbar{display:none}
 .exs:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .ex{scroll-snap-align:start;min-width:0;padding:30px 2px 6px}
@@ -718,7 +718,7 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 .snote{margin:0;font-size:13px;color:#a3a3a3;line-height:1.5}
 .sbtns{display:grid;gap:8px}
 .sbtns .btn{width:100%;min-height:46px;padding:0 14px}
-.studio .bwx iframe{height:min(820px,86vh)}
+.studio .bwx iframe{height:min(820px,86vh);height:min(820px,86dvh)}
 /* home: custom websites section */
 .stylewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
 .tmini{position:relative;height:380px}
@@ -823,6 +823,62 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 .rawsum summary{cursor:pointer;font-size:14px;color:#5c5c5c}
 .rawsum .sum{margin-top:10px}
 @media(prefers-reduced-motion:reduce){.oplan,.rcard{transition:none}}
+
+/* ===== mobile and touch polish ===== */
+summary{min-height:44px;display:flex;align-items:center}
+footer a{display:inline-block;padding:10px 2px;margin:-10px 0}
+.sseg button{min-height:44px}
+.sctl input{font-size:16px;min-height:46px}
+#stOpen{padding:8px 12px}
+.mlink{padding:10px 0}
+.rp,#chatClose,.xc{min-width:44px;min-height:44px}
+nav{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+nav.hide{transform:translateY(-100%)}
+#sec-mock,#sec-decks{scroll-margin-top:12px}
+.wend small,.snip .tm{font-size:11.5px}
+.wend em,.bkb em{font-size:11.5px}
+.bars2 div,.snip .bars div{font-size:11.5px}
+.dk small{font-size:12px}
+@media (hover:none){
+ .scpick button:hover,.card[data-fx]:hover,.oplan:hover,.hxfab:hover,.fc[data-pos="0"]:hover{transform:none}
+ .dish2:hover .pic{transform:none;box-shadow:none}
+ .btn:hover{transform:none}
+}
+@media (max-width:700px){
+ .band{padding-top:56px;padding-bottom:56px}
+ .studio{display:flex;flex-direction:column-reverse;gap:16px}
+ .studio .bwx iframe{height:62vh;height:62dvh;min-height:460px}
+ .sctl{gap:14px;padding:16px}
+ .feat{border-radius:24px;padding:20px}
+ .feat h2{font-size:28px}
+ .fpts li{font-size:15px}
+ .exlab{margin-top:30px}
+ .fc{padding:16px;border-radius:22px}
+ .deck{margin-top:18px}
+ .dctl{flex-direction:column;align-items:stretch}
+ .dctl .r{justify-content:space-between}
+ .bw .bwin{padding:12px}
+ .bwg{gap:10px}
+ .dish2 b{font-size:13px}
+ .wph{width:100%;max-width:300px}
+ .cal,.dash{padding:14px}
+ .tmini{height:300px}
+ .tm{height:210px;padding:40px 16px 16px}
+ .hxp{border-radius:20px}
+ .ohelp{min-height:44px}
+}
+@media (max-width:600px){
+ .onb{width:100vw;height:100vh;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+ .oh{padding:10px 14px}
+ .of{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+ .of .btn{min-height:48px;flex:1}
+ .octrls{gap:12px}
+ .osw{width:100%}
+ .orng{width:100%}
+ #dish{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0}
+ .fx{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ .hxfab{bottom:calc(16px + env(safe-area-inset-bottom));right:14px}
+}
 </style>
 </head>
 <body>
@@ -1851,7 +1907,8 @@ if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es.som
 xMode();
 /* examples slider */
 const exs=$('exs'),exBtns=[...$('exsw').querySelectorAll('button')],exTh=$('exsw').querySelector('.th');let exIdx=0;
-const setEx=i=>{exIdx=i;setTimeout(fvKick,0);exBtns.forEach((b,j)=>b.setAttribute('aria-selected',j===i));exTh.style.transform='translateX('+(i*100)+'%)';$('exPrev').disabled=i===0;$('exNext').disabled=i===exBtns.length-1};
+const fitEx=()=>{const ex=document.querySelectorAll('#exs .ex')[exIdx];if(ex)$('exs').style.height=ex.offsetHeight+'px'};
+const setEx=i=>{exIdx=i;setTimeout(fvKick,0);requestAnimationFrame(fitEx);exBtns.forEach((b,j)=>b.setAttribute('aria-selected',j===i));exTh.style.transform='translateX('+(i*100)+'%)';$('exPrev').disabled=i===0;$('exNext').disabled=i===exBtns.length-1};
 let exLock=0,exLockT=0;
 const unlockEx=()=>{exLock=0;clearTimeout(exLockT)};
 let exAnim=0;
@@ -2060,6 +2117,12 @@ P.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();e.prev
 onb.addEventListener('close',()=>{P.classList.remove('on');P.hidden=true});
 }
 
+/* phones: hide the top bar while scrolling down, show it when scrolling up */
+{const nv=document.querySelector('nav');let ly=scrollY,tk=false;
+ addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY;if(innerWidth<=700&&y>140&&y>ly+6)nv.classList.add('hide');else if(y<ly-6||y<=140||innerWidth>700)nv.classList.remove('hide');ly=y;tk=false})},{passive:true});
+ document.addEventListener('focusin',e=>{if(nv.contains(e.target))nv.classList.remove('hide')})}
+/* the feature slider is as tall as the feature on show, so no empty gap under short ones */
+if('ResizeObserver' in window){const ro=new ResizeObserver(()=>fitEx());document.querySelectorAll('#exs .ex').forEach(x=>ro.observe(x))}addEventListener('resize',fitEx);
 }
 </script>
 </body>
