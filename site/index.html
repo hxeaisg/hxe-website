@@ -665,6 +665,40 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 .mlink{display:inline-block;margin-top:22px;font-weight:600}
 @media(max-width:600px){.bwx iframe{height:640px}.bwx .bwb span{display:none}}
 @media(prefers-reduced-motion:reduce){.cw,.wchip,.note2,.rvq,.bars2 i,.mdr i,.dish2 .pic{transition:none}.cwm .b,.wrow.in,.wrow.flash,.slot.pulse .bkb,.slot.pulse .emp{animation:none}}
+.sr{position:absolute;left:-9999px}
+.hxfab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:999px;border:1px solid #e4e4e4;background:#fff;color:#0a0a0a;font:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.22);transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .4s}
+.hxfab:hover{transform:translateY(-3px)}
+.hxfab.away{opacity:0;transform:translateY(20px);pointer-events:none}
+.hxm{width:40px;height:40px;border-radius:50%;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:700;font-size:13px;letter-spacing:-.04em;flex:none}
+.hxm i{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
+.hxnudge{position:fixed;right:20px;bottom:80px;z-index:60;background:#0a0a0a;color:#fff;font-size:13.5px;padding:9px 13px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.2);animation:pgin .8s cubic-bezier(.16,1,.3,1)}
+.hxp{position:fixed;right:20px;bottom:20px;z-index:61;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100dvh - 40px));display:flex;flex-direction:column;background:#fff;color:#0a0a0a;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;transform-origin:bottom right;transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.hxp:not(.on){opacity:0;transform:translateY(20px) scale(.94);pointer-events:none;visibility:hidden;transition:opacity .35s,transform .4s,visibility 0s .4s}
+.hxh{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#0a0a0a;color:#fff}
+.hxh .hxm{background:#fff;color:#0a0a0a}.hxh .hxm i{-webkit-text-stroke:1px #0a0a0a}
+.hxh b{display:block;font-size:15.5px}.hxh small{font-size:12.5px;color:#a3a3a3}
+.hxh button{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+.hxmsgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px;background:#f6f6f6;scroll-behavior:smooth}
+.hxb{max-width:86%;padding:10px 13px;border-radius:16px;background:#fff;border:1px solid #e8e8e8;align-self:flex-start;font-size:14.5px;line-height:1.5;white-space:pre-line;animation:pgin .5s cubic-bezier(.16,1,.3,1)}
+.hxb.me{align-self:flex-end;background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.hxb.ty{display:flex;gap:4px;padding:13px 14px}
+.hxb.ty i{width:6px;height:6px;border-radius:50%;background:#b5b5b5;animation:blink 1.2s infinite}
+.hxb.ty i:nth-child(2){animation-delay:.2s}.hxb.ty i:nth-child(3){animation-delay:.4s}
+.hxb b{font-weight:600}
+.hxacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}
+.hxacts button{padding:7px 12px;border-radius:999px;border:1px solid #0a0a0a;background:#0a0a0a;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.hxacts button.alt{background:#fff;color:#0a0a0a}
+.hxqc{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;border-top:1px solid #eee;scrollbar-width:none}
+.hxqc::-webkit-scrollbar{display:none}
+.hxqc button{flex:none;padding:7px 12px;border-radius:999px;border:1px solid #d9d9d9;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:#0a0a0a}
+.hxqc button:hover{border-color:#0a0a0a}
+.hxsend{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #eee}
+.hxsend input{flex:1;min-width:0;padding:11px 14px;border-radius:999px;border:1px solid #d9d9d9;font:inherit;font-size:16px;color:#0a0a0a;background:#fff}
+.hxsend button{width:44px;height:44px;border-radius:50%;border:0;background:#0a0a0a;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.hxft{margin:0;padding:0 12px 10px;font-size:11.5px;color:#737373;text-align:center}
+.hxft a{color:#0a0a0a}
+@media(max-width:520px){.hxfab .hxt{display:none}.hxfab{padding:6px}.hxp{right:12px;bottom:12px;height:calc(100dvh - 24px)}}
+@media(prefers-reduced-motion:reduce){.hxfab,.hxp,.hxp:not(.on){transition:none}.hxb,.hxnudge{animation:none}.hxb.ty i{animation:none}}
 </style>
 </head>
 <body>
@@ -947,6 +981,15 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
   <div class="fxcap"><b id="fxCapT"></b><p id="fxCap"></p></div>
   <div class="fxact"><button type="button" class="btn" id="fxGo">Open the full walkthrough</button><button type="button" class="btn ghost" id="fxPause">Pause</button></div>
 </dialog>
+<button type="button" class="hxfab" id="hxFab" aria-label="Ask hXe a question" aria-expanded="false" aria-controls="hxPanel"><span class="hxm">h<i>X</i>e</span><span class="hxt">Ask hXe</span></button>
+<span class="hxnudge" id="hxNudge" hidden>Questions about hXe? Ask me</span>
+<div class="hxp" id="hxPanel" role="dialog" aria-label="Chat with the hXe assistant">
+  <div class="hxh"><span class="hxm">h<i>X</i>e</span><div><b>hXe assistant</b><small id="hxSt">Ask about features, pricing or setup</small></div><button type="button" id="hxClose" aria-label="Close chat">×</button></div>
+  <div class="hxmsgs" id="hxMsgs" aria-live="polite"></div>
+  <div class="hxqc" id="hxQc"></div>
+  <form class="hxsend" id="hxSend"><label for="hxQ" class="sr">Message</label><input id="hxQ" autocomplete="off" placeholder="Ask anything about hXe…"><button aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 20 21 12 3 4v6l12 2-12 2z" fill="currentColor"/></svg></button></form>
+  <p class="hxft">Instant answers. For anything else: <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a></p>
+</div>
 <dialog class="onb" id="onb" aria-labelledby="onbT">
   <div class="oh"><span class="logo">h<i>X</i>e</span><small id="onbT">Onboarding · <span id="stepTxt">Step 1 of 6</span></small><button type="button" class="x" data-close aria-label="Close onboarding">×</button></div>
   <div class="prog"><i id="progBar" style="width:16.6%"></i></div>
@@ -1574,6 +1617,77 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
 route();
 {const ph=document.querySelector('[aria-label="Sample café website with a chat assistant"]');
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play()}},{threshold:.35});io.observe(ph)}else play()}
+/* hXe's own assistant: answers questions about hXe from a built-in knowledge base */
+{
+const hxP=$('hxPanel'),hxM=$('hxMsgs'),hxQ=$('hxQ'),hxFab=$('hxFab');let hxStarted=false,hxBusy=false,hxFlow=null;
+const hxEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const hxAdd=(html,cls)=>{const d=document.createElement('div');d.className='hxb'+(cls?' '+cls:'');d.innerHTML=html;hxM.appendChild(d);hxM.scrollTop=hxM.scrollHeight;return d};
+const HXA={pricing:['See pricing','#pricing'],showcase:['See the Showcase','#showcase'],mockup:['Try the mock-up site','#mockup'],chat:['Website chat demo','#chat'],whatsapp:['WhatsApp demo','#whatsapp'],bookings:['Bookings demo','#bookings'],reports:['Reports demo','#reports'],faq:['Read the FAQ','#faq'],contact:['Contact us','#contact'],privacy:['Privacy notice','#privacy'],start:['Start onboarding','onb'],plan:['Help me pick a plan','plan']};
+const PLANB=PL.B,PLANA=PL.A;
+const planLine=p=>'<b>'+p.n+'</b>: S$'+p.p+'/month + S$'+p.s+' setup. '+p.d+'.';
+const KB=[
+ {k:/how (does it|do you|it) work|process|steps|set ?up|onboard|how long|how fast|\btech\b|install|get it running/,a:'Three steps:\n1. Fill in the onboarding form (menu, hours, FAQs, policies). It takes about 15 minutes.\n2. We set everything up and test it with you. You\'re live in a few days, no tech skills needed.\n3. Customers get answered 24/7 and you get your reports.',acts:['start','faq']},
+ {k:/feature|can it do|what can|include|capabilit/,a:'Here\'s what hXe can do:\n• <b>Website and table QR chat</b>: menu, prices, allergens, hours, halal, pets, delivery\n• <b>WhatsApp auto-replies</b> on your usual number\n• <b>Bookings and reminders</b>, with one-tap confirm or cancel\n• <b>Owner reports</b>: missed demand, reviews, bookings and POS sales\nPick one to see it in action:',acts:['chat','whatsapp','bookings','reports']},
+ {k:/one.?time|own it|buy outright|self.?host|you own|skeleton|my own account|lifetime/,a:'If you\'d rather own it, there\'s a one-time option set up in your own accounts:\n'+PLANA.map(p=>'<b>'+p.n+'</b>: S$'+p.p.toLocaleString('en-SG')+' one-time. '+p.d+'.').join('\n')+'\nYou then pay your own AI and WhatsApp usage directly. Each copy is licensed per outlet.',acts:['pricing']},
+ {k:/yearly|annual|discount|cheaper|promo/,a:'Pay yearly and you get 12 months for the price of 10, so 2 months free.',acts:['pricing']},
+ {k:/outlet|branch|location|more than one|multiple shop/,a:'Each extra outlet adds 50% to the monthly price and S$100 to setup. One plan covers all the outlets you choose.',acts:['pricing']},
+ {k:/price|cost|how much|\bfees?\b|\bplans?\b|cheap|expensive|afford|budget|subscription|pay/,a:'Monthly plans (we run everything):\n'+PLANB.map(planLine).join('\n')+'\nAI and WhatsApp costs are included up to each plan\'s limit. There\'s also a one-time option if you\'d rather own it.',acts:['pricing','plan']},
+ {k:/what (is|does) hxe|who are you|what do you (do|sell|offer)|about hxe/,a:'hXe is an AI front counter for small businesses, starting with cafés and restaurants in Singapore. It does four jobs:\n• answers customers on your website and a table QR code\n• replies on your WhatsApp number\n• takes bookings and sends reminders\n• sends you a weekly report on what customers asked and wanted',acts:['showcase','plan']},
+ {k:/whatsapp|whats app/,a:'Customers message the WhatsApp number they already know, and hXe replies in seconds, day or night. Your staff can still jump into any chat from the WhatsApp Business app. WhatsApp is included from the Growth plan.',acts:['whatsapp']},
+ {k:/book|reserv|reminder|no.?show|table/,a:'hXe takes bookings in the chat and sends a WhatsApp reminder before each one. Guests reply to confirm or cancel, and cancelled slots open up straight away. Included from the Growth plan.',acts:['bookings']},
+ {k:/report|insight|analytic|data on|missed|dashboard|weekly|\bpos\b|sales|revenue/,a:'Every week you get a short report: questions answered, what customers asked for that you don\'t offer (missed demand), reviews, bookings and no-shows. On Pro, we add sales from your POS exports: revenue, best sellers and busy days.',acts:['reports']},
+ {k:/no website|don.?t have a (web)?site|without a website|need a website|build.*website|make.*website/,a:'You don\'t need one. Customers can scan a QR code on your tables, tap the link in your Instagram bio, or message you on WhatsApp. We can also build you a simple website with your menu and the chat built in, like our mock-up.',acts:['mockup']},
+ {k:/existing website|my website|wix|squarespace|wordpress|shopify|already have|plug|embed|add it to/,a:'Yes, we add a small chat button to your existing site with one snippet of code. It works with most website builders that allow code snippets, like Wix, Squarespace, WordPress and Shopify. We handle it for you.',acts:['chat']},
+ {k:/wrong|mistake|accura|hallucin|make things up|reliable|trust|\blie\b/,a:'It only answers from the information you approve. If it isn\'t sure, it says so and passes the chat to your staff, so customers never get a made-up answer. Questions it couldn\'t answer show up in your report so you can fill the gaps.',acts:['faq']},
+ {k:/allerg|halal|dietary|vegetarian|gluten|\bnuts?\b/,a:'Your menu gets allergen icons on every dish, and the assistant answers allergy and dietary questions from the details you provide. For safety, it always reminds customers to tell your staff about allergies when ordering.',acts:['mockup']},
+ {k:/privacy|pdpa|data|secure|safe|personal info|gdpr|store/,a:'Chats are used only to answer customers and build your reports, in line with Singapore\'s PDPA. You choose where data lives: we run it for you, or we set it up in your own accounts so you hold everything. Diners can opt out of reminders anytime.',acts:['privacy']},
+ {k:/language|chinese|mandarin|malay|tamil|singlish/,a:'The live assistant can reply in the customer\'s language, including English, Chinese and Malay. Tell us in onboarding which languages your customers use most.'},
+ {k:/who is it for|which business|industr|only (for )?caf|restaurant|bakery|salon|shop|retail|clinic|other business/,a:'We start with cafés and restaurants, and hXe also suits other small businesses that get lots of repeat questions, like bakeries, salons and shops. If you\'re not sure it fits, ask us.',acts:['contact']},
+ {k:/staff|human|real person|take over|hand ?off|hand ?over/,a:'Your staff can take over any chat whenever they want. When hXe isn\'t sure about something, it passes the chat to them automatically.'},
+ {k:/demo|example|see it|show me|\btry\b|sample/,a:'You can watch each feature in the Showcase, or try a full working sample café website with the chat built in.',acts:['showcase','mockup']},
+ {k:/\bstart|sign ?up|get started|interested|join|onboarding form|ready/,a:'Great! The onboarding form takes about 15 minutes. You\'ll tell us about your business, menu and setup choice, and we\'ll take it from there.',acts:['start']},
+ {k:/contact|email|talk to|\bcall\b|phone|instagram|reach|speak/,a:'Email us at <b>hxeai.sg@gmail.com</b> or message <b>@hxeai.sg</b> on Instagram. We reply personally.',acts:['contact']},
+ {k:/cancel|contract|lock.?in|commit|refund|terms/,a:'Good question. For contract and cancellation terms, email us at hxeai.sg@gmail.com and we\'ll send you the details.',acts:['contact']}
+];
+const hxReply=raw=>{const s=raw.toLowerCase().trim();
+ if(hxFlow){const yes=/^(y|yes|yeah|yep|ya|sure|ok|of course|definitely)/.test(s),no=/^(n|no|nope|nah|not really)/.test(s);
+  if(!yes&&!no)return{a:'Just a yes or no is fine.',chips:['Yes','No']};
+  hxFlow.ans.push(yes);
+  if(hxFlow.ans.length===1)return{a:'Do you want customers to reach you on <b>WhatsApp</b>, or take <b>bookings</b> with reminders?',chips:['Yes','No']};
+  if(hxFlow.ans.length===2)return{a:'Would <b>sales reports</b> from your POS (revenue, best sellers, busy days) help you?',chips:['Yes','No']};
+  const [many,wa,sales]=hxFlow.ans;hxFlow=null;const p=sales?PLANB[2]:wa?PLANB[1]:PLANB[0];
+  return{a:'I\'d suggest <b>'+p.n+'</b> at S$'+p.p+'/month (+ S$'+p.s+' setup).\n'+p.f.map(x=>'• '+x).join('\n')+(many?'\nWith lots of daily questions, keep an eye on the monthly chat limit; you can move up a plan anytime.':''),acts:['pricing','start']}}
+ if(!s)return null;
+ if(/^(hi|hello|hey|yo|good (morning|afternoon|evening))\b/.test(s)&&s.length<24)return{a:'Hi! I can tell you what hXe does, how much it costs, or help you pick a plan.',chips:['What does hXe do?','How much is it?','Which plan suits me?']};
+ if(/thank|thx|\bty\b|cheers/.test(s))return{a:'You\'re welcome! Anything else you\'d like to know?'};
+ if(/which plan|suit|recommend|best plan|pick a plan|help me (choose|pick)|right plan/.test(s)){hxFlow={ans:[]};return{a:'Let\'s find your plan. Three quick questions.\nDo customers ask you <b>lots of questions</b> every day (menu, hours, allergens)?',chips:['Yes','No']}}
+ const hit=KB.find(x=>x.k.test(s));if(hit)return hit;
+ return{a:'I\'m not sure about that one. Email <b>hxeai.sg@gmail.com</b> and we\'ll reply personally, or try one of these:',chips:['What does hXe do?','How much is it?','Which plan suits me?'],acts:['contact']};
+};
+const QCH=['What does hXe do?','How much is it?','Which plan suits me?','How does setup work?','Do I need a website?','Is my data safe?','Can I see a demo?'];
+const setChips=l=>{$('hxQc').innerHTML=(l||QCH).map(t=>'<button type="button">'+t+'</button>').join('')};
+const hxOpen=()=>{hxP.classList.add('on');hxFab.classList.add('away');hxFab.setAttribute('aria-expanded','true');$('hxNudge').hidden=true;try{sessionStorage.setItem('hxSeen','1')}catch(e){}
+ if(!hxStarted){hxStarted=true;hxAdd('Hi! I\'m the hXe assistant. Ask me anything about what we do, pricing or getting set up.');setChips()}
+ setTimeout(()=>{try{hxQ.focus({preventScroll:true})}catch(e){}},400)};
+const hxClose=()=>{hxP.classList.remove('on');hxFab.classList.remove('away');hxFab.setAttribute('aria-expanded','false');try{hxFab.focus({preventScroll:true})}catch(e){}};
+hxFab.addEventListener('click',hxOpen);$('hxClose').addEventListener('click',hxClose);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hxP.classList.contains('on')&&!document.querySelector('dialog[open]'))hxClose()});
+const hxSay=async t=>{t=t.trim();if(!t||hxBusy)return;hxBusy=true;hxAdd(hxEsc(t),'me');const r=hxReply(t);
+ const ty=hxAdd('<i></i><i></i><i></i>','ty');$('hxSt').textContent='typing…';
+ await new Promise(res=>setTimeout(res,reduce?0:Math.min(1300,450+(r?r.a.length:40)*3)));ty.remove();$('hxSt').textContent='Ask about features, pricing or setup';
+ if(r){const d=hxAdd(r.a);if(r.acts)d.insertAdjacentHTML('beforeend','<div class="hxacts">'+r.acts.map((a,i)=>'<button type="button" class="'+(i?'alt':'')+'" data-hxa="'+a+'">'+HXA[a][0]+'</button>').join('')+'</div>');setChips(r.chips);hxM.scrollTop=Math.max(0,d.offsetTop-hxM.offsetTop-12)}
+ hxBusy=false};
+$('hxSend').addEventListener('submit',e=>{e.preventDefault();const t=hxQ.value;hxQ.value='';hxSay(t)});
+$('hxQc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)hxSay(b.textContent)});
+hxM.addEventListener('click',e=>{const b=e.target.closest('[data-hxa]');if(!b)return;const a=HXA[b.dataset.hxa][1];
+ if(a==='plan'){hxSay('Which plan suits me?');return}
+ if(a==='onb'){const o=document.querySelector('[data-onb]');if(innerWidth<700)hxClose();if(o)o.click();return}
+ if(innerWidth<700)hxClose();location.hash=a});
+/* gentle nudge once per visit; hide the button over the mock-up on small screens */
+try{if(!sessionStorage.getItem('hxSeen'))setTimeout(()=>{if(!hxStarted){$('hxNudge').hidden=false;setTimeout(()=>{$('hxNudge').hidden=true},7000)}},9000)}catch(e){}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting)&&innerWidth<900;hxFab.classList.toggle('away',v||hxP.classList.contains('on'))},{threshold:.15}).observe($('sec-mock'));
+}
+
 }
 </script>
 </body>
