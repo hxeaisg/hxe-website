@@ -777,6 +777,52 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 .obh .hxb{font-size:14px}
 @media(max-width:600px){.ohelp span{display:none}.ohelp{padding:0 11px}.obh{right:8px;left:8px;width:auto;bottom:72px;height:calc(100% - 150px)}}
 @media(prefers-reduced-motion:reduce){.obh{transition:none}}
+/* onboarding: plan step and review */
+.obh[hidden]{display:none}
+.oplans>*{animation:none}
+.ob .oplan .sub{display:block;padding:0;border:0;background:none;border-radius:0}
+.octrls{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.osw{background:#f0f0f0;border-color:#e4e4e4}
+.osw .th{background:#0a0a0a}
+.osw button{color:#5c5c5c}
+.osw button[aria-pressed=true]{color:#fff}
+.orng{color:#5c5c5c;min-width:200px}
+.orng b{color:#0a0a0a}
+.orng input{accent-color:#0a0a0a}
+.oplans{gap:14px}
+.oplan{padding:20px;gap:10px;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .35s;outline:none}
+.oplan:hover{transform:translateY(-3px)}
+.oplan .price b{font-size:34px}
+.oplan h3{font-size:19px}
+.oplan ul{font-size:14px;gap:7px}
+.oplan[aria-checked=true]{border-color:#0a0a0a;box-shadow:0 0 0 2px #0a0a0a}
+.oplan.pop[aria-checked=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px #0a0a0a}
+.oplan:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #2f6fed}
+.opick{display:grid;place-items:center;min-height:42px;border-radius:999px;border:1px solid currentColor;font-size:14px;font-weight:600;margin-top:4px;opacity:.75}
+.oplan[aria-checked=true] .opick{background:#0a0a0a;color:#fff;border-color:#0a0a0a;opacity:1}
+.oplan.pop[aria-checked=true] .opick{background:#fff;color:#0a0a0a;border-color:#fff}
+.needbox{display:grid;gap:16px}
+.needbox[hidden],.ob [data-need][hidden]{display:none}
+.revl{display:grid;gap:12px}
+.rcard{border:1px solid #e4e4e4;border-radius:16px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.rcard.editing{border-color:#0a0a0a;box-shadow:0 0 0 1px #0a0a0a}
+.rhd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#fafafa}
+.rhd b{font-size:16px}
+.rhd .btn{min-height:38px;padding:0 16px;font-size:14px}
+.rcard.editing .rhd .btn{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.rbody{padding:10px 14px 12px;display:grid;gap:4px;font-size:14.5px}
+.rbody p{margin:0;line-height:1.45}
+.rbody span{color:#737373;margin-right:6px}
+.rbody span::after{content:":"}
+.rnone{color:#a3a3a3}
+.rcard.editing .rbody{display:none}
+.redit{padding:0 14px}
+.rcard.editing .redit{padding:14px}
+.ob fieldset.inrev legend{display:none}
+.rawsum{border-top:1px solid #ececec;padding-top:10px}
+.rawsum summary{cursor:pointer;font-size:14px;color:#5c5c5c}
+.rawsum .sum{margin-top:10px}
+@media(prefers-reduced-motion:reduce){.oplan,.rcard{transition:none}}
 </style>
 </head>
 <body>
@@ -1106,7 +1152,21 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
   <div class="oh"><span class="logo">h<i>X</i>e</span><small id="onbT">Onboarding · <span id="stepTxt">Step 1 of 6</span></small><button type="button" class="ohelp" id="obHelpBtn" aria-expanded="false" aria-controls="obHelp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 2-2.2 3.2M12 16.3h.01"/></svg><span>Need help?</span></button><button type="button" class="x" data-close aria-label="Close onboarding">×</button></div>
   <div class="prog"><i id="progBar" style="width:16.6%"></i></div>
   <form class="ob" id="onbForm" novalidate>
-    <fieldset data-s="Business details">
+    <fieldset data-s="Choose your plan">
+      <legend>Choose your plan</legend>
+      <p class="hint">Pick how you want hXe run, then the plan that fits. The next steps only ask about what your plan includes.</p>
+      <div class="octrls">
+        <div class="sw osw" id="oMode" role="group" aria-label="Setup option"><span class="th"></span><button type="button" data-v="B" aria-pressed="true">We run it</button><button type="button" data-v="A" aria-pressed="false">You own it</button></div>
+        <div class="sw osw" id="oBill" role="group" aria-label="Billing period"><span class="th"></span><button type="button" data-v="m" aria-pressed="true">Monthly</button><button type="button" data-v="y" aria-pressed="false">Yearly<small>2 months free</small></button></div>
+        <label class="rng orng" for="oOut"><span>Outlets: <b id="oOutN">1</b></span><input type="range" id="oOut" min="1" max="5" step="1" value="1"></label>
+      </div>
+      <p class="hint2" id="oModeTxt"></p>
+      <div class="plans oplans" id="oPlans" role="radiogroup" aria-label="Plan"></div>
+      <p class="hint2" id="oNote"></p>
+      <input type="hidden" name="Plan" id="oPlanV"><input type="hidden" name="Setup option" id="oSetupV"><input type="hidden" name="Billing" id="oBillV"><input type="hidden" name="Outlets" id="oOutV"><input type="hidden" name="Price" id="oPriceV">
+      <p class="err" id="err0" hidden>Please choose a plan to continue.</p>
+    </fieldset>
+    <fieldset data-s="Business details" hidden>
       <legend>Business details</legend>
       <p class="hint">Takes about 15 minutes. Your answers are saved on this device as you go.</p>
       <div class="g2">
@@ -1118,14 +1178,8 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
         <div class="f"><label for="o_web">Website or Instagram</label><input type="text" id="o_web" name="Website / Instagram"></div>
       </div>
       <div class="f"><label for="o_addr">Outlet address(es)</label><textarea id="o_addr" name="Outlets"></textarea></div>
-      <div class="f"><span>Where should customers chat with your assistant?</span><div class="chk"><label><input type="checkbox" name="Channels" value="Website">Website</label><label><input type="checkbox" name="Channels" value="Table QR code">Table QR code</label><label><input type="checkbox" name="Channels" value="WhatsApp">WhatsApp</label><label><input type="checkbox" name="Channels" value="Instagram">Instagram</label></div></div>
-      <div class="f"><span>How would you like hXe set up? *</span>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="Setup option" value="Option A: You own it"><b>You own it</b><span>Built into your own website and accounts. Customer data stays with you, and you pay your own AI and WhatsApp costs. One-time setup, optional care plan.</span></label>
-          <label class="opt"><input type="radio" name="Setup option" value="Option B: We run it for you"><b>We run it for you</b><span>We host and manage everything, including updates and reports. Monthly plan, with a written data agreement.</span></label>
-        </div>
-      </div>
-      <p class="err" id="err1" hidden>Please enter your business name and choose a setup option.</p>
+      <div class="f"><span>Where should customers chat with your assistant?</span><div class="chk"><label><input type="checkbox" name="Channels" value="Website">Website</label><label><input type="checkbox" name="Channels" value="Table QR code">Table QR code</label><label data-need="whatsapp"><input type="checkbox" name="Channels" value="WhatsApp">WhatsApp</label><label><input type="checkbox" name="Channels" value="Instagram">Instagram</label></div></div>
+      <p class="err" id="err1" hidden>Please enter your business name.</p>
     </fieldset>
     <fieldset data-s="Website and branding" hidden>
       <legend>Website and branding</legend>
@@ -1179,7 +1233,7 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
         <div class="g2"><div class="f"><label for="o_pren">How much notice do you need?</label><select id="o_pren" name="Pre-order notice"><option value="">Choose…</option><option>Same day</option><option>1 day</option><option>2 days</option><option>3 days</option><option>1 week</option><option>Depends on the order</option></select></div><div class="f"><label for="o_prep">How do customers pay for pre-orders?</label><select id="o_prep" name="Pre-order payment"><option value="">Choose…</option><option>Pay in full when ordering</option><option>Deposit first, rest on collection</option><option>Pay on collection</option></select></div></div>
       </div>
     </fieldset>
-    <fieldset data-s="Reservations" hidden>
+    <fieldset data-s="Reservations" data-need="bookings" hidden>
       <legend>Reservations</legend>
       <div class="f"><span>Do you take reservations?</span><div class="chk"><label><input type="radio" name="Takes reservations" value="Yes" style="accent-color:#0a0a0a;width:18px;height:18px">Yes</label><label><input type="radio" name="Takes reservations" value="No" style="accent-color:#0a0a0a;width:18px;height:18px">No</label></div></div>
       <div class="g2">
@@ -1210,16 +1264,18 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
     </fieldset>
     <fieldset data-s="Reports and consent" hidden>
       <legend>Reports and consent</legend>
+      <div data-need="reports" class="needbox">
       <p class="hint">Your report is a short summary of what customers asked, what they wanted, bookings and sales. Tell us where to send it.</p>
       <div class="g2">
         <div class="f"><label for="o_rep">Who should get the reports?</label><input type="text" id="o_rep" name="Reports to" placeholder="Name and email or WhatsApp"></div>
         <div class="f"><label for="o_freq">How often?</label><select id="o_freq" name="Report frequency"><option value="">Choose…</option><option>Every week</option><option>Every month</option><option>Both</option></select></div>
       </div>
       <div class="f"><span>How should we send it?</span><div class="chk"><label><input type="checkbox" name="Report delivery" value="Email">Email</label><label><input type="checkbox" name="Report delivery" value="WhatsApp">WhatsApp</label><label><input type="checkbox" name="Report delivery" value="Google Sheet">Google Sheet</label></div></div>
-      <div class="f"><span>What would you like in your reports?</span><div class="chk"><label><input type="checkbox" name="Report contents" value="Questions customers asked">Questions customers asked</label><label><input type="checkbox" name="Report contents" value="Things customers wanted but you don't sell">Things customers wanted but you don't sell</label><label><input type="checkbox" name="Report contents" value="Reviews">Reviews</label><label><input type="checkbox" name="Report contents" value="Bookings and no-shows">Bookings and no-shows</label><label><input type="checkbox" name="Report contents" value="Sales and best sellers">Sales and best sellers</label></div></div>
-      <div class="g2">
+      <div class="f"><span>What would you like in your reports?</span><div class="chk"><label><input type="checkbox" name="Report contents" value="Questions customers asked">Questions customers asked</label><label><input type="checkbox" name="Report contents" value="Things customers wanted but you don't sell">Things customers wanted but you don't sell</label><label><input type="checkbox" name="Report contents" value="Reviews">Reviews</label><label><input type="checkbox" name="Report contents" value="Bookings and no-shows">Bookings and no-shows</label><label data-need="sales"><input type="checkbox" name="Report contents" value="Sales and best sellers">Sales and best sellers</label></div></div>
+      <div class="g2" data-need="sales">
         <div class="f"><label for="o_pos">Which till or ordering system do you use? (your POS)</label><select id="o_pos" name="POS system"><option value="">Choose…</option><option>No POS, cash register or manual</option><option>Square</option><option>StoreHub</option><option>Qashier</option><option>Eats365</option><option>iChef</option><option>Raptor</option><option>FoodZaps</option><option>Other</option></select><span class="hint2">This is the system you use to ring up orders and take payment.</span></div>
         <div class="f"><label for="o_exp">Can it download your sales as a spreadsheet?</label><select id="o_exp" name="Sales export"><option value="">Choose…</option><option>Yes</option><option>No</option><option>Not sure</option></select><span class="hint2">For example a CSV or Excel file. We use it for sales reports. Not sure? We'll check with you.</span></div>
+      </div>
       </div>
       <div class="sub">
         <b>Anything else?</b>
@@ -1240,8 +1296,9 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
     </fieldset>
     <fieldset data-s="Review" hidden>
       <legend>Review and send</legend>
-      <p class="hint">Check your answers, then send them to us. We'll reply within one working day.</p>
-      <div class="sum" id="sum"></div>
+      <p class="hint">Check your answers. Tap <b>Change</b> on any section to edit it right here, then send them to us. We'll reply within one working day.</p>
+      <div class="revl" id="revList"></div>
+      <details class="rawsum"><summary>See the text we'll send</summary><div class="sum" id="sum"></div></details>
       <div class="sendrow"><a class="btn" id="sendMail" href="mailto:hxeai.sg@gmail.com">Send by email</a><a class="btn ghost" href="https://ig.me/m/hxeai.sg" target="_blank" rel="noopener">Message us on Instagram</a><button type="button" class="btn ghost" id="copySum">Copy answers</button></div>
       <p class="hint" id="photoMsg" hidden style="margin:0"><b>Item photos:</b> photos can't be added to the email automatically. Please attach them to the email when it opens, or send them to us on Instagram.</p>
       <p class="hint" id="copyMsg" style="margin:0">Email didn't open? Copy your answers and send them to hxeai.sg@gmail.com, or paste them into an Instagram message to @hxeai.sg.</p>
@@ -1471,7 +1528,7 @@ itemsBox.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 $('addItem').addEventListener('click',()=>{addItem();itemsBox.lastChild.querySelector('input').focus()});
 const items=()=>[...itemsBox.children].map(w=>({n:w.querySelector('[data-f="n"]').value.trim(),p:w.querySelector('[data-f="p"]').value.trim(),d:w.querySelector('[data-f="d"]').value.trim(),a:[...w.querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.a),img:w.dataset.img||''}));
 itemsBox.addEventListener('change',e=>{const f=e.target.closest('[data-f="img"]');if(!f||!f.files[0])return;const w=f.closest('.item'),file=f.files[0];w.dataset.img=file.name;const r=new FileReader();r.onload=()=>{w.querySelector('.phv').style.backgroundImage='url('+r.result+')';w.classList.add('hasimg');w.querySelector('.pht').textContent=file.name+' · tap to change'};r.readAsDataURL(file);save()});
-const KEY='hxe-onboarding-v2';
+const KEY='hxe-onboarding-v3';
 const save=()=>{const o={f:{},h:{},items:items()};
  oform.querySelectorAll('[name]').forEach((el,i)=>{if(el.type==='file')return;o.f[i]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value});
  oform.querySelectorAll('[data-h]').forEach(el=>{o.h[el.dataset.h]=el.type==='checkbox'?el.checked:el.value});
@@ -1489,29 +1546,75 @@ $('pmBtn').closest('.f').addEventListener('click',e=>{const b=e.target.closest('
 /* pre-order questions only when pre-orders are ticked */
 const preSync=()=>{$('preBox').hidden=!oform.querySelector('[name="Ordering"][value="Pre-orders"]').checked};
 oform.addEventListener('change',e=>{if(e.target.name==='Ordering')preSync()});
-const summary=()=>{const out=['hXe onboarding'];
- steps.slice(0,-1).forEach((fs,si)=>{out.push('','== '+fs.dataset.s+' ==');
-  if(fs.dataset.s==='Opening hours and location'){DAYS.forEach((d,i)=>{const x=oform.querySelector('[data-h="'+i+'x"]').checked,o=oform.querySelector('[data-h="'+i+'o"]').value,c=oform.querySelector('[data-h="'+i+'c"]').value;if(x)out.push(d+': closed');else if(o||c)out.push(d+': '+(o||'?')+' to '+(c||'?'))})}
-  if(fs.dataset.s==='Menu and allergens'){items().filter(it=>it.n).forEach(it=>out.push('- '+it.n+(it.p?' ($'+it.p+')':'')+(it.d?': '+it.d:'')+' | Allergens: '+(it.a.length?it.a.map(a=>ALG[a][0]).join(', '):'none')+(it.img?' | Photo: '+it.img:'')))}
-  const g={};fs.querySelectorAll('[name]').forEach(el=>{if(el.type==='file')return;const v=(el.type==='checkbox'||el.type==='radio')?(el.checked?el.value:''):el.value.trim();if(!v)return;(g[el.name]=g[el.name]||[]).push(v)});
-  Object.entries(g).forEach(([k,v])=>out.push(k+': '+v.join(', ')));
- });
- return out.join('\n')};
-const setC2=()=>{const a=oform.querySelector('[name="Setup option"]:checked');const own=a&&a.value.startsWith('Option A');
+/* plan step: same plans as the pricing page, and features that decide which questions to ask */
+const PFEAT={B:[{bookings:0,whatsapp:0,reports:1,sales:0},{bookings:1,whatsapp:1,reports:1,sales:0},{bookings:1,whatsapp:1,reports:1,sales:1}],A:[{bookings:0,whatsapp:0,reports:0,sales:0},{bookings:1,whatsapp:1,reports:1,sales:0},{bookings:1,whatsapp:1,reports:1,sales:1}]};
+const op={mode:'B',bill:'m',out:1,i:-1};
+const opSave=()=>{try{localStorage.setItem(KEY+'-plan',JSON.stringify(op))}catch(e){}};
+const opLoad=()=>{try{Object.assign(op,JSON.parse(localStorage.getItem(KEY+'-plan')||'{}'))}catch(e){}};
+const opPrice=p=>{const k=1+0.5*(op.out-1);if(op.mode==='A')return sgd(p.p*k)+' one-time';if(op.bill==='y')return sgd(p.p*k*10/12)+'/month, billed '+sgd(p.p*k*10)+' yearly + '+sgd(p.s+100*(op.out-1))+' setup';return sgd(p.p*k)+'/month + '+sgd(p.s+100*(op.out-1))+' setup'};
+const feat=()=>op.i<0?{bookings:1,whatsapp:1,reports:1,sales:1}:PFEAT[op.mode][op.i];
+const applyFeat=()=>{const f=feat();oform.querySelectorAll('[data-need]').forEach(el=>{const on=!!f[el.dataset.need];if(el.tagName==='FIELDSET')el.dataset.off=on?'':'1';else el.hidden=!on})};
+const renderO=()=>{const A=op.mode==='A',k=1+0.5*(op.out-1);
+ swSet($('oMode'),op.mode);swSet($('oBill'),op.bill);$('oBill').hidden=A;$('oOutN').textContent=op.out;$('oOut').value=op.out;
+ $('oModeTxt').textContent=A?'You own it: we build it into your own website and accounts. Customer data stays with you, and you pay your own AI and WhatsApp costs.':'We run it: we host and manage everything for you, including updates and reports.';
+ $('oPlans').innerHTML=PL[op.mode].map((p,i)=>{let big,unit,sub;
+  if(A){big=sgd(p.p*k);unit='one-time';sub=op.out>1?'For '+op.out+' outlets':'Pay once, own it'}
+  else if(op.bill==='y'){big=sgd(p.p*k*10/12);unit='/ month';sub='Billed '+sgd(p.p*k*10)+' yearly · setup '+sgd(p.s+100*(op.out-1))}
+  else{big=sgd(p.p*k);unit='/ month';sub='One-time setup '+sgd(p.s+100*(op.out-1))}
+  const on=i===op.i;
+  return '<div class="plan oplan'+(p.pop?' pop':'')+'" role="radio" tabindex="'+((on||(op.i<0&&i===0))?0:-1)+'" aria-checked="'+on+'" data-i="'+i+'">'+(p.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul><span class="opick">'+(on?'✓ Selected':'Choose this plan')+'</span></div>'}).join('');
+ $('oNote').textContent=A?'Each extra outlet adds 50% to the price. Optional care plan: S$39 a month for updates and fixes.':'Each extra outlet adds 50% to the monthly price and S$100 to setup. AI and WhatsApp costs are included up to each plan\'s limit.';
+ const p=op.i>=0?PL[op.mode][op.i]:null;
+ $('oPlanV').value=p?p.n:'';$('oSetupV').value=A?'Option A: You own it':'Option B: We run it for you';$('oBillV').value=A?'One-time':(op.bill==='y'?'Yearly':'Monthly');$('oOutV').value=String(op.out);$('oPriceV').value=p?opPrice(p):'';
+ if(p)$('err0').hidden=true;applyFeat()};
+$('oMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==op.mode){op.mode=b.dataset.v;opSave();renderO();save()}});
+$('oBill').addEventListener('click',e=>{const b=e.target.closest('button');if(b){op.bill=b.dataset.v;opSave();renderO();save()}});
+$('oOut').addEventListener('input',e=>{op.out=+e.target.value;opSave();renderO();save()});
+const pickPlan=i=>{op.i=i;opSave();renderO();save();const c=$('oPlans').querySelector('[data-i="'+i+'"]');if(c)c.focus({preventScroll:true})};
+$('oPlans').addEventListener('click',e=>{const c=e.target.closest('.oplan');if(c)pickPlan(+c.dataset.i)});
+$('oPlans').addEventListener('keydown',e=>{const c=e.target.closest('.oplan');if(!c)return;const i=+c.dataset.i;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();pickPlan(i)}else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();pickPlan((i+1)%3)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();pickPlan((i+2)%3)}});
+/* which steps apply to this plan */
+const act=()=>steps.filter(f=>f.dataset.off!=='1');
+const isOff=el=>!!el.closest('[data-need][hidden]');
+const sections=()=>act().filter(fs=>fs.dataset.s!=='Review').map(fs=>{const lines=[];
+ if(fs.dataset.s==='Opening hours and location'){DAYS.forEach((d,i)=>{const x=oform.querySelector('[data-h="'+i+'x"]').checked,o=oform.querySelector('[data-h="'+i+'o"]').value,c=oform.querySelector('[data-h="'+i+'c"]').value;if(x)lines.push(d+': closed');else if(o||c)lines.push(d+': '+(o||'?')+' to '+(c||'?'))})}
+ if(fs.dataset.s==='Menu and allergens'){items().filter(it=>it.n).forEach(it=>lines.push('- '+it.n+(it.p?' ($'+it.p+')':'')+(it.d?': '+it.d:'')+' | Allergens: '+(it.a.length?it.a.map(a=>ALG[a][0]).join(', '):'none')+(it.img?' | Photo: '+it.img:'')))}
+ const g={};fs.querySelectorAll('[name]').forEach(el=>{if(el.type==='file'||isOff(el))return;const v=(el.type==='checkbox'||el.type==='radio')?(el.checked?el.value:''):el.value.trim();if(!v)return;(g[el.name]=g[el.name]||[]).push(v)});
+ Object.entries(g).forEach(([k,v])=>lines.push(k+': '+v.join(', ')));
+ return {fs,title:fs.dataset.s,lines}});
+const summary=()=>{const out=['hXe onboarding'];sections().forEach(sc=>{out.push('','== '+sc.title+' ==');sc.lines.forEach(l=>out.push(l))});return out.join('\n')};
+const setC2=()=>{const own=$('oSetupV').value.startsWith('Option A');
  $('c2t').textContent=own?'I understand my customers\' data will be stored in my own accounts, and I\'m responsible for it under Singapore\'s PDPA.':'hXe may process my customers\' messages and bookings only to answer them, send reminders and prepare my reports, in line with Singapore\'s PDPA.';
  $('c2').value=own?'Data kept in own accounts (owner responsible)':'PDPA processing agreed'};
-const show=i=>{cur=i;setC2();steps.forEach((s,j)=>s.hidden=j!==i);const last=steps.length-1;
- $('stepTxt').textContent=i<last?'Step '+(i+1)+' of '+last:'Review';$('progBar').style.width=((i+1)/steps.length*100)+'%';
+/* review: each section as a card, editable in place */
+const revBack=()=>{steps.forEach(fs=>{if(fs._ph){fs.classList.remove('inrev');fs._ph.parentNode.insertBefore(fs,fs._ph);fs._ph.remove();fs._ph=null;fs.hidden=true}})};
+const renderRev=()=>{const L=$('revList');L.innerHTML=sections().map((sc,j)=>'<div class="rcard" data-j="'+j+'"><div class="rhd"><b>'+(sc.title==='Choose your plan'?'Your plan':sc.title)+'</b><button type="button" class="btn ghost rchg" aria-expanded="false">Change</button></div><div class="rbody">'+(sc.lines.length?sc.lines.map(l=>{const m=l.match(/^([^:]{1,40}): (.*)$/);return '<p>'+(m&&!l.startsWith('- ')?'<span>'+escH(m[1])+'</span>'+escH(m[2]):escH(l.replace(/^- /,'• ')))+'</p>'}).join(''):'<p class="rnone">Nothing filled in yet</p>')+'</div><div class="redit"></div></div>').join('');
+ $('photoMsg').hidden=!items().some(it=>it.img);const t=summary();$('sum').textContent=t;$('sendMail').href='mailto:hxeai.sg@gmail.com?subject='+encodeURIComponent('hXe onboarding: '+($('o_name').value.trim()||'new business'))+'&body='+encodeURIComponent(t)};
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+$('revList').addEventListener('click',e=>{const b=e.target.closest('.rchg');if(!b)return;const card=b.closest('.rcard'),sc=sections()[+card.dataset.j],fs=sc.fs;
+ if(b.getAttribute('aria-expanded')==='true'){if(fs.dataset.s==='Choose your plan'&&op.i<0){$('err0').hidden=false;return}if(fs.dataset.s==='Business details'&&!$('o_name').value.trim()){$('err1').hidden=false;$('o_name').focus();return}revBack();renderRev();const nc=$('revList').querySelectorAll('.rcard')[+card.dataset.j];if(nc){nc.scrollIntoView({block:'nearest'});nc.querySelector('.rchg').focus({preventScroll:true})}return}
+ revBack();renderRev();const c2=$('revList').querySelectorAll('.rcard')[+card.dataset.j];
+ fs._ph=document.createComment('');fs.parentNode.insertBefore(fs._ph,fs);c2.querySelector('.redit').appendChild(fs);fs.hidden=false;fs.classList.add('inrev');
+ c2.classList.add('editing');const nb=c2.querySelector('.rchg');nb.textContent='Done';nb.setAttribute('aria-expanded','true');
+ c2.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+const show=i=>{revBack();const A=act();i=Math.max(0,Math.min(A.length-1,i));cur=i;setC2();const fsNow=A[i];steps.forEach(s=>s.hidden=s!==fsNow);const last=A.length-1;
+ $('stepTxt').textContent=i<last?'Step '+(i+1)+' of '+last:'Review';$('progBar').style.width=((i+1)/A.length*100)+'%';
  $('back').disabled=i===0;$('back').style.visibility=i===0?'hidden':'visible';$('next').textContent=i===last?'Done':(i===last-1?'Review':'Next');
- if(i===last){$('photoMsg').hidden=!items().some(it=>it.img);const t=summary();$('sum').textContent=t;$('sendMail').href='mailto:hxeai.sg@gmail.com?subject='+encodeURIComponent('hXe onboarding: '+($('o_name').value.trim()||'new business'))+'&body='+encodeURIComponent(t)}
+ if(i===last)renderRev();
  oform.scrollTop=0};
-const valid=()=>{if(cur===0){const nm=!!$('o_name').value.trim(),op=!!oform.querySelector('[name="Setup option"]:checked'),ok=nm&&op;$('err1').hidden=ok;if(!nm)$('o_name').focus();return ok}
- if(cur===steps.length-2){const ok=[...oform.querySelectorAll('[name="Consent"]')].every(c=>c.checked);$('err6').hidden=ok;return ok}return true};
-$('next').addEventListener('click',()=>{if(cur===steps.length-1){closeD(onb);return}if(valid())show(cur+1)});
+const valid=()=>{const s=act()[cur].dataset.s;
+ if(s==='Choose your plan'){const ok=op.i>=0;$('err0').hidden=ok;return ok}
+ if(s==='Business details'){const ok=!!$('o_name').value.trim();$('err1').hidden=ok;if(!ok)$('o_name').focus();return ok}
+ if(s==='Reports and consent'){const ok=[...oform.querySelectorAll('[name="Consent"]')].every(c=>c.checked);$('err6').hidden=ok;return ok}return true};
+$('next').addEventListener('click',()=>{if(cur===act().length-1){revBack();closeD(onb);return}if(valid())show(cur+1)});
 $('back').addEventListener('click',()=>{if(cur>0)show(cur-1)});
+onb.addEventListener('close',revBack);
 $('copySum').addEventListener('click',async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into an email to hxeai.sg@gmail.com or an Instagram message to @hxeai.sg.'}catch(e){$('copyMsg').textContent='Copy didn\'t work here. Select the text above and copy it.'}});
 let loaded=false;
-document.addEventListener('click',e=>{if(!e.target.closest('[data-onb]'))return;if(!loaded){load();loaded=true;pmChips();preSync()}show(0);openD(onb)});
+document.addEventListener('click',e=>{const ob=e.target.closest('[data-onb]');if(!ob)return;if(!loaded){load();loaded=true;pmChips();preSync();opLoad()}
+ if(ob.dataset.plan!=null){op.mode=pr.mode;op.bill=pr.bill;op.out=pr.out;op.i=+ob.dataset.plan;opSave()}
+ renderO();show(0);openD(onb)});
 const REV=[['Rachel T.',5,'g','2 days ago','Best pandan latte in the east. Staff remembered my oat milk order!'],
  ['Marcus L.',5,'w','3 days ago','Ordered the whole ondeh-ondeh cake for my mum\'s birthday. Booking through the chat took a minute.'],
  ['Priya S.',3,'g','5 days ago','Food was great, but we waited 25 minutes for a table on Saturday.'],
@@ -1587,6 +1690,7 @@ const renderPricing=()=>{
   else if(pr.bill==='y'){big=sgd(p.p*k*10/12);unit='/ month';sub='Billed '+sgd(p.p*k*10)+' yearly · setup '+sgd(p.s+100*(pr.out-1))}
   else{big=sgd(p.p*k);unit='/ month';sub='One-time setup '+sgd(p.s+100*(pr.out-1))}
   return '<div class="plan'+(p.pop?' pop':'')+'">'+(p.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p><button type="button" class="btn'+(p.pop?'':' ghost')+'" data-onb>Get started</button><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul></div>'}).join('');
+ $('plans').querySelectorAll('[data-onb]').forEach((b,i)=>b.dataset.plan=i);
  $('pNote').textContent=A?'You pay your own AI and WhatsApp usage directly, roughly S$10–30 a month for a small café. Optional care plan: S$39 a month for menu and price updates, fixes and check-ins, or S$29 per change. Each extra outlet adds 50% to the price.'
   :'Each extra outlet adds 50% to the monthly price and S$100 to setup. Yearly billing: pay for 10 months, get 12. AI and WhatsApp costs are included up to each plan\'s limit.';
  $('pLic').innerHTML=A?'<b>Licensed per outlet.</b> Your copy is for your business and the outlets you pay for. It can\'t be resold, shared or reused for another business.':'<b>Licensed per outlet.</b> Your plan covers the outlets you choose. Each new outlet is added to your plan.';
@@ -1891,7 +1995,8 @@ ui();
 {
 const P=$('obHelp'),M=$('obhMsgs'),Q=$('obhQ');let started=false,busy=false;
 const CH={
- 'Business details':['What\'s the difference between the setup options?','Which questions must I answer?','Can I finish later?'],
+ 'Choose your plan':['Which plan should I pick?','We run it or You own it?','Can I change plans later?'],
+ 'Business details':['Which questions must I answer?','Can I finish later?','What happens after I send?'],
  'Website and branding':['Which website option should I pick?','I don\'t have a logo','How do I send you photos?'],
  'Opening hours and location':['How do I mark a day as closed?','What about public holidays?','Why do you ask about parking?'],
  'Menu and allergens':['Do I have to add every item?','Which allergens should I tick?','What are pre-orders?'],
@@ -1901,6 +2006,8 @@ const CH={
  'Review':['How do I send my answers?','What happens after I send?','Can I change my answers later?']
 };
 const KB=[
+ [/which plan|pick a plan|choose a plan|plan should|best plan|recommend/,'Quick guide:\n• <b>Starter</b>: you mainly want customers\' questions answered on your website and a table QR code.\n• <b>Growth</b>: you also want WhatsApp replies and table bookings with reminders. Most cafés pick this.\n• <b>Pro</b>: you also want sales reports from your POS.\nThe next steps only ask about what your plan includes.'],
+ [/change (my )?plan|switch plan|upgrade|downgrade|plans? later/,'Yes. You can move up a plan anytime as you grow. For any other change, just message us.'],
  [/setup option|own it|run it|option a|option b|difference/,'Two ways to set up hXe:\n• <b>We run it for you</b>: we host and manage everything, including updates and reports. You pay monthly.\n• <b>You own it</b>: we build it into your own website and accounts, so customer data stays with you. You pay once, plus your own AI and WhatsApp costs.\nMost cafés pick "We run it" because there\'s nothing to manage.'],
  [/must|required|mandatory|compulsory|skip|don.?t know|not sure|unsure|leave (it )?blank|empty/,'Only three things are required: your <b>business name</b>, a <b>setup option</b>, and the <b>three tick boxes</b> on the last step. Skip anything you\'re unsure about. We\'ll go through the rest with you on a call.'],
  [/save|later|come back|lose|continue|close/,'Your answers save automatically on this device as you type. You can close the form and continue later on the same phone or computer.'],
