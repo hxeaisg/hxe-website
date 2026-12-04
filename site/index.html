@@ -371,13 +371,124 @@ footer{flex:none}
 .m{animation:pop .25s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.chatp,.fab{transition:none}.fabtip{animation:none}.exsw .th{transition:none}.pg:not([hidden]){animation:none}.tabs .ind{transition:none}html{scroll-behavior:auto}.m,.typing i,.tap{animation:none}.per .thumb,.pie svg circle,.tap{transition:none}}
+.eyebrow{margin:0 0 14px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sch{font-size:clamp(44px,6vw,76px)}
+.band.soft{background:#f7f7f7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.scpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.scpick button{display:grid;gap:10px;align-content:start;text-align:left;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+.scpick button:hover{border-color:var(--ink);transform:translateY(-3px)}
+.scpick b{font-size:18px;letter-spacing:-.02em}
+.scpick span{color:var(--muted);font-size:14.5px;line-height:1.45}
+.scpick small{font-size:13.5px;font-weight:600;color:var(--ink)}
+.scpick .ic{width:40px;height:40px}
+.scpick .ic svg,.card .ic svg{width:22px;height:22px}
+.exsw .th{width:calc((100% - 8px)/4)}
+.exh .lead{margin-top:10px;font-size:17px}
+.deck{display:grid;margin-top:28px;padding-bottom:34px}
+.fc{grid-area:1/1;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(22px,4.5vw,64px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,34px);box-shadow:0 18px 44px rgba(0,0,0,.08);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,.7,.2,1);z-index:1;transform:translateY(34px) scale(.92)}
+.fc>*{transition:opacity .3s}
+.fc:not([data-pos="0"])>*{opacity:0;pointer-events:none}
+.fc[data-pos="0"]{transform:none;z-index:4}
+.fc[data-pos="1"]{transform:translateY(17px) scale(.96);z-index:3}
+.fc[data-pos="2"]{z-index:2}
+.fc.leave{animation:fcOut .7s cubic-bezier(.3,.7,.2,1)}
+.fc.enter{animation:fcIn .7s cubic-bezier(.3,.7,.2,1)}
+.fc.leave>*{opacity:1}
+@keyframes fcOut{0%{transform:none;z-index:6}45%{transform:translateX(-72%) rotate(-7deg);z-index:6}55%{z-index:0}100%{transform:translateY(34px) scale(.92);z-index:0}}
+@keyframes fcIn{0%{transform:translateY(34px) scale(.92);z-index:0}45%{transform:translateX(-72%) rotate(-7deg);z-index:0}55%{z-index:6}100%{transform:none;z-index:6}}
+.fct{display:grid;gap:12px;align-content:center}
+.fct .stp{font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.fct h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;line-height:1.1}
+.fct p{margin:0;color:var(--muted);font-size:17px;max-width:30em}
+.dctl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#d4d4d4;transition:background .3s,width .3s}
+.dots i.on{background:#0a0a0a;width:26px;border-radius:9px}
+.dctl .r{display:flex;gap:10px;flex-wrap:wrap}
+.dctl .btn{min-height:44px}
+.dctl [hidden]{display:none}
+.snip{width:100%;max-width:340px;justify-self:center;height:390px;border-radius:24px;background:#f4f4f4;border:1px solid #e6e6e6;overflow:hidden;display:flex;flex-direction:column;color:#0a0a0a;font-size:14px;line-height:1.45;text-align:left}
+.snip .sb{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border-bottom:1px solid #ececec}
+.snip .sb .av{width:34px;height:34px;border-radius:50%;background:#0a0a0a;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.snip .sb b{display:block;font-size:14.5px}
+.snip .sb small{display:block;font-size:12px;color:#5c5c5c}
+.snip .sm{flex:1;display:flex;flex-direction:column;gap:8px;padding:14px;overflow:hidden}
+.snip .b{max-width:84%;padding:9px 12px;border-radius:16px;background:#fff;border:1px solid #e6e6e6;align-self:flex-start}
+.snip .b.u{align-self:flex-end;background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.snip .b.n{align-self:center;background:transparent;border:0;padding:2px 6px;font-size:12px;color:#5c5c5c;text-align:center}
+.snip .b.s{background:#eef6ff;border-color:#cfe2f7}
+.snip .b.s em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:#3d6a99;margin-bottom:2px}
+.snip .b.k{display:flex;flex-wrap:wrap;gap:6px;background:transparent;border:0;padding:0;max-width:100%}
+.snip .b.k span{padding:7px 12px;border-radius:999px;border:1px solid #0a0a0a;background:#fff;font-size:13px;font-weight:500}
+.snip .b.w{max-width:100%;width:100%;align-self:stretch;border-radius:14px}
+.snip.wa .sb{background:#0f5c4f;color:#fff;border-color:#0f5c4f}
+.snip.wa .sb small{color:#cfe8e2}
+.snip.wa .sb .av{background:#fff;color:#0f5c4f}
+.snip.wa{background:#efe9e1}
+.snip.wa .b.u{background:#d9f7cf;color:#0a0a0a;border-color:#c4ebb7}
+.snip .tm{display:block;font-size:10.5px;opacity:.6;text-align:right;margin-top:2px}
+.snip .mrow2{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center}
+.snip .mrow2 .pic{width:54px;height:42px;border-radius:9px;overflow:hidden}
+.snip .mrow2 .pic svg{width:100%;height:100%;display:block}
+.snip .mrow2 b{display:block;font-size:13.5px;margin-bottom:4px}
+.snip .mrow2 .alg{width:18px;height:18px;border-width:1px}
+.snip .mrow2 .alg svg{width:11px;height:11px}
+.snip .mrow2 .icons{gap:3px}
+.snip .fab2{align-self:flex-end;margin-top:auto;width:48px;height:48px;border-radius:50%;background:#0a0a0a;color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.snip .kv{display:flex;justify-content:space-between;gap:10px}
+.snip .kv span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.snip .k4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.snip .k4 div{background:#fff;border:1px solid #e6e6e6;border-radius:14px;padding:10px 12px}
+.snip .k4 b{display:block;font-size:24px;letter-spacing:-.03em;line-height:1.1}
+.snip .k4 small{font-size:12px;color:#5c5c5c}
+.snip .h{font-size:12.5px;font-weight:600;color:#5c5c5c;text-transform:uppercase;letter-spacing:.05em;margin:2px 0 -2px}
+.snip .bars{display:flex;align-items:flex-end;gap:7px;height:110px;margin-top:6px}
+.snip .bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:11px;color:#5c5c5c}
+.snip .bars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:#0a0a0a}
+.snip .bars div.lo i{background:#c9c9c9}
+.snip .stars{color:#f5a524;letter-spacing:1px}
+.snip .bk{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:8px;align-items:center}
+.snip .bk em{font-style:normal;font-size:12px;padding:3px 9px;border-radius:999px;background:#e5f4e4;color:#1f6b2a;font-weight:600}
+.snip .bk em.new{background:#fff4d6;color:#8a5a00}
+.snip .bk em.free{background:#f0efec;color:#5c5c5c}
+.fc[data-pos="0"] .snip .b,.fxstage .snip .b{animation:pop .4s ease-out both;animation-delay:calc(var(--i)*.45s + .25s)}
+.card[data-fx]{cursor:pointer;transition:border-color .2s,transform .2s}
+.card[data-fx]:hover{border-color:var(--ink);transform:translateY(-3px)}
+.watch{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;font-weight:600}
+.watch i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.fmore{margin-top:28px}
+.fx{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:26px;padding:18px;display:none;flex-direction:column;gap:12px}
+.fx[open]{display:flex}
+.fxbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.fxbar small{display:block;font-size:12.5px;color:#5c5c5c;font-weight:500}
+.fxbar b{font-size:20px;letter-spacing:-.02em}
+.fx .x{width:38px;height:38px;border-radius:50%;border:1px solid #e4e4e4;background:#fff;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.fxprog{display:flex;gap:5px}
+.fxprog span{flex:1;height:4px;border-radius:4px;background:#e4e4e4;overflow:hidden}
+.fxprog span i{display:block;height:100%;width:0;background:#0a0a0a}
+.fxprog span.done i{width:100%}
+.fxprog span.run i{animation:fxp var(--d) linear forwards}
+.fx.paused .fxprog span.run i{animation-play-state:paused}
+@keyframes fxp{to{width:100%}}
+.fxstage{display:grid;cursor:pointer}
+.fxstage .snip{max-width:none;height:min(390px,48dvh)}
+.fxcap b{display:block;font-size:17px;letter-spacing:-.02em}
+.fxcap p{margin:2px 0 0;color:#5c5c5c;font-size:14.5px;line-height:1.45}
+.fxact{display:flex;gap:10px;flex-wrap:wrap}
+.fxact .btn{flex:1;min-height:44px;padding:0 16px}
+.fxact .btn.ghost{color:#0a0a0a;border-color:#e4e4e4;flex:0 0 auto}
+@media(max-width:900px){.scpick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.fc{grid-template-columns:minmax(0,1fr);align-items:start}.fct{order:-1}.snip{max-width:none;height:340px}.fct p{font-size:16px}}
+@media(max-width:520px){.scpick{grid-template-columns:minmax(0,1fr)}.dctl .r{width:100%}.dctl .r .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.fc,.fc>*{transition:none}.fc.leave,.fc.enter{animation:none}.fc[data-pos="0"] .snip .b,.fxstage .snip .b{animation:none}.scpick button,.card[data-fx]{transition:none}}
+.snip .b.h{background:transparent;border:0;padding:0 2px;max-width:100%}
 </style>
 </head>
 <body>
 <nav class="dark">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="hXe home">h<i>X</i>e</a>
-    <div class="tabs" id="tabs"><span class="ind" aria-hidden="true"></span><a href="#home">Home</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="tabs" id="tabs"><span class="ind" aria-hidden="true"></span><a href="#home">Home</a><a href="#showcase">Showcase</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <div class="nbtn"><a class="btn ghost" href="#contact">Contact us</a>
     <button type="button" class="btn" data-onb>Get started</button></div>
   </div>
@@ -472,6 +583,7 @@ footer{flex:none}
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></svg></div><h3>Bookings and reminders</h3><p>Takes reservations and sends a reminder before each one, with confirm and cancel buttons. Fewer no-shows.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Weekly owner report</h3><p>What customers asked, what they couldn't find, common complaints, bookings and no-shows. Things your POS can't see.</p></div>
     </div>
+    <a class="btn ghost fmore" href="#showcase">See every walkthrough</a>
   </div>
 </section>
 
@@ -501,32 +613,41 @@ footer{flex:none}
   </div>
 </section>
 </main>
-<main class="pg" data-page="examples" hidden>
-<section class="band">
+<main class="pg" data-page="showcase" hidden>
+<section class="band dark">
   <div class="wrap">
-    <h2>Examples</h2>
-    <p class="lead" style="margin-top:14px">See what hXe looks like for a real business. Swipe, or use the arrows.</p>
-    <div class="exnav">
-      <div class="exsw" id="exsw" role="tablist" aria-label="Examples"><span class="th"></span><button type="button" role="tab" aria-selected="true">Menus</button><button type="button" role="tab" aria-selected="false">Your data</button></div>
-      <div class="arrows"><button type="button" class="arrow" id="exPrev" aria-label="Previous example"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arrow" id="exNext" aria-label="Next example"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <p class="eyebrow">Showcase</p>
+    <h1 class="sch">See hXe at work</h1>
+    <p class="lead" style="margin-top:16px">Four short walkthroughs from a sample café. Pick one, then tap through it card by card.</p>
+    <div class="scpick" id="scPick"></div>
+  </div>
+</section>
+<section class="band" id="sec-decks">
+  <div class="wrap">
+    <div class="exnav" style="margin-top:0">
+      <div class="exsw" id="exsw" role="tablist" aria-label="Features"><span class="th"></span></div>
+      <div class="arrows"><button type="button" class="arrow" id="exPrev" aria-label="Previous feature"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arrow" id="exNext" aria-label="Next feature"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
-    <div class="exs" id="exs" tabindex="0" aria-label="Example slides">
-      <div class="ex">
+    <div class="exs" id="exs" tabindex="0" aria-label="Feature walkthroughs"></div>
+  </div>
+</section>
+<section class="band soft" id="sec-menus">
+  <div class="wrap">
     <h2>Menus that show allergens at a glance</h2>
     <p class="lead" style="margin-top:16px">When we build your website, every dish shows its allergens as icons under the photo. Tap a dish to see the full description and allergen details.</p>
     <div class="legend" id="legend"></div>
     <div class="menu" id="menuGrid"></div>
     <p class="samp" style="margin-top:18px">Sample menu for the demo café. Illustrations stand in for real food photos.</p>
   </div>
-      <div class="ex">
+</section>
+<section class="band" id="sec-data">
+  <div class="wrap">
     <h2>Two ways to run hXe. Your data, your choice.</h2>
     <div class="two">
       <div class="card"><span class="tag">Option A</span><h3>You own it</h3><ul><li>Built into your own website and accounts</li><li>Customer data stays in your accounts. We don't keep it</li><li>You pay your own AI and WhatsApp usage directly</li><li>One-time setup, with an optional care plan for updates</li></ul></div>
       <div class="card"><span class="tag">Option B</span><h3>We run it for you</h3><ul><li>We host and manage everything for you</li><li>Menu changes, updates and reports handled by us</li><li>We keep only what's needed, under a written data agreement (PDPA)</li><li>Simple monthly plan</li></ul></div>
     </div>
     <button type="button" class="btn" data-onb style="margin-top:28px">Start onboarding</button>
-  </div>
-    </div>
   </div>
 </section>
 </main>
@@ -642,6 +763,13 @@ footer{flex:none}
   </div>
 </dialog>
 
+<dialog class="fx" id="fx" aria-labelledby="fxT">
+  <div class="fxbar"><div><small>Watch the demo</small><b id="fxT"></b></div><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <div class="fxprog" id="fxProg"></div>
+  <div class="fxstage" id="fxStage" aria-live="polite"></div>
+  <div class="fxcap"><b id="fxCapT"></b><p id="fxCap"></p></div>
+  <div class="fxact"><button type="button" class="btn" id="fxGo">Open the full walkthrough</button><button type="button" class="btn ghost" id="fxPause">Pause</button></div>
+</dialog>
 <dialog class="onb" id="onb" aria-labelledby="onbT">
   <div class="oh"><span class="logo">h<i>X</i>e</span><small id="onbT">Onboarding · <span id="stepTxt">Step 1 of 6</span></small><button type="button" class="x" data-close aria-label="Close onboarding">×</button></div>
   <div class="prog"><i id="progBar" style="width:16.6%"></i></div>
@@ -1076,6 +1204,78 @@ $('outlets').addEventListener('input',e=>{pr.out=+e.target.value;renderPricing()
 renderPricing();
 /* jump buttons */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=$(b.dataset.jump);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+/* showcase decks */
+const FIC=[...document.querySelectorAll('#sec-features .card .ic')].map(e=>e.innerHTML);
+const SB=(i,cls,h)=>'<div class="b '+cls+'" style="--i:'+i+'">'+h+'</div>';
+const CAFE=['P&amp;','Pandan &amp; Co.','Sample café · online'];
+const snip=(rows,o)=>{o=o||{};const hd=o.head||CAFE;return '<div class="snip'+(o.wa?' wa':'')+'" aria-hidden="true"><div class="sb"><span class="av">'+hd[0]+'</span><div><b>'+hd[1]+'</b><small>'+hd[2]+'</small></div></div><div class="sm">'+rows.map((r,i)=>SB(i,r[0],r[1])).join('')+'</div></div>'};
+const WA=['P&amp;','Pandan &amp; Co.','WhatsApp · sample café'];
+const OWN=['hXe','Owner report','Pandan &amp; Co. · sample week'];
+const tm=t=>'<span class="tm">'+t+'</span>';
+const mrow=m=>'<div class="mrow2"><span class="pic">'+pic(m.k)+'</span><span><b>'+m.n+'</b><span class="icons">'+m.a.map(a=>icon(a,false)).join('')+'</span></span><span style="font-weight:600;font-size:13px">'+cash(m.p)+'</span></div>';
+const bk=(t,n,s,c)=>'<div class="bk"><span style="font-weight:600">'+t+'</span><span>'+n+'</span><em class="'+(c||'')+'">'+s+'</em></div>';
+const bars=d=>'<div class="bars">'+d.map(x=>'<div'+(x[2]?' class="lo"':'')+'><i style="height:'+x[1]+'%"></i>'+x[0]+'</div>').join('')+'</div>';
+const DECKS=[
+ {k:'chat',tab:'Chat',name:'Website chat',line:'Answers questions from your menu, day and night.',lead:'A chat button on your website answers customers from your own menu and info, any time of day.',steps:[
+  ['Customers browse your menu','Every dish shows its allergens as icons, and a chat button waits in the corner.',snip([['w',mrow(MENU[0])],['w',mrow(MENU[2])],['w',mrow(MENU[4])],['fab2','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>']],{head:['P&amp;','Pandan &amp; Co.','Menu · sample café website']})],
+  ['They ask in their own words','hXe answers from the menu and info you approve, in seconds, even at midnight.',snip([['n','11:52 pm'],['u','Is the kaya toast nut-free?'],['a','Yes, it has no nuts. It does contain gluten, egg, dairy and soy.'],['u','Nice, and are you open tomorrow?'],['a','Yes! We\'re open 8am to 6pm tomorrow.']])],
+  ['Unsure? It hands over to staff','When it doesn\'t know, it says so and passes the chat to a person. No made-up answers.',snip([['u','Can you make a cake for 30 people this Saturday?'],['a','Let me check with the team. I\'ve passed this to the café and they\'ll reply here.'],['n','Passed to staff'],['s','<em>Staff · Mei</em>Yes we can! Two whole cakes from $136. Shall I book them?']])],
+  ['Every question feeds your report','You see what customers asked, and what the menu couldn\'t answer, as missed demand.',snip([['h','This week'],['w','<div class="kv"><span>Questions answered</span><span>186</span></div>'],['w','<div class="kv"><span>Most asked</span><span>Opening hours</span></div>'],['w','<div class="kv"><span>Missed demand</span><span>Oat milk ×12</span></div>'],['w','<div class="kv"><span>Passed to staff</span><span>9</span></div>']],{head:OWN})]]},
+ {k:'whatsapp',tab:'WhatsApp',name:'WhatsApp',line:'Replies on your usual number. Staff can jump in.',lead:'Customers message your usual WhatsApp number. hXe replies instantly, and your staff can step in any time.',steps:[
+  ['Customers message your number','No new app to download. They chat with you the way they already do.',snip([['u','Hi, are you open today?'+tm('7:42 am')],['a','Morning! We\'re open 8am to 6pm today. Anything I can help with?'+tm('7:42 am')],['u','Do you have oat milk?'+tm('7:43 am')],['a','Yes, any coffee can be made with oat milk for +$0.80.'+tm('7:43 am')]],{wa:1,head:WA})],
+  ['Replies after hours too','Late-night questions get answered straight away, so you don\'t wake up to a pile of messages.',snip([['n','Yesterday'],['u','Can I order a whole cake for Sunday?'+tm('11:48 pm')],['a','Yes! Whole cakes need 3 days\' notice, so Sunday works if you order by Thursday. Want me to take the order?'+tm('11:48 pm')],['u','Yes please'+tm('11:49 pm')]],{wa:1,head:WA})],
+  ['Staff can jump in','Your team keeps using the WhatsApp Business app and can take over any chat.',snip([['u','Can I bring my dog?'],['a','Yes! Dogs are welcome at our outdoor tables.'],['n','Mei joined the chat'],['s','<em>Staff · Mei</em>We\'ll set out a water bowl for you. See you soon!']],{wa:1,head:WA})],
+  ['Quick buttons for common asks','Customers can tap instead of typing, which gets them answers even faster.',snip([['a','Hi! What can I help you with?'],['k','<span>Menu</span><span>Opening hours</span><span>Book a table</span>'],['u','Book a table'],['a','Sure! For how many people, and which day?']],{wa:1,head:WA})]]},
+ {k:'bookings',tab:'Bookings',name:'Bookings and reminders',line:'Takes reservations and reminds guests.',lead:'hXe takes reservations in the chat and reminds guests before they arrive, so fewer tables go empty.',steps:[
+  ['Book right in the chat','Guests pick a day, time and party size without calling the café.',snip([['u','Table for 4 this Saturday, 2pm?'],['a','I can do that! Under which name?'],['u','Jun'],['a','Booked: table for 4, Sat 2pm, under Jun. You\'ll get a reminder 3 hours before.']])],
+  ['It lands in your booking list','Every booking shows up in one list, with new ones marked.',snip([['h','Saturday'],['w',bk('12:30','Priya · 2','Confirmed')],['w',bk('2:00','Jun · 4','New','new')],['w',bk('4:30','Hafiz · 6','Confirmed')],['n','3 bookings · 12 guests']],{head:['hXe','Bookings','Pandan &amp; Co. · sample']})],
+  ['A reminder before each booking','Guests confirm or cancel with one reply, so you know who\'s coming.',snip([['n','3 hours before'],['a','Reminder: table for 4 at Pandan &amp; Co., Sat 2pm. Reply 1 to confirm or 2 to cancel.'],['u','1'],['a','Confirmed. See you soon, Jun!']],{wa:1,head:WA})],
+  ['Cancellations free the table','The slot opens again straight away, and no-shows show up in your weekly report.',snip([['a','Reminder: table for 2 at Pandan &amp; Co., Sat 4pm. Reply 1 to confirm or 2 to cancel.'],['u','2'],['a','No problem, your booking is cancelled. Hope to see you another time!'],['w',bk('4:00','Table for 2','Free again','free')]],{wa:1,head:WA})]]},
+ {k:'reports',tab:'Reports',name:'Owner reports',line:'A weekly report on customers and sales.',lead:'Every week you get a short report on what customers asked, what they wanted, and how sales went.',steps:[
+  ['Your week at a glance','The numbers that matter, without digging through chats.',snip([['h','Sample week'],['w','<div class="k4"><div><b>186</b><small>Questions answered</small></div><div><b>23</b><small>Bookings taken</small></div><div><b>9</b><small>Passed to staff</small></div><div><b>1</b><small>No-show</small></div></div>'],['w','<div class="kv"><span>Busiest time</span><span>Sat 12–2pm</span></div>']],{head:OWN})],
+  ['See what customers wanted','Things they asked for that you don\'t offer yet. Your POS can\'t show you this.',snip([['h','Missed demand'],['w','<div class="kv"><span>Oat milk lattes</span><span>12 asks</span></div>'],['w','<div class="kv"><span>Gluten-free cake</span><span>7 asks</span></div>'],['w','<div class="kv"><span>Open on Mondays</span><span>5 asks</span></div>'],['w','<div class="kv"><span>Card payment at table</span><span>3 asks</span></div>']],{head:OWN})],
+  ['Reviews in one place','Google and website reviews together, with a short summary of what people say.',snip([['h','Reviews'],['w','<div style="display:flex;align-items:center;gap:12px"><b style="font-size:34px;letter-spacing:-.03em">4.7</b><div><span class="stars">★★★★★</span><br><small style="color:#5c5c5c">120 reviews · Google 90 · Website 30</small></div></div>'],['w','<b>What customers say:</b> they love the pandan latte and the friendly staff. Watch weekend waiting times.'],['w','“Best kaya toast in the area, and booking took a minute.” <span style="color:#5c5c5c">· Google</span>']],{head:OWN})],
+  ['Sales from your POS','If your POS can export sales, we add revenue, best sellers and busiest days.',snip([['h','Revenue · sample week'],['w','<div class="kv"><span>Total</span><span>$6,480</span></div>'+bars([['M',4,1],['T',48],['W',52],['T',58],['F',74],['S',100],['S',88]])],['w','<div class="kv"><span>Best seller</span><span>Pandan latte</span></div>']],{head:OWN})]]}
+];
+const DK=DECKS.map(()=>({cur:0,busy:0}));
+$('exsw').insertAdjacentHTML('beforeend',DECKS.map((d,i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'">'+d.tab+'</button>').join(''));
+$('exs').innerHTML=DECKS.map((d,i)=>'<div class="ex" data-deck="'+i+'"><div class="exh"><h2>'+d.name+'</h2><p class="lead">'+d.lead+'</p></div><div class="deck" id="deck'+i+'">'+d.steps.map((s,j)=>'<article class="fc" data-pos="'+j+'"'+(j?' aria-hidden="true"':'')+'>'+s[2]+'<div class="fct"><span class="stp">Card '+(j+1)+' of '+d.steps.length+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div></article>').join('')+'</div><div class="dctl"><div class="dots" aria-hidden="true">'+d.steps.map((s,j)=>'<i'+(j?'':' class="on"')+'></i>').join('')+'</div><div class="r"><button type="button" class="btn ghost dprev" disabled>Back</button><button type="button" class="btn dnext">Next card</button>'+(i<DECKS.length-1?'<button type="button" class="btn ghost dfeat" hidden>Next: '+DECKS[i+1].tab+' →</button>':'')+'</div></div></div>').join('');
+$('scPick').innerHTML=DECKS.map((d,i)=>'<button type="button" data-pick="'+i+'"><span class="ic">'+FIC[i]+'</span><b>'+d.name+'</b><span>'+d.line+'</span><small>'+d.steps.length+' cards →</small></button>').join('');
+const deckUI=i=>{const ex=$('exs').children[i],n=DECKS[i].steps.length,c=DK[i].cur;
+ ex.querySelectorAll('.fc').forEach((f,j)=>{const p=(j-c+n)%n;f.dataset.pos=p;if(p)f.setAttribute('aria-hidden','true');else f.removeAttribute('aria-hidden')});
+ ex.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===c));
+ ex.querySelector('.dprev').disabled=c===0;
+ const last=c===n-1;ex.querySelector('.dnext').textContent=last?'Start again':'Next card';
+ const nf=ex.querySelector('.dfeat');if(nf)nf.hidden=!last};
+const stepDeck=(i,dir)=>{const s=DK[i],n=DECKS[i].steps.length;if(s.busy)return;const ex=$('exs').children[i],cards=[...ex.querySelectorAll('.fc')];
+ if(dir<0&&s.cur===0)return;
+ const fly=dir>0?cards[s.cur]:cards[(s.cur-1+n)%n];
+ s.cur=(s.cur+dir+n)%n;
+ if(reduce){deckUI(i);return}
+ s.busy=1;fly.classList.add(dir>0?'leave':'enter');deckUI(i);
+ const done=()=>{fly.classList.remove('leave','enter');s.busy=0};fly.addEventListener('animationend',done,{once:true});setTimeout(()=>{if(s.busy)done()},900)};
+const resetDeck=i=>{DK[i].cur=0;deckUI(i)};
+$('exs').addEventListener('click',e=>{const ex=e.target.closest('.ex');if(!ex)return;const i=+ex.dataset.deck;
+ if(e.target.closest('.dnext'))stepDeck(i,1);else if(e.target.closest('.dprev'))stepDeck(i,-1);else if(e.target.closest('.dfeat')){goEx(i+1);setTimeout(()=>resetDeck(i),700)}});
+$('scPick').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const i=+b.dataset.pick;$('sec-decks').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(()=>goEx(i),reduce?0:350)});
+/* feature video popup */
+const fx=$('fx');let fxD=0,fxS=0,fxT=0,fxPaused=false;
+const fxDur=i=>1400+DECKS[fxD].steps[i][2].split('class="b ').length*450;
+const fxShow=()=>{clearTimeout(fxT);const d=DECKS[fxD],s=d.steps[fxS];
+ $('fxStage').innerHTML=s[2];$('fxCapT').textContent=s[0];$('fxCap').textContent=s[1];
+ const dur=fxDur(fxS);
+ $('fxProg').innerHTML=d.steps.map((x,j)=>'<span class="'+(j<fxS?'done':j===fxS?'run':'')+'" style="--d:'+dur+'ms"><i></i></span>').join('');
+ if(!fxPaused&&!reduce)fxT=setTimeout(fxNext,dur)};
+const fxNext=()=>{fxS=(fxS+1)%DECKS[fxD].steps.length;fxShow()};
+const setFxPause=p=>{fxPaused=p;fx.classList.toggle('paused',p);$('fxPause').textContent=p?'Play':'Pause';if(p)clearTimeout(fxT);else fxShow()};
+const openFx=i=>{fxD=i;fxS=0;fxPaused=reduce;fx.classList.toggle('paused',fxPaused);$('fxPause').textContent=fxPaused?'Play':'Pause';$('fxT').textContent=DECKS[i].name;fxShow();openD(fx)};
+fx.addEventListener('close',()=>clearTimeout(fxT));
+$('fxStage').addEventListener('click',fxNext);
+$('fxPause').addEventListener('click',()=>setFxPause(!fxPaused));
+$('fxGo').addEventListener('click',()=>{closeD(fx);location.hash='#'+DECKS[fxD].k});
+document.querySelectorAll('#sec-features .card').forEach((c,i)=>{c.dataset.fx=i;c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Watch the '+DECKS[i].name.toLowerCase()+' demo');
+ c.insertAdjacentHTML('beforeend','<span class="watch" aria-hidden="true"><i><svg viewBox="0 0 24 24" width="12" height="12"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></i>Watch the demo</span>');
+ c.addEventListener('click',()=>openFx(i));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFx(i)}})});
 /* examples slider */
 const exs=$('exs'),exBtns=[...$('exsw').querySelectorAll('button')],exTh=$('exsw').querySelector('.th');let exIdx=0;
 const setEx=i=>{exIdx=i;exBtns.forEach((b,j)=>b.setAttribute('aria-selected',j===i));exTh.style.transform='translateX('+(i*100)+'%)';$('exPrev').disabled=i===0;$('exNext').disabled=i===exBtns.length-1};
@@ -1093,11 +1293,11 @@ setEx(0);
 const pages=[...document.querySelectorAll('.pg')],tabsEl=$('tabs'),ind=tabsEl.querySelector('.ind'),tabLinks=[...tabsEl.querySelectorAll('a')];
 const moveInd=()=>{const a=tabsEl.querySelector('[aria-current=page]');if(!a){ind.style.width='0';return}ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+(a.offsetLeft)+'px)';
  const l=a.offsetLeft,r=l+a.offsetWidth;if(l<tabsEl.scrollLeft||r>tabsEl.scrollLeft+tabsEl.clientWidth){try{tabsEl.scrollTo({left:l-16,behavior:reduce?'auto':'smooth'})}catch(e){tabsEl.scrollLeft=l-16}}};
-const LEG={how:['home'],menus:['examples',0],data:['examples',1],who:['home']};
+const LEG={how:['home'],who:['home'],examples:['showcase'],chat:['showcase',0],whatsapp:['showcase',1],bookings:['showcase',2],reports:['showcase',3],menus:['showcase','sec-menus'],data:['showcase','sec-data']};
 const route=()=>{let h=location.hash.slice(1),slide=null;if(LEG[h]){slide=LEG[h][1];h=LEG[h][0]}if(!pages.some(p=>p.dataset.page===h))h='home';
  pages.forEach(p=>{p.hidden=p.dataset.page!==h});
  tabLinks.forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- moveInd();window.scrollTo(0,0);if(h==='examples')requestAnimationFrame(()=>goEx(slide==null?exIdx:slide,true))};
+ moveInd();window.scrollTo(0,0);if(h==='showcase')requestAnimationFrame(()=>{if(typeof slide==='number'){goEx(slide,true);resetDeck(slide);$('sec-decks').scrollIntoView({block:'start'})}else{goEx(exIdx,true);if(slide)$(slide).scrollIntoView({block:'start'})}})};
 window.addEventListener('hashchange',route);
 const roT=new ResizeObserver(()=>moveInd());roT.observe(tabsEl);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
