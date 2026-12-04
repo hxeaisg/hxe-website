@@ -337,8 +337,29 @@ footer{flex:none}
 @media(max-width:520px){.exsw button{padding:0 12px;font-size:14px}}
 .tabs .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:#fff;transition:transform .4s cubic-bezier(.3,.7,.2,1),width .4s cubic-bezier(.3,.7,.2,1)}
 .nbtn{display:flex;gap:10px}
-.pg:not([hidden]){animation:pgin .45s cubic-bezier(.3,.7,.2,1)}
 @keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pg.in-up{animation:pgin .7s cubic-bezier(.25,.7,.2,1)}
+.pg.in-r{animation:pgInR .62s cubic-bezier(.25,.75,.2,1)}
+.pg.in-l{animation:pgInL .62s cubic-bezier(.25,.75,.2,1)}
+.pg.out-l{animation:pgOutL .3s cubic-bezier(.5,0,.75,0) forwards;pointer-events:none}
+.pg.out-r{animation:pgOutR .3s cubic-bezier(.5,0,.75,0) forwards;pointer-events:none}
+@keyframes pgInR{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+@keyframes pgInL{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+@keyframes pgOutL{to{opacity:0;transform:translateX(-70px)}}
+@keyframes pgOutR{to{opacity:0;transform:translateX(70px)}}
+@keyframes dlgIn{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes dlgOut{to{opacity:0;transform:translateY(20px) scale(.98)}}
+@keyframes bdIn{from{opacity:0}to{opacity:1}}
+@keyframes bdOut{to{opacity:0}}
+dialog[open]{animation:dlgIn .45s cubic-bezier(.25,.75,.2,1)}
+dialog[open]::backdrop{animation:bdIn .4s ease}
+dialog.closing{animation:dlgOut .25s ease-in forwards}
+dialog.closing::backdrop{animation:bdOut .25s ease-in forwards}
+@keyframes dropin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+details[open]>:not(summary){animation:dropin .4s cubic-bezier(.25,.75,.2,1)}
+.plans>*{animation:pgin .5s cubic-bezier(.25,.75,.2,1) both}
+.plans>:nth-child(2){animation-delay:.06s}.plans>:nth-child(3){animation-delay:.12s}
+@media(prefers-reduced-motion:reduce){.pg.in-up,.pg.in-r,.pg.in-l,.pg.out-l,.pg.out-r,dialog[open],dialog[open]::backdrop,dialog.closing,dialog.closing::backdrop,details[open]>:not(summary),.plans>*{animation:none}}
 @media(max-width:1020px){.tabs{order:3;flex-basis:100%;margin:4px 0 0}nav .wrap{justify-content:space-between}}
 @media(max-width:420px){.nbtn .btn{padding:0 14px}.nbtn{gap:8px}}
 .site{position:absolute;inset:0;display:flex;flex-direction:column;background:#fbfaf7;color:#1d1d1b}
@@ -1091,7 +1112,9 @@ const cash=v=>'$'+v.toFixed(2);
 $('legend').innerHTML=Object.keys(ALG).map(k=>'<span>'+icon(k,false)+ALG[k][0]+'</span>').join('');
 $('menuGrid').innerHTML=MENU.map((m,i)=>'<button type="button" class="dish" data-i="'+i+'" aria-label="'+m.n+', '+cash(m.p)+'"><div class="pic">'+pic(m.k)+'</div><div class="icons">'+m.a.map(a=>icon(a)).join('')+'</div><b>'+m.n+'</b><span class="pr">'+cash(m.p)+'</span></button>').join('');
 const openD=d=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
-const closeD=d=>{try{d.close()}catch(e){d.removeAttribute('open')}};
+const closeNow=d=>{d.classList.remove('closing');try{d.close()}catch(e){d.removeAttribute('open')}};
+const closeD=d=>{if(!d.open||d.classList.contains('closing'))return;if(reduce){closeNow(d);return}d.classList.add('closing');setTimeout(()=>closeNow(d),240)};
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('cancel',e=>{e.preventDefault();closeD(d)}));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeD(b.closest('dialog'))));
 const dish=$('dish');
 dish.addEventListener('click',e=>{if(e.target===dish)closeD(dish)});
@@ -1348,10 +1371,21 @@ const pages=[...document.querySelectorAll('.pg')],tabsEl=$('tabs'),ind=tabsEl.qu
 const moveInd=()=>{const a=tabsEl.querySelector('[aria-current=page]');if(!a){ind.style.width='0';return}ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+(a.offsetLeft)+'px)';
  const l=a.offsetLeft,r=l+a.offsetWidth;if(l<tabsEl.scrollLeft||r>tabsEl.scrollLeft+tabsEl.clientWidth){try{tabsEl.scrollTo({left:l-16,behavior:reduce?'auto':'smooth'})}catch(e){tabsEl.scrollLeft=l-16}}};
 const LEG={how:['home'],who:['home'],examples:['showcase'],chat:['showcase',0],whatsapp:['showcase',1],bookings:['showcase',2],reports:['showcase',3],menus:['showcase','sec-menus'],data:['showcase','sec-data']};
+const ORDER=pages.map(p=>p.dataset.page);let curPg=null,pgT=0;
+const clearPg=p=>p.classList.remove('in-up','in-r','in-l','out-l','out-r');
+pages.forEach(p=>p.addEventListener('animationend',e=>{if(e.target===p&&/^pgIn|^pgin/.test(e.animationName))clearPg(p)}));
 const route=()=>{let h=location.hash.slice(1),slide=null;if(LEG[h]){slide=LEG[h][1];h=LEG[h][0]}if(!pages.some(p=>p.dataset.page===h))h='home';
- pages.forEach(p=>{p.hidden=p.dataset.page!==h});
+ const next=pages.find(p=>p.dataset.page===h),same=next===curPg,prev=curPg;
  tabLinks.forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- moveInd();window.scrollTo(0,0);if(h==='showcase')requestAnimationFrame(()=>{if(typeof slide==='number'){goEx(slide,true);resetDeck(slide);$('sec-decks').scrollIntoView({block:'start'})}else{goEx(exIdx,true);if(slide)$(slide).scrollIntoView({block:'start'})}})};
+ moveInd();
+ const after=smooth=>{if(h==='showcase')requestAnimationFrame(()=>{const bh=smooth&&!reduce?'smooth':'auto';if(typeof slide==='number'){goEx(slide,!smooth);resetDeck(slide);$('sec-decks').scrollIntoView({behavior:bh,block:'start'})}else{goEx(exIdx,true);if(slide)$(slide).scrollIntoView({behavior:bh,block:'start'})}})};
+ if(same){after(true);return}
+ clearTimeout(pgT);pages.forEach(p=>{if(p!==prev&&p!==next){p.hidden=true;clearPg(p)}});curPg=next;
+ const show=cls=>{if(prev){prev.hidden=true;clearPg(prev)}clearPg(next);next.hidden=false;window.scrollTo(0,0);if(cls&&!reduce)next.classList.add(cls);after(false)};
+ if(!prev||reduce){show(prev?'':'in-up');return}
+ const dir=ORDER.indexOf(h)>ORDER.indexOf(prev.dataset.page)?1:-1;
+ clearPg(prev);prev.classList.add(dir>0?'out-l':'out-r');
+ pgT=setTimeout(()=>show(dir>0?'in-r':'in-l'),290)};
 window.addEventListener('hashchange',route);
 const roT=new ResizeObserver(()=>moveInd());roT.observe(tabsEl);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
