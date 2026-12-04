@@ -819,6 +819,27 @@ details[open]>:not(summary){animation:dropin .6s cubic-bezier(.16,1,.3,1)}
 .redit{padding:0 14px}
 .rcard.editing .redit{padding:14px}
 .ob fieldset.inrev legend{display:none}
+.ob legend.obhero{width:100%;box-sizing:border-box;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:16px;row-gap:2px;align-items:center;padding:20px 22px;margin:0 0 18px;border-radius:18px;background:var(--tint,#f1f1ef);position:relative;overflow:hidden;font-size:inherit;letter-spacing:0}
+.obhero::after{content:'';position:absolute;right:-36px;top:-46px;width:150px;height:150px;border-radius:50%;border:22px solid color-mix(in srgb,var(--ac) 9%,transparent);pointer-events:none}
+.obic{grid-row:1/4;width:52px;height:52px;border-radius:15px;background:#fff;display:grid;place-items:center;color:var(--ac);box-shadow:0 8px 18px -10px color-mix(in srgb,var(--ac) 70%,transparent)}
+.obey{font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--ac)}
+.obtt{font-size:26px;font-weight:600;letter-spacing:-.03em;color:#0a0a0a;line-height:1.12}
+.obsb{font-size:14.5px;font-weight:400;color:#4a4a4a;line-height:1.4;position:relative}.obtt,.obey{position:relative}
+.onb .prog i{background:var(--ac,#0a0a0a);transition:width .6s cubic-bezier(.2,.7,.2,1),background-color .5s}
+.ob fieldset.obin-r{animation:obinR .5s cubic-bezier(.2,.7,.2,1)}
+.ob fieldset.obin-l{animation:obinL .5s cubic-bezier(.2,.7,.2,1)}
+.ob fieldset:is(.obin-r,.obin-l) .obic{animation:obPop .55s .1s cubic-bezier(.3,1.4,.5,1) both}
+.ob fieldset:is(.obin-r,.obin-l) .obtt{animation:obRise .5s .12s cubic-bezier(.2,.7,.2,1) both}
+.ob fieldset:is(.obin-r,.obin-l) .obsb{animation:obRise .5s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes obinR{from{opacity:0;transform:translateX(28px)}}
+@keyframes obinL{from{opacity:0;transform:translateX(-28px)}}
+@keyframes obPop{from{opacity:0;transform:scale(.6) rotate(-8deg)}}
+@keyframes obRise{from{opacity:0;transform:translateY(8px)}}
+.rhd .rci{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--tint);color:var(--ac);margin-right:10px;vertical-align:middle}
+.rhd .rci svg{width:16px;height:16px}
+@media(max-width:600px){.ob legend.obhero{grid-template-columns:44px minmax(0,1fr);column-gap:13px;padding:16px 16px}.obic{width:44px;height:44px;border-radius:13px}.obic svg{width:20px;height:20px}.obtt{font-size:22px}.obsb{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ob fieldset.obin-r,.ob fieldset.obin-l,.ob fieldset .obic,.ob fieldset .obtt,.ob fieldset .obsb{animation:none!important}.onb .prog i{transition:none}}
+
 .rawsum{border-top:1px solid #ececec;padding-top:10px}
 .rawsum summary{cursor:pointer;font-size:14px;color:#5c5c5c}
 .rawsum .sum{margin-top:10px}
@@ -1240,7 +1261,7 @@ nav.hide{transform:translateY(-100%)}
     </fieldset>
     <fieldset data-s="Business details" hidden>
       <legend>Business details</legend>
-      <p class="hint">Takes about 15 minutes. Your answers are saved on this device as you go.</p>
+      <p class="hint">All steps take about 15 minutes in total. Your answers are saved on this device as you go.</p>
       <div class="g2">
         <div class="f"><label for="o_name">Business name *</label><input type="text" id="o_name" name="Business name" required></div>
         <div class="f"><label for="o_type">Type of business</label><select id="o_type" name="Type"><option>Café</option><option>Restaurant</option><option>Bakery / cake shop</option><option>Home baker</option><option>Hawker stall</option><option>Other</option></select></div>
@@ -1670,10 +1691,26 @@ $('revList').addEventListener('click',e=>{const b=e.target.closest('.rchg');if(!
  fs._ph=document.createComment('');fs.parentNode.insertBefore(fs._ph,fs);c2.querySelector('.redit').appendChild(fs);fs.hidden=false;fs.classList.add('inrev');
  c2.classList.add('editing');const nb=c2.querySelector('.rchg');nb.textContent='Done';nb.setAttribute('aria-expanded','true');
  c2.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+/* themed header for each onboarding step */
+const OBTH={'Choose your plan':['#2b2b2b','#f1f1ef','<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>','Choose what hXe sets up and runs for you.',1],
+ 'Business details':['#2f5e46','#e8f1ea','<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6"/><path d="M9 20v-6h6v6"/>','Who you are and where customers find you.',2],
+ 'Website and branding':['#b24a6b','#fbedf2','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>','How your website and chat should look.',3],
+ 'Opening hours and location':['#1f5f8b','#e8f1f8','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','When you\'re open and how to find you.',1],
+ 'Menu and allergens':['#a5671b','#fbf2e3','<path d="M5 8h12v5a6 6 0 0 1-12 0Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M11 3v2M14 3v2"/>','Your dishes, prices and allergens.',5],
+ 'Reservations':['#5b4bb7','#efecfb','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','How bookings and reminders should work.',2],
+ 'Policies, tone and handover':['#217a76','#e4f4f2','<path d="M4 5h16v11H9l-5 4Z"/>','How your assistant talks, and when staff step in.',2],
+ 'Reports and consent':['#3d4a5c','#edf0f4','<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>','What your weekly report covers, and your OK.',2],
+ 'Review':['#2f5e46','#e8f1ea','<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>','Check everything. Tap Change to edit any part.',0]};
+const obIco=d=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+steps.forEach(fs=>{const t=OBTH[fs.dataset.s],lg=fs.querySelector('legend');if(!t||!lg)return;fs.style.setProperty('--ac',t[0]);fs.style.setProperty('--tint',t[1]);
+ lg.classList.add('obhero');lg.innerHTML='<span class="obic">'+obIco(t[2])+'</span><span class="obey" aria-hidden="true"></span><span class="obtt">'+lg.textContent+'</span><span class="obsb">'+t[3]+'</span>'});
+let obPrev=-1;
 const show=i=>{revBack();const A=act();i=Math.max(0,Math.min(A.length-1,i));cur=i;setC2();const fsNow=A[i];steps.forEach(s=>s.hidden=s!==fsNow);const last=A.length-1;
  $('stepTxt').textContent=i<last?'Step '+(i+1)+' of '+last:'Review';$('progBar').style.width=((i+1)/A.length*100)+'%';
+ {const th=OBTH[fsNow.dataset.s];if(th){onb.style.setProperty('--ac',th[0]);const ey=fsNow.querySelector('.obey');if(ey)ey.textContent=(i<last?'Step '+(i+1)+' of '+last:'Last step')+(th[4]?' · about '+th[4]+' min':'')}
+  if(obPrev!==i&&obPrev>=0&&!reduce){fsNow.classList.remove('obin-r','obin-l');void fsNow.offsetWidth;fsNow.classList.add(i>obPrev?'obin-r':'obin-l');clearTimeout(fsNow._obT);fsNow._obT=setTimeout(()=>fsNow.classList.remove('obin-r','obin-l'),900)}obPrev=i}
  $('back').disabled=i===0;$('back').style.visibility=i===0?'hidden':'visible';$('next').textContent=i===last?'Done':(i===last-1?'Review':'Next');
- if(i===last)renderRev();
+ if(i===last){renderRev();const sc=sections();$('revList').querySelectorAll('.rcard').forEach((c,j)=>{const th=sc[j]&&OBTH[sc[j].fs.dataset.s],b=c.querySelector('.rhd b');if(th&&b&&!b.querySelector('.rci')){c.style.setProperty('--ac',th[0]);c.style.setProperty('--tint',th[1]);b.insertAdjacentHTML('afterbegin','<span class="rci">'+obIco(th[2])+'</span>')}})}
  oform.scrollTop=0};
 const valid=()=>{const s=act()[cur].dataset.s;
  if(s==='Choose your plan'){const ok=op.i>=0;$('err0').hidden=ok;return ok}
@@ -1681,7 +1718,7 @@ const valid=()=>{const s=act()[cur].dataset.s;
  if(s==='Reports and consent'){const ok=[...oform.querySelectorAll('[name="Consent"]')].every(c=>c.checked);$('err6').hidden=ok;return ok}return true};
 $('next').addEventListener('click',()=>{if(cur===act().length-1){revBack();closeD(onb);return}if(valid())show(cur+1)});
 $('back').addEventListener('click',()=>{if(cur>0)show(cur-1)});
-onb.addEventListener('close',revBack);
+onb.addEventListener('close',()=>{revBack();obPrev=-1});
 $('copySum').addEventListener('click',async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into an email to hxeai.sg@gmail.com or an Instagram message to @hxeai.sg.'}catch(e){$('copyMsg').textContent='Copy didn\'t work here. Select the text above and copy it.'}});
 let loaded=false;
 document.addEventListener('click',e=>{const ob=e.target.closest('[data-onb]');if(!ob)return;if(!loaded){load();loaded=true;pmChips();preSync();opLoad()}
