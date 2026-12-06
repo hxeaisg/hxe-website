@@ -1,8 +1,13 @@
 {
-  // Cloudflare deploy settings: serve the website in ./site as static files.
+  // Cloudflare deploy settings: serve the website in ./site, with live AI chat at /api/chat and /api/hxe.
+  // Set the secret ANTHROPIC_API_KEY in the Cloudflare dashboard to switch the live AI on.
   "name": "hxe-ai",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./site"
-  }
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
 }

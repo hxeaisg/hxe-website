@@ -2071,7 +2071,7 @@ const hxReply=raw=>{const s=raw.toLowerCase().trim();
  if(/thank|thx|\bty\b|cheers/.test(s))return{a:'You\'re welcome! Anything else you\'d like to know?'};
  if(/which plan|suit|recommend|best plan|pick a plan|help me (choose|pick)|right plan/.test(s)){hxFlow={ans:[]};return{a:'Let\'s find your plan. Three quick questions.\nDo customers ask you <b>lots of questions</b> every day (menu, hours, allergens)?',chips:['Yes','No']}}
  const hit=KB.find(x=>x.k.test(s));if(hit)return hit;
- return{a:'I\'m not sure about that one. Email <b>hxeai.sg@gmail.com</b> and we\'ll reply personally, or try one of these:',chips:['What does hXe do?','How much is it?','Which plan suits me?'],acts:['contact']};
+ return{fallback:1,a:'I\'m not sure about that one. Email <b>hxeai.sg@gmail.com</b> and we\'ll reply personally, or try one of these:',chips:['What does hXe do?','How much is it?','Which plan suits me?'],acts:['contact']};
 };
 const QCH=['What does hXe do?','How much is it?','Which plan suits me?','How does setup work?','Do I need a website?','Is my data safe?','Can I see a demo?'];
 const setChips=l=>{$('hxQc').innerHTML=(l||QCH).map(t=>'<button type="button">'+t+'</button>').join('')};
@@ -2081,9 +2081,19 @@ const hxOpen=()=>{hxP.classList.add('on');hxFab.classList.add('away');hxFab.setA
 const hxClose=()=>{hxP.classList.remove('on');hxFab.classList.remove('away');hxFab.setAttribute('aria-expanded','false');try{hxFab.focus({preventScroll:true})}catch(e){}};
 hxFab.addEventListener('click',hxOpen);$('hxClose').addEventListener('click',hxClose);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hxP.classList.contains('on')&&!document.querySelector('dialog[open]'))hxClose()});
-const hxSay=async t=>{t=t.trim();if(!t||hxBusy)return;hxBusy=true;hxAdd(hxEsc(t),'me');const r=hxReply(t);
+/* live AI for questions the built-in answers don't cover (only on hXe's own site) */
+let hxAiOff=!/^https?:$/.test(location.protocol);const hxHist=[];
+const hxAi=async t=>{if(hxAiOff)return null;
+ try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+  const res=await fetch('/api/hxe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[...hxHist,{role:'user',content:t}]}),signal:ctl.signal});clearTimeout(to);
+  if(res.status===404||res.status===503)hxAiOff=true;
+  if(!res.ok)throw 0;const d=await res.json();if(!d||typeof d.reply!=='string')throw 0;
+  hxHist.push({role:'user',content:t},{role:'assistant',content:d.reply});if(hxHist.length>12)hxHist.splice(0,2);
+  return{a:hxEsc(d.reply),acts:d.action&&d.action!=='none'&&HXA[d.action]?[d.action]:null}}catch(e){return null}};
+const hxSay=async t=>{t=t.trim();if(!t||hxBusy)return;hxBusy=true;hxAdd(hxEsc(t),'me');let r=hxReply(t);
  const ty=hxAdd('<i></i><i></i><i></i>','ty');$('hxSt').textContent='typing…';
- await new Promise(res=>setTimeout(res,reduce?0:Math.min(1300,450+(r?r.a.length:40)*3)));ty.remove();$('hxSt').textContent='Ask about features, pricing or setup';
+ if(r&&r.fallback){const ai=await hxAi(t);if(ai)r=ai}
+ else await new Promise(res=>setTimeout(res,reduce?0:Math.min(1300,450+(r?r.a.length:40)*3)));ty.remove();$('hxSt').textContent='Ask about features, pricing or setup';
  if(r){const d=hxAdd(r.a);if(r.acts)d.insertAdjacentHTML('beforeend','<div class="hxacts">'+r.acts.map((a,i)=>'<button type="button" class="'+(i?'alt':'')+'" data-hxa="'+a+'">'+HXA[a][0]+'</button>').join('')+'</div>');setChips(r.chips);hxM.scrollTop=Math.max(0,d.offsetTop-hxM.offsetTop-12)}
  hxBusy=false};
 $('hxSend').addEventListener('submit',e=>{e.preventDefault();const t=hxQ.value;hxQ.value='';hxSay(t)});

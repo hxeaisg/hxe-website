@@ -423,9 +423,19 @@ const reply=raw=>{const s=raw.toLowerCase().trim();
  return 'I\'m not sure about that one, so I\'ve passed your question to our team. They\'ll reply here shortly.|staff';
 };
 const LINKS={menu:['See the menu','menu'],book:['Open the booking page','book'],visit:['See the map and hours','visit']};
-const send=async t=>{t=t.trim();if(!t||busy)return;busy=true;add(t,'me');const r=reply(t);const [txt,extra]=r.split('|');
+/* live AI: on hXe's own site, messages go to Claude via /api/chat; anywhere else, or if it fails, the scripted answers are used */
+let aiOff=!/^https?:$/.test(location.protocol);const aiHist=[];
+const aiAsk=async t=>{if(aiOff)return null;aiHist.push({role:'user',content:t});
+ try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+  const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:aiHist}),signal:ctl.signal});clearTimeout(to);
+  if(res.status===404||res.status===503)aiOff=true;
+  if(!res.ok)throw 0;const d=await res.json();if(!d||typeof d.reply!=='string')throw 0;
+  aiHist.push({role:'assistant',content:d.reply});return d.reply.replace(/\|/g,'/')+(d.handoff?'|staff':d.link&&d.link!=='none'?'|'+d.link:'');
+ }catch(e){aiHist.pop();return null}};
+const send=async t=>{t=t.trim();if(!t||busy)return;busy=true;add(t,'me');
  const ty=document.createElement('div');ty.className='m typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;$('pst').textContent='typing…';
- await new Promise(res=>setTimeout(res,reduce?0:Math.min(1400,500+txt.length*6)));ty.remove();$('pst').textContent='Assistant · replies instantly';
+ const ai=await aiAsk(t);const r=ai||reply(t);const [txt,extra]=r.split('|');
+ if(!ai)await new Promise(res=>setTimeout(res,reduce?0:Math.min(1400,500+txt.length*6)));ty.remove();$('pst').textContent='Assistant · replies instantly';
  const d=add(esc(txt),'bot',true);
  if(extra&&LINKS[extra]){d.insertAdjacentHTML('beforeend','<br><button type="button" class="lnk" data-go="'+LINKS[extra][1]+'">'+LINKS[extra][0]+' →</button>')}
  if(extra==='staff'){add('Passed to staff','sys');setTimeout(()=>{add('<b style="display:block;font-size:12px;color:#8a5a00">Staff · Mei</b>Hi! Mei here from the café. Let me check and get back to you in a few minutes.','staff',true)},reduce?0:2600)}
