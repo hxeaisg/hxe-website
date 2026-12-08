@@ -1,4 +1,13 @@
 // Server-rendered pages for logins, invites, the admin area and the owner dashboard.
+import qrcode from "qrcode-generator";
+
+// A QR code as an inline SVG (made here on the server, so no outside service sees the secret).
+export const qrSvg = (text) => {
+  const q = qrcode(0, "M");
+  q.addData(text);
+  q.make();
+  return q.createSvgTag({ cellSize: 5, margin: 3, scalable: true });
+};
 // Every page gets a strict Content-Security-Policy with a per-response nonce for its script.
 
 export const esc = (s) =>
@@ -27,8 +36,10 @@ button:disabled{opacity:.5;cursor:default}
 .full{width:100%;margin-top:22px}
 .err{color:var(--bad);font-size:14px;margin-top:12px;min-height:20px}
 .ok{color:var(--g);font-size:14px;margin-top:12px}
-.key{font:600 17px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.08em;background:var(--bg);border:1px dashed #cfcfca;border-radius:12px;padding:12px 14px;word-break:break-all}
+.key span{white-space:nowrap}.key{font:600 17px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:var(--bg);border:1px dashed #cfcfca;border-radius:12px;padding:12px 14px;word-break:break-all}
 .steps{padding-left:20px;color:#333;font-size:15px}.steps li{margin:6px 0}
+.qr{display:block;width:220px;max-width:100%;margin:14px auto;padding:10px;background:#fff;border:1px solid var(--line);border-radius:16px}.qr svg{display:block;width:100%;height:auto}
+.or{text-align:center;color:var(--mut);font-size:13px;margin:6px 0}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -96,8 +107,10 @@ export function invitePage(nonce, inv, secret, uri) {
     : newTotp
       ? `<h2 style="margin-top:26px">2-step verification</h2>
 <ol class="steps"><li>Install <b>Google Authenticator</b> (or any authenticator app) on your phone.</li>
-<li>On your phone, tap <a href="${esc(uri)}">Add to authenticator app</a>. On a computer, add a new account in the app and type in this key:</li></ol>
-<p class="key">${esc(secret.match(/.{1,4}/g).join(" "))}</p>
+<li>In the app, tap <b>+</b> then <b>Scan a QR code</b>, and scan this:</li></ol>
+<div class="qr" role="img" aria-label="QR code for your authenticator app">${qrSvg(uri)}</div>
+<p class="or">Opened this page on your phone? <a href="${esc(uri)}">Add to authenticator app</a> instead, or type in this key:</p>
+<p class="key">${secret.match(/.{1,4}/g).map((g) => `<span>${esc(g)}</span>`).join(" ")}</p>
 <label for="code">Enter the 6-digit code the app shows</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>`
       : `<label for="code">Authenticator code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>`;
   return page({
@@ -138,11 +151,12 @@ export const adminPage = (nonce, user) =>
 <label for="ue">Email</label><input id="ue" type="email" required>
 <label for="ur">Role</label><select id="ur"><option value="owner">Owner</option><option value="staff">Staff</option></select>
 <button class="full" id="gu">Create invite link</button><p class="err" id="eu" role="alert"></p>
-<div id="out1" hidden><p class="ok">Invite link ready. It works once, for 3 days. Send it to them on WhatsApp or Instagram:</p><div class="link"><input id="lnk" readonly><button type="button" class="ghost" id="cp1">Copy</button></div></div></form></div>
+<div id="out1" hidden><p class="ok">Invite link ready. It works once, for 3 days. Send it to them on WhatsApp or Instagram:</p><div class="link"><input id="lnk" readonly><button type="button" class="ghost" id="cp1">Copy</button></div><p class="or">Or, in person, let them scan this with their phone camera:</p><div class="qr" id="lqr" role="img" aria-label="QR code of the invite link"></div></div></form></div>
 </div></main>`,
     script: `${POST}${LOGOUT_JS}
 const $=id=>document.getElementById(id);
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const showLink=d=>{$('lnk').value=d.link;$('lqr').innerHTML=d.qr||'';$('lqr').hidden=!d.qr;$('out1').hidden=false;$('out1').scrollIntoView({block:'nearest',behavior:'smooth'});$('lnk').select()};
 const STATUS={setup:'Setting up',pilot:'Pilot',active:'Active',paused:'Paused'};
 const load=async()=>{const r=await fetch('/api/admin/overview',{credentials:'same-origin'});if(r.status===401){location.href='/login';return}
 const d=await r.json();const tb=$('cafes');tb.textContent='';
@@ -153,7 +167,7 @@ const ppl=el('td');const us=d.users.filter(u=>u.cafe_id===c.id);
 if(!us.length)ppl.append(el('span','No one yet','muted'));
 us.forEach(u=>{const row=el('div');row.append(el('span',(u.name||u.email)+' · '+u.role+(u.pending?' (invite sent)':'')));
 const b=el('button','New link','ghost');b.type='button';b.style.cssText='min-height:28px;padding:0 10px;font-size:12px;margin-left:8px';
-b.onclick=async()=>{const r=await post('/api/admin/reset',{user_id:u.id});if(r.ok){$('lnk').value=r.d.link;$('out1').hidden=false;$('lnk').select()}else alert(r.d.message||'Could not make a link')};row.append(b);ppl.append(row)});
+b.onclick=async()=>{const r=await post('/api/admin/reset',{user_id:u.id});if(r.ok){showLink(r.d)}else alert(r.d.message||'Could not make a link')};row.append(b);ppl.append(row)});
 tr.append(n,s,el('td',c.plan),ppl);tb.append(tr)});
 const sel=$('uc');sel.textContent='';d.cafes.forEach(c=>{const o=el('option',c.name);o.value=c.id;sel.append(o)})};
 $('fc').onsubmit=async e=>{e.preventDefault();$('ec').textContent='';$('gc').disabled=true;
@@ -161,7 +175,7 @@ const r=await post('/api/admin/cafes',{name:$('cn').value.trim(),status:$('cs').
 if(r.ok){$('cn').value='';load()}else $('ec').textContent=r.d.message||'Could not add the café.'};
 $('fu').onsubmit=async e=>{e.preventDefault();$('eu').textContent='';$('out1').hidden=true;$('gu').disabled=true;
 const r=await post('/api/admin/users',{cafe_id:$('uc').value,name:$('un').value.trim(),email:$('ue').value.trim(),role:$('ur').value});$('gu').disabled=false;
-if(r.ok){$('lnk').value=r.d.link;$('out1').hidden=false;$('lnk').select();$('un').value='';$('ue').value='';load()}else $('eu').textContent=r.d.message||'Could not create the invite.'};
+if(r.ok){showLink(r.d);$('un').value='';$('ue').value='';load()}else $('eu').textContent=r.d.message||'Could not create the invite.'};
 $('cp1').onclick=()=>{$('lnk').select();navigator.clipboard&&navigator.clipboard.writeText($('lnk').value);$('cp1').textContent='Copied'};
 load();`,
   });

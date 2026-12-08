@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.16.0"
+    "@anthropic-ai/sdk": "^1.16.0",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
     "@netlify/functions": "^6.1.2",

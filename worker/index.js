@@ -4,7 +4,7 @@ import {
   now, newId, randomToken, hashPassword, checkPassword, passwordProblem, newTotpSecret, checkTotp, totpUri,
   tooManyFails, recordFail, createSession, clearCookie, currentUser, audit, createInvite, findInvite,
 } from "./auth.js";
-import { loginPage, messagePage, invitePage, adminPage, dashboardPage, securityHeaders } from "./ui.js";
+import { loginPage, messagePage, invitePage, adminPage, dashboardPage, securityHeaders, qrSvg } from "./ui.js";
 
 //   POST /api/chat  -> the sample café's assistant (homepage demo and cafe.html)
 //   POST /api/hxe   -> the "Ask hXe" assistant, used when its built-in answers don't cover a question
@@ -294,14 +294,14 @@ async function adminApi(req, env, me, path) {
     await db.prepare("INSERT INTO users (id, email, name, role, cafe_id, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(id, email, name, role, cafe.id, now()).run();
     const token = await createInvite(db, id, "invite", 72);
     await audit(db, me, "user_invited", email + " as " + role, cafe.id);
-    return json({ ok: true, link: new URL("/invite?t=" + token, req.url).toString() });
+    { const link = new URL("/invite?t=" + token, req.url).toString(); return json({ ok: true, link, qr: qrSvg(link) }); }
   }
   if (path === "/api/admin/reset") {
     const u = await db.prepare("SELECT id, email, role, cafe_id, pw_hash FROM users WHERE id = ?").bind(String(b.user_id || "")).first();
     if (!u || u.role === "admin") return fail("Can't make a link for that account.");
     const token = await createInvite(db, u.id, u.pw_hash ? "reset" : "invite", 72);
     await audit(db, me, "link_created", u.email, u.cafe_id);
-    return json({ ok: true, link: new URL("/invite?t=" + token, req.url).toString() });
+    { const link = new URL("/invite?t=" + token, req.url).toString(); return json({ ok: true, link, qr: qrSvg(link) }); }
   }
   return fail("Not found.", 404);
 }
