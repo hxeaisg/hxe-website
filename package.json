@@ -6,6 +6,7 @@
     "@anthropic-ai/sdk": "^1.16.0"
   },
   "devDependencies": {
-    "@netlify/functions": "^6.1.2"
+    "@netlify/functions": "^6.1.2",
+    "wrangler": "^4.172.0"
   }
 }

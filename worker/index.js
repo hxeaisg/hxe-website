@@ -1,4 +1,11 @@
-// hXe website worker: serves the static site, plus two live AI chat endpoints.
+// hXe website worker: serves the static site, the live AI chat endpoints, and the
+// account system (logins, admin area, owner dashboard) backed by the D1 database.
+import {
+  now, newId, randomToken, hashPassword, checkPassword, passwordProblem, newTotpSecret, checkTotp, totpUri,
+  tooManyFails, recordFail, createSession, clearCookie, currentUser, audit, createInvite, findInvite,
+} from "./auth.js";
+import { loginPage, messagePage, invitePage, adminPage, dashboardPage, securityHeaders } from "./ui.js";
+
 //   POST /api/chat  -> the sample café's assistant (homepage demo and cafe.html)
 //   POST /api/hxe   -> the "Ask hXe" assistant, used when its built-in answers don't cover a question
 // Needs the secret ANTHROPIC_API_KEY (Cloudflare dashboard > Workers > hxe-ai > Settings > Variables and Secrets).
@@ -188,11 +195,178 @@ async function handleChat(req, env, bot) {
   return json({ error: "ai_failed" }, 502);
 }
 
+// ---------- accounts ----------
+const html = (body, nonce, status = 200, extra = {}) => new Response(body, { status, headers: { ...securityHeaders(nonce), ...extra } });
+const redirect = (to, extra = {}) => new Response(null, { status: 303, headers: { location: to, "cache-control": "no-store", ...extra } });
+const homeFor = (u) => (u.role === "admin" ? "/admin" : "/dashboard");
+const clientIp = (req) => req.headers.get("cf-connecting-ip") || "unknown";
+const fail = (message, status = 400) => json({ error: true, message }, status);
+
+// POSTs that change things must come from our own pages (stops other sites submitting on a logged-in user's behalf).
+const sameOrigin = (req) => {
+  const o = req.headers.get("origin");
+  return !!o && new URL(o).host === new URL(req.url).host;
+};
+async function readJson(req) {
+  if (Number(req.headers.get("content-length") || 0) > 20000) return null;
+  try { return await req.json(); } catch { return null; }
+}
+const slugify = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "cafe";
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+
+async function login(req, env) {
+  const b = await readJson(req);
+  const email = String(b?.email || "").trim().toLowerCase(), password = String(b?.password || ""), code = String(b?.code || "");
+  const ip = clientIp(req), db = env.DB;
+  if (!email || !password) return fail("Enter your email and password.");
+  if (await tooManyFails(db, email, ip)) return fail("Too many tries. Wait 15 minutes and try again.", 429);
+  const u = await db.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
+  // Always run the password check, so a wrong email takes as long as a wrong password.
+  const pwOk = await checkPassword(password, u?.pw_hash || "pbkdf2$100000$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+  const totpOk = !u || u.role !== "admin" || (await checkTotp(u.totp_secret, code));
+  if (!u || !u.pw_hash || u.disabled || !pwOk || !totpOk) {
+    await recordFail(db, email, ip);
+    await audit(db, u ? { id: u.id, cafe_id: u.cafe_id } : null, "login_failed", email);
+    return fail(u && u.role === "admin" && pwOk && !totpOk ? "Wrong or missing authenticator code." : "Wrong email or password.", 401);
+  }
+  const cookie = await createSession(db, u, ip);
+  await audit(db, u, "login", ip);
+  return new Response(JSON.stringify({ ok: true, next: homeFor(u) }), { headers: { "content-type": "application/json", "cache-control": "no-store", "set-cookie": cookie } });
+}
+
+async function acceptInvite(req, env) {
+  const b = await readJson(req), db = env.DB;
+  const inv = await findInvite(db, String(b?.t || ""));
+  if (!inv) return fail("This link has expired or was already used. Ask hXe for a new one.", 410);
+  const problem = passwordProblem(b.password);
+  if (problem) return fail(problem);
+  let totp = inv.totp_secret;
+  if (inv.role === "admin") {
+    if (!totp) {
+      const secret = String(b.secret || "");
+      if (!/^[A-Z2-7]{32}$/.test(secret)) return fail("Reload the page and try again.");
+      if (!(await checkTotp(secret, b.code))) return fail("That code didn't match. Check the app and try the newest code.");
+      totp = secret;
+    } else if (!(await checkTotp(totp, b.code))) return fail("Wrong authenticator code.");
+  }
+  const pw = await hashPassword(b.password);
+  await db.batch([
+    db.prepare("UPDATE users SET pw_hash = ?, totp_secret = ? WHERE id = ?").bind(pw, totp, inv.user_id),
+    db.prepare("UPDATE invites SET used_at = ? WHERE token_hash = ?").bind(now(), inv.token_hash),
+    db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(inv.user_id), // a reset logs out every other device
+  ]);
+  const u = { id: inv.user_id, role: inv.role, cafe_id: inv.cafe_id };
+  await audit(db, u, inv.purpose === "reset" ? "password_reset" : "invite_accepted");
+  const cookie = await createSession(db, u, clientIp(req));
+  return new Response(JSON.stringify({ ok: true, next: homeFor(u) }), { headers: { "content-type": "application/json", "cache-control": "no-store", "set-cookie": cookie } });
+}
+
+async function adminApi(req, env, me, path) {
+  const db = env.DB;
+  if (path === "/api/admin/overview" && req.method === "GET") {
+    const cafes = (await db.prepare("SELECT id, slug, name, status, plan, addons, created_at FROM cafes ORDER BY created_at DESC").all()).results;
+    const users = (await db.prepare("SELECT id, email, name, role, cafe_id, pw_hash IS NULL AS pending, last_login_at FROM users WHERE role <> 'admin' ORDER BY created_at").all()).results;
+    return json({ cafes, users });
+  }
+  if (req.method !== "POST") return fail("Not found.", 404);
+  const b = await readJson(req);
+  if (!b) return fail("Bad request.");
+  if (path === "/api/admin/cafes") {
+    const name = String(b.name || "").trim().slice(0, 80);
+    if (!name) return fail("Give the café a name.");
+    const status = ["setup", "pilot", "active", "paused"].includes(b.status) ? b.status : "setup";
+    const plan = ["starter", "growth", "pro", "custom"].includes(b.plan) ? b.plan : "starter";
+    let slug = slugify(name);
+    for (let i = 2; await db.prepare("SELECT 1 FROM cafes WHERE slug = ?").bind(slug).first(); i++) slug = slugify(name) + "-" + i;
+    const id = newId(), t = now();
+    await db.prepare("INSERT INTO cafes (id, slug, name, status, plan, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, slug, name, status, plan, t, t).run();
+    await audit(db, me, "cafe_created", name, id);
+    return json({ ok: true, id, slug });
+  }
+  if (path === "/api/admin/users") {
+    const email = String(b.email || "").trim().toLowerCase(), name = String(b.name || "").trim().slice(0, 80);
+    const role = b.role === "staff" ? "staff" : "owner";
+    if (!EMAIL_RE.test(email)) return fail("Check the email address.");
+    const cafe = await db.prepare("SELECT id FROM cafes WHERE id = ?").bind(String(b.cafe_id || "")).first();
+    if (!cafe) return fail("Pick a café first.");
+    if (await db.prepare("SELECT 1 FROM users WHERE email = ?").bind(email).first()) return fail("Someone already has an account with that email.");
+    const id = newId();
+    await db.prepare("INSERT INTO users (id, email, name, role, cafe_id, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(id, email, name, role, cafe.id, now()).run();
+    const token = await createInvite(db, id, "invite", 72);
+    await audit(db, me, "user_invited", email + " as " + role, cafe.id);
+    return json({ ok: true, link: new URL("/invite?t=" + token, req.url).toString() });
+  }
+  if (path === "/api/admin/reset") {
+    const u = await db.prepare("SELECT id, email, role, cafe_id, pw_hash FROM users WHERE id = ?").bind(String(b.user_id || "")).first();
+    if (!u || u.role === "admin") return fail("Can't make a link for that account.");
+    const token = await createInvite(db, u.id, u.pw_hash ? "reset" : "invite", 72);
+    await audit(db, me, "link_created", u.email, u.cafe_id);
+    return json({ ok: true, link: new URL("/invite?t=" + token, req.url).toString() });
+  }
+  return fail("Not found.", 404);
+}
+
+async function accounts(req, env, path) {
+  const db = env.DB, nonce = randomToken(16);
+  const session = await currentUser(db, req);
+  const me = session?.user;
+
+  if (req.method === "POST") {
+    if (!sameOrigin(req)) return fail("Forbidden.", 403);
+    if (path === "/auth/login") return login(req, env);
+    if (path === "/auth/invite") return acceptInvite(req, env);
+    if (path === "/auth/logout") {
+      if (session) await db.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(session.tokenHash).run();
+      return new Response(JSON.stringify({ ok: true }), { headers: { "content-type": "application/json", "set-cookie": clearCookie() } });
+    }
+  }
+  if (path === "/login") return me ? redirect(homeFor(me)) : html(loginPage(nonce), nonce);
+  if (path === "/invite") {
+    const inv = await findInvite(db, new URL(req.url).searchParams.get("t"));
+    if (!inv) return html(messagePage(nonce, "This link has expired", "It was already used or is more than 3 days old. Ask hXe for a new one."), nonce, 410);
+    const secret = inv.role === "admin" && !inv.totp_secret ? newTotpSecret() : null;
+    return html(invitePage(nonce, inv, secret, secret ? totpUri(secret, inv.email) : ""), nonce);
+  }
+  if (path.startsWith("/api/")) {
+    if (!me) return fail("Please log in.", 401);
+    if (path === "/api/me") {
+      const cafe = me.cafe_id ? await db.prepare("SELECT id, slug, name, status, plan, addons FROM cafes WHERE id = ?").bind(me.cafe_id).first() : null;
+      return json({ user: { email: me.email, name: me.name, role: me.role }, cafe });
+    }
+    if (path.startsWith("/api/admin/")) {
+      if (me.role !== "admin") return fail("Admins only.", 403);
+      if (req.method === "POST" && !sameOrigin(req)) return fail("Forbidden.", 403);
+      return adminApi(req, env, me, path);
+    }
+    return fail("Not found.", 404);
+  }
+  if (path === "/admin") {
+    if (!me) return redirect("/login");
+    return me.role === "admin" ? html(adminPage(nonce, me), nonce) : redirect("/dashboard");
+  }
+  if (path === "/dashboard") {
+    if (!me) return redirect("/login");
+    return me.role === "admin" ? redirect("/admin") : html(dashboardPage(nonce, me), nonce);
+  }
+  return fail("Not found.", 404);
+}
+
+const ACCOUNT_PATHS = /^\/(login|invite|admin|dashboard|auth\/(login|invite|logout)|api\/(me|admin\/[a-z]+))$/;
+
 export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
     const bot = BOTS[pathname];
     if (bot) return handleChat(req, env, bot);
+    if (ACCOUNT_PATHS.test(pathname)) {
+      if (!env.DB) return json({ error: "not_configured" }, 503);
+      try {
+        return await accounts(req, env, pathname);
+      } catch (e) {
+        console.error("accounts error", pathname, String(e && e.stack || e));
+        return json({ error: true, message: "Something went wrong on our side. Try again." }, 500);
+      }
+    }
     return env.ASSETS.fetch(req);
   },
 };
