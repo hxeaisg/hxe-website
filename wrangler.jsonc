@@ -8,7 +8,7 @@
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/auth/*", "/login", "/invite", "/admin", "/dashboard"]
+    "run_worker_first": ["/api/*", "/auth/*", "/login", "/invite", "/admin", "/dashboard", "/c/*", "/embed.js"]
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "hxe-db", "database_id": "69b25755-d2fb-4f89-aa3b-7b9957602a7a", "migrations_dir": "migrations" }

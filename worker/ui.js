@@ -437,6 +437,8 @@ const ph=el('div',null,'person');ph.style.justifyContent='space-between';ph.appe
 const tools=el('div',null,'tools');let info={};try{info=JSON.parse(c.info||'{}')}catch(e){}
 if(info.answers&&info.answers.length){const a=el('button','Answers','btn ghost xs');a.type='button';a.onclick=()=>showAnswers(c.name,info.answers);tools.append(a)}
 const ed=el('button','Edit','btn ghost xs');ed.type='button';ed.onclick=()=>openEdit(c);tools.append(ed);
+const site=el('a','Site','btn ghost xs');site.href='/c/'+c.slug;site.target='_blank';site.rel='noopener';site.title=c.status==='setup'?'Preview (not public yet)':'Open the café website';tools.prepend(site);
+const emb=el('button','Embed','btn ghost xs');emb.type='button';emb.title='Copy the chat button code for their existing website';emb.onclick=async()=>{const code='<script src="'+location.origin+'/embed.js" data-cafe="'+c.slug+'" async><\\/script>';try{await navigator.clipboard.writeText(code);toast('Chat button code copied')}catch(e){prompt('Copy this into their website:',code)}};tools.append(emb);
 const add=el('button',null,'btn ghost xs');add.type='button';add.append($('plusIcon').content.cloneNode(true),el('span','Invite','lbl'));add.onclick=()=>openInvite(c.id);tools.append(add);ph.append(tools);ppl.append(ph);
 if(!us.length)ppl.append(el('div','No one invited yet','muted small'));
 us.forEach(u=>{const r=el('div',null,'person');r.append(el('span',(u.name||u.email).trim()[0].toUpperCase(),'av'));

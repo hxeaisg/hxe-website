@@ -5,6 +5,7 @@ import {
   tooManyFails, recordFail, createSession, clearCookie, currentUser, audit, createInvite, findInvite,
 } from "./auth.js";
 import { loginPage, messagePage, invitePage, adminPage, dashboardPage, securityHeaders, qrSvg } from "./ui.js";
+import { buildProfile, cafeSystemPrompt, cafeTool, cafePage, embedJs } from "./cafe.js";
 
 //   POST /api/chat  -> the sample café's assistant (homepage demo and cafe.html)
 //   POST /api/hxe   -> the "Ask hXe" assistant, used when its built-in answers don't cover a question
@@ -155,7 +156,6 @@ const json = (data, status = 200) =>
 
 async function handleChat(req, env, bot) {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (!env.ANTHROPIC_API_KEY) return json({ error: "ai_unavailable" }, 503);
   // Only answer our own pages, not other websites.
   const origin = req.headers.get("origin");
   if (origin && new URL(origin).host !== new URL(req.url).host) return json({ error: "forbidden" }, 403);
@@ -167,18 +167,24 @@ async function handleChat(req, env, bot) {
   try { body = await req.json(); } catch { return json({ error: "bad_request" }, 400); }
   const messages = cleanHistory(body && body.messages);
   if (!messages.length || messages[messages.length - 1].role !== "user") return json({ error: "bad_request" }, 400);
+  if (bot === BOTS["/api/chat"] && body.cafe) return cafeChat(req, env, body, messages);
+  if (!env.ANTHROPIC_API_KEY) return json({ error: "ai_unavailable" }, 503);
+  const out = await askClaude(env, bot.system, bot.tool, messages);
+  return out ? json(bot.shape(out)) : json({ error: "ai_failed" }, 502);
+}
 
+async function askClaude(env, system, tool, messages) {
   const models = [env.CHAT_MODEL || "claude-haiku-5-5", "claude-sonnet-5-5"];
   for (const model of models) {
     try {
-      const res = await fetch("https://api.anthropic.com/v1/messages", {
+      const res = await fetch((env.ANTHROPIC_BASE_URL || "https://api.anthropic.com") + "/v1/messages", {
         method: "POST",
         headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
         body: JSON.stringify({
           model,
           max_tokens: 400,
-          system: bot.system,
-          tools: [bot.tool],
+          system,
+          tools: [tool],
           tool_choice: { type: "tool", name: "respond" },
           messages,
         }),
@@ -187,12 +193,83 @@ async function handleChat(req, env, bot) {
       const data = await res.json();
       const block = (data.content || []).find((c) => c.type === "tool_use");
       if (!block || !block.input || typeof block.input.reply !== "string") continue;
-      return json(bot.shape(block.input));
+      return block.input;
     } catch (e) {
       console.error("chat error", model, String(e));
     }
   }
-  return json({ error: "ai_failed" }, 502);
+  return null;
+}
+
+// ---------- each café's own chat (website and embedded button) ----------
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+async function visibleCafe(env, req, slug) {
+  if (!env.DB || !/^[a-z0-9-]{1,48}$/.test(slug || "")) return null;
+  const cafe = await env.DB.prepare("SELECT id, slug, name, status, plan, info FROM cafes WHERE slug = ?").bind(slug).first();
+  if (!cafe) return null;
+  if (cafe.status === "pilot" || cafe.status === "active") return { cafe, preview: false };
+  if (cafe.status === "setup") {
+    const s = await currentUser(env.DB, req);
+    if (s && (s.user.role === "admin" || s.user.cafe_id === cafe.id)) return { cafe, preview: true };
+  }
+  return null;
+}
+
+async function cafeChat(req, env, body, messages) {
+  const v = await visibleCafe(env, req, String(body.cafe || ""));
+  if (!v) return json({ error: "not_found" }, 404);
+  const db = env.DB, cafe = v.cafe, p = buildProfile(cafe), t = now();
+  // one chat row per visit; never let a visitor attach messages to another café's chat
+  let chatId = UUID_RE.test(String(body.chat_id || "")) ? String(body.chat_id) : crypto.randomUUID();
+  const existing = await db.prepare("SELECT cafe_id FROM chats WHERE id = ?").bind(chatId).first();
+  if (existing && existing.cafe_id !== cafe.id) chatId = crypto.randomUUID();
+  if (!existing || existing.cafe_id !== cafe.id) await db.prepare("INSERT INTO chats (id, cafe_id, channel, started_at) VALUES (?, ?, 'web', ?)").bind(chatId, cafe.id, t).run();
+  const question = messages[messages.length - 1].content;
+  if (!env.ANTHROPIC_API_KEY) {
+    // no AI yet: keep the question so the owner can see it and follow up
+    await db.prepare("INSERT INTO messages (chat_id, cafe_id, role, content, topic, handoff, created_at) VALUES (?, ?, 'user', ?, NULL, 1, ?)").bind(chatId, cafe.id, question, t).run();
+    return json({ error: "ai_unavailable" }, 503);
+  }
+  const out = await askClaude(env, cafeSystemPrompt(p), cafeTool, messages);
+  if (!out) {
+    await db.prepare("INSERT INTO messages (chat_id, cafe_id, role, content, topic, handoff, created_at) VALUES (?, ?, 'user', ?, NULL, 1, ?)").bind(chatId, cafe.id, question, t).run();
+    return json({ error: "ai_failed" }, 502);
+  }
+  const reply = String(out.reply).slice(0, 800);
+  const topic = typeof out.topic === "string" ? out.topic.slice(0, 40) : null;
+  const handoff = out.handoff ? 1 : 0;
+  const stmts = [
+    db.prepare("INSERT INTO messages (chat_id, cafe_id, role, content, topic, handoff, created_at) VALUES (?, ?, 'user', ?, ?, ?, ?)").bind(chatId, cafe.id, question, topic, handoff, t),
+    db.prepare("INSERT INTO messages (chat_id, cafe_id, role, content, topic, handoff, created_at) VALUES (?, ?, 'assistant', ?, ?, 0, ?)").bind(chatId, cafe.id, reply, topic, t + 1),
+  ];
+  const bk = out.booking;
+  let booked = false;
+  if (p.bookings && bk && bk.name && bk.phone && bk.when && Number(bk.party) > 0) {
+    stmts.push(
+      db.prepare("INSERT INTO bookings (id, cafe_id, name, contact, party, at_text, notes, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?)")
+        .bind(newId(), cafe.id, String(bk.name).slice(0, 80), String(bk.phone).slice(0, 40), Math.min(99, Math.round(Number(bk.party))), String(bk.when).slice(0, 80), "From the website chat", t)
+    );
+    booked = true;
+  }
+  await db.batch(stmts);
+  return json({ reply, topic, handoff: !!handoff, link: ["menu", "visit"].includes(out.link) ? out.link : "none", booking_requested: booked });
+}
+
+async function cafeSite(req, env, slug) {
+  const nonce = randomToken(16);
+  const url = new URL(req.url);
+  const embed = url.searchParams.get("embed") === "1";
+  const v = await visibleCafe(env, req, slug);
+  const headers = (frameable) => ({
+    ...securityHeaders(nonce),
+    "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors ${frameable ? "*" : "'none'"}`,
+    ...(frameable ? { "x-frame-options": "" } : {}),
+    "cache-control": "no-store",
+  });
+  if (!v) return html(messagePage(nonce, "Page not found", "This café page doesn't exist or isn't live yet."), nonce, 404);
+  const h = headers(embed);
+  if (embed) delete h["x-frame-options"];
+  return new Response(cafePage(nonce, buildProfile(v.cafe), { preview: v.preview, embed }), { headers: h });
 }
 
 // ---------- accounts ----------
@@ -435,6 +512,11 @@ export default {
     const { pathname } = new URL(req.url);
     const bot = BOTS[pathname];
     if (bot) return handleChat(req, env, bot);
+    const cm = pathname.match(/^\/c\/([a-z0-9-]{1,48})\/?$/);
+    if (cm) {
+      try { return await cafeSite(req, env, cm[1]); } catch (e) { console.error("cafe page", String(e && e.stack || e)); return json({ error: true }, 500); }
+    }
+    if (pathname === "/embed.js") return new Response(embedJs(new URL(req.url).origin), { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" } });
     if (ACCOUNT_PATHS.test(pathname)) {
       if (!env.DB) return json({ error: "not_configured" }, 503);
       try {
