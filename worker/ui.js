@@ -265,6 +265,46 @@ dialog.wide{width:min(980px,calc(100vw - 32px))}
 .kchat summary{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kchat summary b{font-weight:600}
 .kchat .ho{font-size:11.5px;font-weight:600;color:#9a5b00;background:#fff4d6;padding:2px 8px;border-radius:999px;white-space:nowrap}
 @media(max-width:760px){.kgrid{grid-template-columns:1fr}}
+.setup{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 22px 14px;animation:rise .5s var(--ease)}
+.setup .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.setup h2{font-size:19px}
+.pct{font-size:14px;font-weight:600;white-space:nowrap}
+.pbar{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin:14px 0 8px}
+.pbar i{display:block;height:100%;width:0;background:var(--ink);border-radius:10px;transition:width .9s cubic-bezier(.2,.9,.3,1)}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:2px}.chk li::before{content:none}
+.stp{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:14px}
+.stp.next{background:var(--soft)}
+.stp .ck{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12.5px;font-weight:600;color:var(--mut);background:#fff}
+.stp.done .ck{background:var(--ink);border-color:var(--ink);color:#fff}
+.stp b{font-size:15px;font-weight:600}.stp p{font-size:13.5px;color:var(--mut);margin-top:1px}
+.stp.done b{color:var(--mut)}
+.stp .btn{width:auto;margin:0}
+dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
+.tvis{height:150px;background:#0a0a0a;color:#fff;display:grid;place-items:center;position:relative;overflow:hidden}
+.tvis::before,.tvis::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.tvis::before{width:260px;height:260px;left:-60px;top:-120px}.tvis::after{width:200px;height:200px;right:-50px;bottom:-110px}
+.tvis .ic{width:78px;height:78px;border-radius:26px;background:rgba(255,255,255,.12);display:grid;place-items:center;animation:dlg .55s cubic-bezier(.2,.9,.3,1)}
+.tclose{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.16);color:#fff}.tclose:hover{background:rgba(255,255,255,.26)}
+.tbody{padding:22px 26px 4px;min-height:236px;display:grid;gap:8px;align-content:start}
+.tbody.in{animation:rise .4s var(--ease)}
+.tstep{font-size:12.5px;font-weight:600;color:var(--mut)}
+.tbody h2{font-size:23px;letter-spacing:-.02em}
+.tp2{color:#444;font-size:15px}
+.tl{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:7px}
+.tl li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:14.5px}
+.tl li::before{content:"✓";font-weight:700;font-size:13px;width:20px;height:20px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-top:1px}
+.tplan{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tplan>p{grid-column:1/-1}
+.tg{background:var(--soft);border-radius:16px;padding:12px 14px}.tg h4{font-size:13.5px;margin-bottom:6px}
+.tg .tl li{font-size:13.5px}.tg.s .tl li::before{content:"•";background:#fff;color:var(--mut)}
+.tfoot{display:flex;align-items:center;gap:8px;padding:14px 26px 22px}
+.tfoot .btn{width:auto;margin:0}.tfoot .btn[hidden]{display:none}
+.tdots{flex:1;display:flex;gap:5px}.tdots i{width:7px;height:7px;border-radius:7px;background:var(--line);transition:width .3s var(--ease),background .3s}.tdots i.on{width:22px;background:var(--ink)}
+.alist{display:grid;gap:6px;max-height:40vh;overflow:auto}
+.arow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+.achips{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.ach.on{background:var(--ink);color:#fff;border-color:var(--ink);height:24px;font-size:11.5px;cursor:default}
+.ach.none{background:#fff4d6;color:#7a5200;border-color:#f0dba0;height:24px;font-size:11.5px;cursor:default}
+.cfm{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}.cfm input{width:20px;height:20px;accent-color:#0a0a0a;flex:none;margin-top:1px}
+@media(max-width:600px){.setup .sh{flex-wrap:wrap}.hello .acts .pill{flex-basis:100%;background:none;border:0;padding:0}.hello .acts .btn{flex:1 1 40%}.stp{grid-template-columns:30px minmax(0,1fr)}.stp .btn{grid-column:2;justify-self:start}.tplan{grid-template-columns:1fr}.tvis{height:120px}}
 /* owner dashboard sections */
 .support{background:#fff4d6;color:#5c4200;text-align:center;font-size:14px;padding:10px 16px}.support a{font-weight:600}
 .tabs2{position:sticky;top:63px;z-index:15;display:flex;gap:4px;margin:30px 0 0;padding:5px;background:var(--soft);border-radius:16px;overflow-x:auto;scrollbar-width:none}
@@ -605,6 +645,8 @@ $('cp1').onclick=async()=>{try{await navigator.clipboard.writeText($('lnk').valu
 load();`,
   });
 
+const TOUR_ICONS = JSON.stringify(Object.fromEntries(["store", "spark", "inbox", "cal", "edit", "chart", "shield", "eye"].map((k) => [k, icon(k, 34)]))).replace(/</g, "\\u003c");
+
 export const dashboardPage = (nonce, user, supportCafe = null) =>
   page({
     title: "Dashboard",
@@ -613,9 +655,11 @@ export const dashboardPage = (nonce, user, supportCafe = null) =>
 ${supportCafe ? `<div class="support">You're seeing this café's dashboard as its owner does. <a href="/admin">Back to admin</a></div>` : ""}
 <main class="main">
 <div class="hello"><div><p id="hi" class="muted" style="margin:0 0 4px">Hello</p><h1 id="cn">Your café</h1></div>
-<div class="acts"><span class="pill" id="st">Loading</span><a class="btn ghost sm" id="site" href="#" target="_blank" rel="noopener" hidden>${icon("store", 16)}<span class="lbl">My website</span></a></div></div>
+<div class="acts"><span class="pill" id="st">Loading</span><a class="btn ghost sm" id="site" href="#" target="_blank" rel="noopener" hidden>${icon("store", 16)}<span class="lbl">My website</span></a><button type="button" class="btn ghost sm" id="tourBtn">${icon("spark", 16)}<span class="lbl">Tour</span></button></div></div>
 <section class="hero" id="hero" hidden><span class="glow"></span><h2 id="hh"></h2><p id="hp"></p>
 <div class="track" aria-label="Progress"><div id="t1">Setting up</div><div id="t2">Free pilot</div><div id="t3">Live</div></div></section>
+<section class="setup" id="setup" hidden aria-labelledby="setupH"><div class="sh"><div><h2 id="setupH">Get your café ready</h2><p class="muted small">Finish these and hXe switches your website on for customers.</p></div><b class="pct" id="pctN"></b></div>
+<div class="pbar" role="progressbar" aria-labelledby="setupH" aria-valuemin="0" aria-valuemax="7" id="pbarW"><i id="pbar"></i></div><ol class="chk" id="steps"></ol></section>
 <div class="stats" id="qstats">
 <div class="stat"><span class="k">${icon("inbox", 16)} Needs your reply</span><b id="kIn">–</b></div>
 <div class="stat"><span class="k">${icon("cal", 16)} Bookings waiting</span><b id="kBk">–</b></div>
@@ -647,7 +691,17 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="ecard"><h3>Questions per day</h3><div id="rDays" class="cols"></div></div></div>
 <div class="ecard"><h3>Questions your assistant couldn't answer</h3><p class="muted small">This is missed demand: things customers wanted that aren't in your info yet. Add the answers under Your info.</p><div id="rMiss" class="miss"></div></div>
 </section>
-</main>`,
+</main>
+<dialog id="dW" class="tour" aria-labelledby="tH"><div class="tvis" id="tVis" aria-hidden="true"></div><button class="xbtn tclose" type="button" data-close aria-label="Close the tour">${icon("x", 18)}</button>
+<div class="tbody in" id="tBody"><p class="tstep" id="tStep"></p><h2 id="tH"></h2><p class="tp2" id="tP"></p><ul class="tl" id="tL"></ul><div class="tplan" id="tPlan" hidden></div></div>
+<div class="tfoot"><div class="tdots" id="tDots"></div><button type="button" class="btn ghost sm" id="tBack">Back</button><button type="button" class="btn sm" id="tNext">Next</button></div></dialog>
+<dialog id="dT" aria-labelledby="dTt"><div class="dh"><h2 id="dTt">Try your assistant</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
+<div class="db" style="display:grid;gap:10px"><p class="muted small">Ask what your customers usually ask. Test chats aren't saved and don't show in your Inbox or Report.</p>
+<div class="klog" id="tLog" aria-live="polite"></div><form class="kform" id="tF" novalidate><input id="tIn" maxlength="500" placeholder="Do you have halal food?" aria-label="Your test question" autocomplete="off"><button class="btn sm" id="tGo"><span class="spin"></span><span class="lbl">Send</span></button></form></div></dialog>
+<dialog id="dL" aria-labelledby="dLt"><div class="dh"><h2 id="dLt">Confirm your allergen info</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
+<div class="db" style="display:grid;gap:12px"><p class="muted small">Your website and assistant show these allergens to customers. If anything is wrong, close this and fix it under Your info first.</p>
+<div class="alist" id="aList"></div><label class="cfm"><input type="checkbox" id="aOk"> I've checked the allergens for every item on my menu</label>${BTN("aGo", "Confirm allergen info")}${ERR("aErr")}</div></dialog>
+<dialog id="dV" class="viewer" aria-labelledby="dVt"><div class="vh"><h2 id="dVt">Your website</h2><div class="vseg" id="vSize" role="group" aria-label="Preview size"><button type="button" data-v="phone" aria-pressed="true">Phone</button><button type="button" data-v="wide" aria-pressed="false">Wide</button></div><a class="btn ghost xs" id="vOpen" target="_blank" rel="noopener">Open in new tab</a><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div><div class="vb"><iframe id="vFrame" title="Your website"></iframe></div></dialog>`,
     script: `try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}
 ${JS_BASE}${LOGOUT_JS}${greet}
 $('hi').textContent=g+${JSON.stringify(user.name ? ", " + user.name.split(" ")[0] : "").replace(/</g, "\\u003c")};
@@ -725,7 +779,80 @@ const step={setup:1,pilot:2,active:3,paused:2}[c.status]||1;['t1','t2','t3'].for
 const H={setup:["We're setting up your assistant","Check your website and info below. We'll switch it on for customers when you're happy."],paused:["Your assistant is paused","Message hXe when you'd like to turn it back on."]}[c.status];
 $('hero').hidden=!H;if(H){$('hh').textContent=H[0];$('hp').textContent=H[1]}
 if(days===7){$('kQ').textContent=D.report.questions;$('kC').textContent=D.report.chats}
+renderSetup();if(!D.setup.tour&&D.role!=='admin'&&!tourAuto){tourAuto=true;setTimeout(openTour,600)}
 counts();renderInbox();renderBookings();renderReport();if(all||!dirty)renderInfo();if(!D.canEdit){$('tabInfo').hidden=true}};
+const IC=${TOUR_ICONS};
+document.querySelectorAll('dialog').forEach(d=>{const shut=d.close.bind(d);d.close=()=>{if(!d.open||d.classList.contains('out'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){shut();return}d.classList.add('out');setTimeout(()=>{d.classList.remove('out');shut()},190)};d.addEventListener('cancel',e=>{e.preventDefault();d.close()});d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const prog=step=>post('/api/owner/progress',{step,cafe:CAFE||undefined});
+const dW=$('dW'),dT=$('dT'),dL=$('dL'),dV=$('dV');
+/* website pop-up */
+const vSize=v=>{dV.classList.toggle('phone',v==='phone');$('vSize').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))};
+$('vSize').querySelectorAll('button').forEach(b=>b.onclick=()=>vSize(b.dataset.v));
+const openSite=()=>{const u='/c/'+D.cafe.slug;$('vOpen').href=u;$('vFrame').src=u;vSize('phone');dV.showModal();if(!D.setup.site){D.setup.site=true;renderSetup();prog('site')}};
+dV.addEventListener('close',()=>{$('vFrame').src='about:blank'});
+$('site').onclick=e=>{e.preventDefault();openSite()};
+/* allergen sign-off */
+const openAllergens=()=>{const L=$('aList');L.textContent='';$('aOk').checked=false;showErr($('aErr'),'');
+if(!D.info.menu.length){L.append(el('p','Your menu is empty. Add your items under Your info first.','muted small'));$('aGo').disabled=true}else{$('aGo').disabled=false;
+D.info.menu.forEach(m=>{const r=el('div',null,'arow');r.append(el('span',m.n,'an'));const c=el('span',null,'achips');if(m.a&&m.a.length)m.a.forEach(a=>c.append(el('span',a,'ach on')));else c.append(el('span','No allergens marked','ach none'));r.append(c);L.append(r)})}
+dL.showModal()};
+$('aGo').onclick=async()=>{if(!$('aOk').checked){showErr($('aErr'),'Tick the box to confirm.');return}busy($('aGo'),true);const r=await post('/api/owner/progress',{step:'allergens',confirm:true,cafe:CAFE||undefined});busy($('aGo'),false);
+if(r.ok){D.setup.allergens=r.d.allergens;dL.close();renderSetup();toast('Allergen info confirmed')}else showErr($('aErr'),r.d.message||'Could not save.')};
+/* test chat */
+let tMsgs=[];const tLog=$('tLog');
+const tHello=()=>{tMsgs=[];tLog.textContent='';tLog.append(el('div','Try: "Are you open on Sunday?" or "Is there anything without nuts?"','tm a hint'))};
+const openTest=()=>{tHello();$('tIn').value='';dT.showModal();setTimeout(()=>$('tIn').focus(),80)};
+$('tF').onsubmit=async e=>{e.preventDefault();const q=$('tIn').value.trim();if(!q)return;if(!tMsgs.length)tLog.textContent='';
+tMsgs.push({role:'user',content:q});tLog.append(el('div',q,'tm u'));$('tIn').value='';const w=el('div','Thinking…','tm a');tLog.append(w);tLog.scrollTop=tLog.scrollHeight;busy($('tGo'),true);
+const r=await post('/api/chat',{cafe:D.cafe.slug,messages:tMsgs.slice(-12),test:true});busy($('tGo'),false);
+if(r.ok&&r.d.reply){w.textContent=r.d.reply;tMsgs.push({role:'assistant',content:r.d.reply});const tags=[];if(r.d.handoff)tags.push('This would go to your Inbox');if(r.d.booking_requested)tags.push('This would save a booking request');if(tags.length)tLog.append(el('div',tags.join(' · '),'kmeta'));if(!D.setup.test){D.setup.test=true;renderSetup()}}
+else{tMsgs.pop();w.className='tm err';w.textContent=r.status===503?"Your assistant isn't switched on yet. hXe will turn it on soon, then you can try it here.":r.status===429?'Too many messages. Wait a minute and try again.':'Something went wrong. Try again.'}
+tLog.scrollTop=tLog.scrollHeight;$('tIn').focus()};
+/* getting-started checklist */
+const renderSetup=()=>{const S=D.setup,box=$('setup');if(D.role==='staff'){box.hidden=true;return}
+const fmt=t=>new Date(t).toLocaleDateString('en-SG',{day:'numeric',month:'short'});
+const st=[
+{t:'Set up your login',d:'Done when you opened your invite link.',done:true},
+{t:'Take the 1-minute tour',d:'See what each part of your dashboard does.',done:S.tour,b:'Start tour',f:()=>openTour()},
+{t:'Check your website',d:'Look through it the way a customer would.',done:S.site,b:'Open website',f:openSite},
+{t:'Check your hours and menu',d:'Fix anything wrong or missing under Your info, then tap Save.',done:S.info,b:'Open Your info',f:()=>{show('info');$('p-info').scrollIntoView({behavior:'smooth',block:'start'})}},
+{t:'Confirm your allergen info',d:S.allergens?'Confirmed by '+S.allergens.by+' on '+fmt(S.allergens.at)+'.':'Customers rely on this. Check every item before you go live.',done:!!S.allergens,b:'Confirm',f:openAllergens,own:true},
+{t:'Try your assistant',d:'Ask it a few things your customers usually ask.',done:S.test,b:'Try it',f:openTest},
+{t:'Go live',d:S.live?'Your website is live for customers.':'hXe switches your website on once the steps above are done.',done:S.live}];
+const n=st.filter(x=>x.done).length;if(n===st.length){box.hidden=true;return}
+box.hidden=false;$('pctN').textContent=n+' of '+st.length+' done';$('pbar').style.width=(n/st.length*100)+'%';$('pbarW').setAttribute('aria-valuenow',n);
+const nx=st.findIndex(x=>!x.done&&x.f);const ol=$('steps');ol.textContent='';
+st.forEach((x,i)=>{const li=el('li',null,'stp'+(x.done?' done':'')+(i===nx?' next':''));li.append(el('span',x.done?'✓':String(i+1),'ck'));const tx=el('div');tx.append(el('b',x.t),el('p',x.d));li.append(tx);
+if(!x.done&&x.f&&!(x.own&&D.role!=='owner')){const bt=el('button',x.b,'btn xs'+(i===nx?'':' ghost'));bt.type='button';bt.onclick=x.f;li.append(bt)}ol.append(li)})};
+/* first-time tour */
+const PLAN_N={starter:'Starter',growth:'Growth',pro:'Pro',custom:'Custom'};
+const READY=['Your café website with the AI chat built in','Menu with allergen filter and sold-out tags','Booking requests from the chat','Inbox for questions handed to you','Report on what customers ask','Change hours, menu and notices yourself'];
+const S1=['Table QR codes for the chat','Email alerts for new questions and bookings'],S2=S1.concat(['WhatsApp auto-replies','Booking reminders','Reviews in your report']);
+const SOON={starter:S1,growth:S2,pro:S2.concat(['Sales reports from your POS','Monthly check-in with hXe']),custom:S1};
+const slides=()=>{const own=D.role!=='staff',c=D.cafe.name,first=(document.getElementById('hi').textContent.split(', ')[1]||'');const out=[
+{i:'store',h:'Welcome to hXe'+(first?', '+first:''),p:'This is where you run '+c+'’s website and AI assistant. Here’s a quick tour. It takes about a minute.'},
+{i:'spark',h:'Your AI assistant',p:'It answers customers on your website any time of day, using only '+c+'’s own info.',l:['Answers questions on hours, menu, halal, parking and more','Reminds customers to check allergens with your staff','Takes booking requests for you to confirm','Passes anything it can’t answer to your Inbox']},
+{i:'inbox',h:'Inbox',p:'Questions your assistant couldn’t answer land here, with the chat so you can see what was asked.',l:['Reply to the customer if they left a contact','Tap Mark done to clear it']},
+{i:'cal',h:'Bookings',p:'Booking requests from your website chat. Nothing is confirmed until you say so.',l:['Confirm or decline each request','Tap Message on WhatsApp: the message is already written','After the visit, mark Came or No-show']}];
+if(own)out.push({i:'edit',h:'Your info',p:'Keep your website and assistant up to date yourself.',l:['Change opening hours or add a holiday notice','Edit prices and allergens, or mark items sold out','Your website and assistant update straight away']});
+out.push({i:'chart',h:'Report',p:'See how customers use your assistant over 7, 30 or 90 days.',l:['What customers ask about most','Questions your assistant couldn’t answer, so you can add the answers']});
+out.push({i:'shield',h:'What you get on '+(PLAN_N[D.cafe.plan]||'your')+' plan',plan:true});
+out.push(own&&!D.setup.live?{i:'eye',h:'Last step: your checklist',p:'Work through the checklist at the top of your dashboard. When it’s done, hXe switches your website on for customers.'}:{i:'eye',h:'You’re all set',p:'Need something changed? Message hXe on Instagram @hxeai.sg or email hxeai.sg@gmail.com.'});
+return out};
+let ti=0,TS=[],tourAuto=false;
+const drawT=()=>{const s=TS[ti];$('tVis').innerHTML='<span class="ic">'+IC[s.i]+'</span>';$('tStep').textContent=(ti+1)+' of '+TS.length;$('tH').textContent=s.h;$('tP').textContent=s.p||'';$('tP').hidden=!s.p;
+const L=$('tL');L.textContent='';(s.l||[]).forEach(x=>L.append(el('li',x)));L.hidden=!s.l;
+const P=$('tPlan');P.hidden=!s.plan;P.textContent='';if(s.plan){[['Ready now',READY,'r'],['Coming soon',SOON[D.cafe.plan]||S1,'s']].forEach(([t,a,k])=>{const g=el('div',null,'tg '+k);g.append(el('h4',t));const u=el('ul',null,'tl');a.forEach(x=>u.append(el('li',x)));g.append(u);P.append(g)});P.append(el('p','Want something else? Ask hXe and we’ll see what we can build.','muted small'))}
+const dots=$('tDots');dots.textContent='';TS.forEach((_,i)=>dots.append(el('i',null,i===ti?'on':'')));
+$('tBack').hidden=ti===0;$('tNext').textContent=ti===TS.length-1?(D.role!=='staff'&&!D.setup.live?'Go to my checklist':'Done'):'Next';
+const b=$('tBody');b.classList.remove('in');void b.offsetWidth;b.classList.add('in')};
+const openTour=()=>{TS=slides();ti=0;drawT();dW.showModal()};
+$('tourBtn').onclick=openTour;
+$('tNext').onclick=()=>{if(ti<TS.length-1){ti++;drawT()}else{dW.close();if(D.role!=='staff')setTimeout(()=>{const s=$('setup');if(!s.hidden)s.scrollIntoView({behavior:'smooth',block:'start'})},250)}};
+$('tBack').onclick=()=>{if(ti>0){ti--;drawT()}};
+dW.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('tNext').click();if(e.key==='ArrowLeft')$('tBack').click()});
+dW.addEventListener('close',()=>{if(D&&!D.setup.tour){D.setup.tour=true;renderSetup();prog('tour')}});
 const start=(location.hash||'#inbox').slice(1);show(['inbox','bookings','info','report'].includes(start)?start:'inbox');
 load();`,
   });

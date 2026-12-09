@@ -260,14 +260,21 @@ async function cafeChat(req, env, body, messages) {
 // hXe admin trying a café's assistant from the admin page: same answers, nothing saved
 async function testChat(req, env, body, messages) {
   const s = env.DB && (await currentUser(env.DB, req));
-  if (!s || s.user.role !== "admin") return json({ error: "forbidden" }, 403);
+  if (!s) return json({ error: "forbidden" }, 403);
   if (!/^[a-z0-9-]{1,48}$/.test(String(body.cafe || ""))) return json({ error: "not_found" }, 404);
   const cafe = await env.DB.prepare("SELECT id, slug, name, status, plan, info FROM cafes WHERE slug = ?").bind(String(body.cafe)).first();
-  if (!cafe) return json({ error: "not_found" }, 404);
+  // the hXe admin can test any café; owners and staff only their own
+  if (!cafe || (s.user.role !== "admin" && s.user.cafe_id !== cafe.id)) return json({ error: "forbidden" }, 403);
   if (!env.ANTHROPIC_API_KEY) return json({ error: "ai_unavailable" }, 503);
   const p = buildProfile(cafe);
   const out = await askClaude(env, cafeSystemPrompt(p), cafeTool, messages);
   if (!out) return json({ error: "ai_failed" }, 502);
+  if (s.user.role !== "admin") {
+    // counts toward the owner's getting-started checklist
+    let info = {};
+    try { info = JSON.parse(cafe.info || "{}"); } catch {}
+    if (!info.setup?.test_at) { info.setup = { ...(info.setup || {}), test_at: now() }; await env.DB.prepare("UPDATE cafes SET info = ? WHERE id = ?").bind(JSON.stringify(info), cafe.id).run(); }
+  }
   const bk = out.booking;
   return json({
     reply: String(out.reply).slice(0, 800),

@@ -61,7 +61,19 @@ export async function ownerApi(req, env, me, path) {
     const bk = await db
       .prepare("SELECT COUNT(*) AS total, SUM(status = 'confirmed' OR status = 'done') AS ok, SUM(party) AS people FROM bookings WHERE cafe_id = ? AND created_at > ?")
       .bind(cafe.id, since).first();
+    let raw = {};
+    try { raw = JSON.parse(cafe.info || "{}"); } catch {}
+    const su = raw.setup || {};
+    const tourRow = me.role === "admin" ? null : await db.prepare("SELECT tour_at FROM users WHERE id = ?").bind(me.id).first();
     return json({
+      setup: {
+        site: !!su.site_at,
+        info: !!(raw.overrides || su.info_at),
+        allergens: su.allergens || null,
+        test: !!su.test_at,
+        live: cafe.status === "pilot" || cafe.status === "active",
+        tour: me.role === "admin" ? true : !!tourRow?.tour_at,
+      },
       cafe: { id: cafe.id, name: cafe.name, slug: cafe.slug, status: cafe.status, plan: cafe.plan },
       role: me.role,
       canEdit: me.role !== "staff",
@@ -96,6 +108,26 @@ export async function ownerApi(req, env, me, path) {
     const r = await db.prepare("UPDATE messages SET resolved = 1 WHERE id = ? AND cafe_id = ? AND role = 'user'").bind(Number(body.id) || 0, cafe.id).run();
     if (!r.meta?.changes) return fail("Message not found.", 404);
     return json({ ok: true });
+  }
+
+  // Getting-started checklist and the first-time tour
+  if (path === "/api/owner/progress") {
+    const step = String(body.step || "");
+    if (step === "tour") {
+      if (me.role !== "admin") await db.prepare("UPDATE users SET tour_at = ? WHERE id = ?").bind(now(), me.id).run();
+      return json({ ok: true });
+    }
+    if (!["site", "allergens"].includes(step)) return fail("Unknown step.");
+    if (step === "allergens" && me.role !== "owner") return fail("Only the café owner can confirm the allergen info.", 403);
+    if (step === "allergens" && body.confirm !== true) return fail("Tick the box to confirm.");
+    let info = {};
+    try { info = JSON.parse(cafe.info || "{}"); } catch {}
+    info.setup = info.setup || {};
+    if (step === "site") { if (info.setup.site_at) return json({ ok: true }); info.setup.site_at = now(); }
+    if (step === "allergens") info.setup.allergens = { at: now(), by: me.name || me.email };
+    await db.prepare("UPDATE cafes SET info = ? WHERE id = ?").bind(JSON.stringify(info), cafe.id).run();
+    if (step === "allergens") await audit(db, me, "allergens_confirmed", me.email, cafe.id);
+    return json({ ok: true, allergens: info.setup.allergens || null });
   }
 
   if (path === "/api/owner/info") {
