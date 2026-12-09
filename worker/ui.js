@@ -190,10 +190,16 @@ dialog.viewer[open]{display:flex;flex-direction:column}
 @keyframes sh{to{background-position:-200% 0}}
 
 /* dialogs: centred on laptops, bottom sheets on phones */
-dialog{border:0;padding:0;border-radius:26px;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 48px);background:#fff;color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
-dialog[open]{animation:dlg .45s var(--ease)}
+dialog{margin:auto;border:0;padding:0;border-radius:26px;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 48px);background:#fff;color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
+dialog[open]{animation:dlg .55s cubic-bezier(.2,.9,.3,1.0);transform-origin:50% 50%}
+dialog.out{animation:dlgOut .2s cubic-bezier(.5,0,.75,0) forwards}
+dialog[open]::backdrop{animation:bdIn .35s ease}
+dialog.out::backdrop{animation:bdOut .2s ease forwards}
+@keyframes dlgOut{to{opacity:0;transform:scale(.82)}}
+@keyframes bdIn{from{opacity:0}}
+@keyframes bdOut{to{opacity:0}}
 dialog::backdrop{background:rgba(10,10,10,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-@keyframes dlg{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes dlg{0%{opacity:0;transform:scale(.5)}45%{opacity:1}60%{transform:scale(1.04)}80%{transform:scale(.985)}100%{opacity:1;transform:scale(1)}}
 .dh{display:flex;align-items:center;justify-content:space-between;padding:22px 24px 0}
 .dh h2{font-size:22px}
 .xbtn{width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;display:grid;place-items:center}
@@ -309,7 +315,7 @@ details summary{cursor:pointer;font-size:13.5px;color:var(--mut);list-style:none
  .who>span:first-child{display:none}
  .cafes{grid-template-columns:1fr}
  .acts{width:100%}.acts .btn{flex:1;padding:0 14px;font-size:14px}
- dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:92vh}
+ dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);margin:auto;border-radius:24px;max-height:calc(100dvh - 24px)}
  dialog[open]{animation:sheet .45s var(--ease)}
 }
 @keyframes sheet{from{transform:translateY(40px);opacity:0}}
@@ -502,6 +508,7 @@ const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.text
 const STATUS={setup:'Setting up',pilot:'Pilot',active:'Active',paused:'Paused'};
 const PLAN={starter:'Starter plan',growth:'Growth plan',pro:'Pro plan',custom:'Custom plan'};
 const dC=$('dC'),dU=$('dU'),dA=$('dA'),dR=$('dR'),dE=$('dE'),dD=$('dD'),dK=$('dK'),dV=$('dV');
+document.querySelectorAll('dialog').forEach(d=>{const shut=d.close.bind(d);d.close=()=>{if(!d.open||d.classList.contains('out'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){shut();return}d.classList.add('out');setTimeout(()=>{d.classList.remove('out');shut()},190)};d.addEventListener('cancel',e=>{e.preventDefault();d.close()})});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 [dC,dU,dA,dR,dE,dD,dK,dV].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};

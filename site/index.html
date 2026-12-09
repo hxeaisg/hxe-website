@@ -367,11 +367,11 @@ footer{flex:none}
 @keyframes pgInL{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
 @keyframes pgOutL{to{opacity:0;transform:translateX(-90px)}}
 @keyframes pgOutR{to{opacity:0;transform:translateX(90px)}}
-@keyframes dlgIn{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes dlgOut{to{opacity:0;transform:translateY(20px) scale(.98)}}
+@keyframes dlgIn{0%{opacity:0;transform:scale(.5)}45%{opacity:1}60%{transform:scale(1.03)}80%{transform:scale(.99)}100%{opacity:1;transform:none}}
+@keyframes dlgOut{to{opacity:0;transform:scale(.82)}}
 @keyframes bdIn{from{opacity:0}to{opacity:1}}
 @keyframes bdOut{to{opacity:0}}
-dialog[open]{animation:dlgIn .7s cubic-bezier(.16,1,.3,1)}
+dialog[open]{animation:dlgIn .6s cubic-bezier(.2,.9,.3,1);transform-origin:50% 50%}
 dialog[open]::backdrop{animation:bdIn .6s ease}
 dialog.closing{animation:dlgOut .35s cubic-bezier(.55,0,.45,1) forwards}
 dialog.closing::backdrop{animation:bdOut .35s ease forwards}
