@@ -296,6 +296,21 @@ footer{flex:none}
 .plan li svg{width:18px;height:18px;margin-top:3px}
 .plan .btn{justify-self:stretch}
 .plan.pop .btn{--btn:#fff;--btnink:#0a0a0a}
+#plans{grid-template-columns:minmax(0,1fr);gap:14px;max-width:none}
+.prow{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;align-items:center;gap:12px 32px;padding:24px 28px}
+.prow .pr-name{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prow .d{margin-top:4px}
+.prow .sub{min-height:0;margin-top:6px}
+.prow>.btn{min-width:170px}
+.pr-more,.pr-more:last-child{grid-column:1/-1;border-top:1px solid var(--line);border-bottom:0;padding:4px 0 0}
+.pr-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:15px}
+.pr-more summary::-webkit-details-marker{display:none}
+.pr-more summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 0 0 auto;transition:transform .3s}
+.pr-more[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.pr-more summary small{color:var(--muted);font-weight:500;font-size:13.5px}
+.pr-more ul{border-top:0;margin:0;padding:4px 0 8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px 24px;animation:prOpen .35s cubic-bezier(.16,1,.3,1)}
+@keyframes prOpen{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:760px){.prow{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px}.prow>.btn{min-width:0;width:100%}}
 .note{margin-top:22px;color:var(--muted);font-size:15px;max-width:80ch}
 #pLic{margin-top:10px}
 #pLic b{color:var(--ink)}
@@ -304,7 +319,7 @@ footer{flex:none}
 .cmp th:first-child,.cmp td:first-child{text-align:left}
 .cmp thead th{font-size:14px;font-weight:600}
 .cmp td.no{color:#b5b5b5}
-@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr);max-width:520px}}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr);max-width:520px}#plans{max-width:none}}
 .sw[hidden]{display:none}
 .tabs{position:relative;display:flex;gap:2px;margin:0 auto;padding:4px;border-radius:999px;background:#141414;border:1px solid #262626;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .tabs::-webkit-scrollbar{display:none}
@@ -1841,7 +1856,7 @@ const renderPricing=()=>{
   if(A){big=sgd(p.p*k);unit='one-time';sub=pr.out>1?'For '+pr.out+' outlets':'Pay once, own it'}
   else if(pr.bill==='y'){big=sgd(p.p*k*10/12);unit='/ month';sub='Billed '+sgd(p.p*k*10)+' yearly · setup '+sgd(p.s+100*(pr.out-1))}
   else{big=sgd(p.p*k);unit='/ month';sub='One-time setup '+sgd(p.s+100*(pr.out-1))}
-  return '<div class="plan'+(p.pop?' pop':'')+'">'+(p.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p><button type="button" class="btn'+(p.pop?'':' ghost')+'" data-onb>Get started</button><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul></div>'}).join('');
+  return '<div class="plan prow'+(p.pop?' pop':'')+'"><div class="pr-main"><div class="pr-name"><h3>'+p.n+'</h3>'+(p.pop?'<span class="badge">Most popular</span>':'')+'</div><p class="d">'+p.d+'</p></div><div class="pr-price"><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p></div><button type="button" class="btn'+(p.pop?'':' ghost')+'" data-onb>Get started</button><details class="pr-more"'+(p.pop?' open':'')+'><summary><span>What\'s included</span><small>'+p.f.length+' features</small></summary><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul></details></div>'}).join('');
  $('plans').querySelectorAll('[data-onb]').forEach((b,i)=>b.dataset.plan=i);
  $('pNote').textContent=A?'You pay your own AI and WhatsApp usage directly, roughly S$10–30 a month for a small café. Optional care plan: S$39 a month for menu and price updates, fixes and check-ins, or S$29 per change. Each extra outlet adds 50% to the price.'
   :'Each extra outlet adds 50% to the monthly price and S$100 to setup. Yearly billing: pay for 10 months, get 12. AI and WhatsApp costs are included up to each plan\'s limit.';

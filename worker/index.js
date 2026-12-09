@@ -285,7 +285,7 @@ async function cafeSite(req, env, slug) {
   const v = await visibleCafe(env, req, slug);
   const headers = (frameable) => ({
     ...securityHeaders(nonce),
-    "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors ${frameable ? "*" : "'none'"}`,
+    "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors ${frameable ? "*" : "'self'"}`,
     ...(frameable ? { "x-frame-options": "" } : {}),
     "cache-control": "no-store",
   });
