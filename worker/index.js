@@ -217,6 +217,7 @@ async function visibleCafe(env, req, slug) {
 }
 
 async function cafeChat(req, env, body, messages) {
+  if (body.test === true) return testChat(req, env, body, messages);
   const v = await visibleCafe(env, req, String(body.cafe || ""));
   if (!v) return json({ error: "not_found" }, 404);
   const db = env.DB, cafe = v.cafe, p = buildProfile(cafe), t = now();
@@ -254,6 +255,27 @@ async function cafeChat(req, env, body, messages) {
   }
   await db.batch(stmts);
   return json({ reply, topic, handoff: !!handoff, link: ["menu", "visit"].includes(out.link) ? out.link : "none", booking_requested: booked });
+}
+
+// hXe admin trying a café's assistant from the admin page: same answers, nothing saved
+async function testChat(req, env, body, messages) {
+  const s = env.DB && (await currentUser(env.DB, req));
+  if (!s || s.user.role !== "admin") return json({ error: "forbidden" }, 403);
+  if (!/^[a-z0-9-]{1,48}$/.test(String(body.cafe || ""))) return json({ error: "not_found" }, 404);
+  const cafe = await env.DB.prepare("SELECT id, slug, name, status, plan, info FROM cafes WHERE slug = ?").bind(String(body.cafe)).first();
+  if (!cafe) return json({ error: "not_found" }, 404);
+  if (!env.ANTHROPIC_API_KEY) return json({ error: "ai_unavailable" }, 503);
+  const p = buildProfile(cafe);
+  const out = await askClaude(env, cafeSystemPrompt(p), cafeTool, messages);
+  if (!out) return json({ error: "ai_failed" }, 502);
+  const bk = out.booking;
+  return json({
+    reply: String(out.reply).slice(0, 800),
+    topic: typeof out.topic === "string" ? out.topic.slice(0, 40) : null,
+    handoff: !!out.handoff,
+    booking_requested: !!(p.bookings && bk && bk.name && bk.phone && bk.when && Number(bk.party) > 0),
+    test: true,
+  });
 }
 
 async function cafeSite(req, env, slug) {
@@ -393,6 +415,14 @@ async function adminApi(req, env, me, path) {
     const signups = (await db.prepare("SELECT id, cafe_name, contact_name, email, phone, plan, plan_text, answers, created_at FROM signups WHERE status = 'new' ORDER BY created_at DESC LIMIT 50").all()).results;
     return json({ cafes, users, signups });
   }
+  if (path === "/api/admin/chats" && req.method === "GET") {
+    const cafeId = new URL(req.url).searchParams.get("cafe") || "";
+    const totals = await db.prepare("SELECT COUNT(DISTINCT chat_id) AS chats, SUM(role = 'user') AS questions, SUM(role = 'user' AND handoff = 1) AS handoffs FROM messages WHERE cafe_id = ?").bind(cafeId).first();
+    const chats = (await db.prepare("SELECT c.id, c.started_at, COUNT(m.id) AS n, MAX(m.handoff) AS handoff FROM chats c JOIN messages m ON m.chat_id = c.id WHERE c.cafe_id = ? GROUP BY c.id ORDER BY MAX(m.created_at) DESC LIMIT 25").bind(cafeId).all()).results;
+    let msgs = [];
+    if (chats.length) msgs = (await db.prepare(`SELECT chat_id, role, content, topic, handoff, created_at FROM messages WHERE cafe_id = ? AND chat_id IN (${chats.map(() => "?").join(",")}) ORDER BY created_at, id`).bind(cafeId, ...chats.map((c) => c.id)).all()).results;
+    return json({ totals, chats: chats.map((c) => ({ ...c, messages: msgs.filter((m) => m.chat_id === c.id) })) });
+  }
   if (req.method !== "POST") return fail("Not found.", 404);
   const b = await readJson(req);
   if (!b) return fail("Bad request.");
@@ -428,6 +458,24 @@ async function adminApi(req, env, me, path) {
     if (!status || !plan) return fail("Pick a status and plan.");
     await db.prepare("UPDATE cafes SET name = ?, status = ?, plan = ?, updated_at = ? WHERE id = ?").bind(name, status, plan, now(), c.id).run();
     await audit(db, me, "cafe_updated", name + " · " + status + " · " + plan, c.id);
+    return json({ ok: true });
+  }
+  if (path === "/api/admin/cafes/delete") {
+    const c = await db.prepare("SELECT id, name FROM cafes WHERE id = ?").bind(String(b.id || "")).first();
+    if (!c) return fail("Café not found.", 404);
+    if (String(b.confirm || "").trim().toLowerCase() !== c.name.trim().toLowerCase()) return fail("Type the café's name exactly to confirm.");
+    const team = "SELECT id FROM users WHERE cafe_id = ?";
+    await db.batch([
+      db.prepare("DELETE FROM messages WHERE cafe_id = ?").bind(c.id),
+      db.prepare("DELETE FROM chats WHERE cafe_id = ?").bind(c.id),
+      db.prepare("DELETE FROM bookings WHERE cafe_id = ?").bind(c.id),
+      db.prepare(`DELETE FROM sessions WHERE user_id IN (${team})`).bind(c.id),
+      db.prepare(`DELETE FROM invites WHERE user_id IN (${team})`).bind(c.id),
+      db.prepare("DELETE FROM users WHERE cafe_id = ?").bind(c.id),
+      db.prepare("UPDATE signups SET cafe_id = NULL WHERE cafe_id = ?").bind(c.id),
+      db.prepare("DELETE FROM cafes WHERE id = ?").bind(c.id),
+    ]);
+    await audit(db, me, "cafe_deleted", c.name, c.id);
     return json({ ok: true });
   }
   if (path === "/api/admin/signups/approve") {

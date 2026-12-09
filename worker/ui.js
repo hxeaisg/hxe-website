@@ -217,6 +217,24 @@ dialog::backdrop{background:rgba(10,10,10,.35);backdrop-filter:blur(3px);-webkit
 .tile p{color:var(--mut);font-size:14px;margin-top:4px}
 .soon{position:absolute;top:20px;right:20px;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--mut);background:var(--soft);padding:4px 9px;border-radius:999px}
 
+.danger{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding:14px 16px;border:1px solid #f3c7c3;background:#fff6f5;border-radius:16px}
+.danger b{font-size:14.5px}.danger p{margin:2px 0 0;font-size:13px;color:#8a3b33}
+.btn.red{background:#c8321f;color:#fff;border-color:#c8321f}.btn.ghost.red{background:#fff;color:#b42a18;border-color:#efb7b0}.btn.red:disabled{opacity:.45}
+dialog.wide{width:min(980px,calc(100vw - 32px))}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.kgrid section{display:grid;gap:10px;align-content:start}
+.kh{font-size:16px;margin:6px 0 0}
+.klog{display:grid;gap:8px;align-content:start;min-height:220px;max-height:46vh;overflow:auto;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:18px}
+.tm.hint{background:none;border:1px dashed var(--line);color:var(--mut);justify-self:center;text-align:center}
+.tm.err{background:#fff1ef;color:#8a2a1c;justify-self:stretch;max-width:none}
+.kmeta{justify-self:end;font-size:12px;color:var(--mut);margin-top:-4px}
+.kform{display:grid;grid-template-columns:1fr auto;gap:8px}.kform input{height:46px}.kform .btn{width:auto;margin:0;height:46px}
+#kNew{justify-self:start}
+.kstats{display:flex;flex-wrap:wrap;gap:6px}.kstats span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.klist{display:grid;gap:8px;max-height:56vh;overflow:auto}
+.kchat{border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:#fff}
+.kchat summary{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kchat summary b{font-weight:600}
+.kchat .ho{font-size:11.5px;font-weight:600;color:#9a5b00;background:#fff4d6;padding:2px 8px;border-radius:999px;white-space:nowrap}
+@media(max-width:760px){.kgrid{grid-template-columns:1fr}}
 /* owner dashboard sections */
 .support{background:#fff4d6;color:#5c4200;text-align:center;font-size:14px;padding:10px 16px}.support a{font-weight:600}
 .tabs2{position:sticky;top:63px;z-index:15;display:flex;gap:4px;margin:30px 0 0;padding:5px;background:var(--soft);border-radius:16px;overflow-x:auto;scrollbar-width:none}
@@ -416,7 +434,18 @@ export const adminPage = (nonce, user) =>
 <input type="radio" name="es" id="es3" value="active"><label for="es3">Active</label>
 <input type="radio" name="es" id="es4" value="paused"><label for="es4">Paused</label></div></div>
 <div class="field"><label for="ep">Plan</label><select id="ep"><option value="starter">Starter · S$79/mo</option><option value="growth">Growth · S$129/mo</option><option value="pro">Pro · S$179/mo</option><option value="custom">Custom (build your own)</option></select></div>
-${BTN("ge", "Save changes")}${ERR("ee")}</form></dialog>
+${BTN("ge", "Save changes")}${ERR("ee")}
+<div class="danger"><div><b>Delete this café</b><p>Removes its website, chats, bookings and logins for good.</p></div><button type="button" class="btn ghost sm red" id="delOpen"><span class="lbl">Delete</span></button></div></form></dialog>
+<dialog id="dD" aria-labelledby="dDt"><div class="dh"><h2 id="dDt">Delete café?</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
+<form class="db" id="fd" novalidate><p class="muted">This permanently deletes <b id="dDn"></b>: its website, every chat and booking, and the owner and staff logins. It can't be undone. To only hide it, set its status to Paused instead.</p>
+<div class="field"><label for="dc">Type <b id="dDn2"></b> to confirm</label><input id="dc" autocomplete="off" spellcheck="false"></div>
+${BTN("gd", "Delete forever", "full red")}${ERR("ed")}</form></dialog>
+<dialog id="dK" class="wide" aria-labelledby="dKt"><div class="dh"><h2 id="dKt">Chats</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
+<div class="db"><div class="kgrid"><section><h3 class="kh">Try the assistant</h3><p class="muted small">Ask what a customer would. Test chats aren't saved and don't reach the café's inbox or report.</p>
+<div class="klog" id="kLog" aria-live="polite"></div>
+<form class="kform" id="kF" novalidate><input id="kIn" maxlength="500" placeholder="Do you have halal food?" aria-label="Your test question" autocomplete="off"><button class="btn sm" id="kGo"><span class="spin"></span><span class="lbl">Send</span></button></form>
+<button type="button" class="btn ghost xs" id="kNew">Start over</button></section>
+<section><h3 class="kh">Customer chats</h3><div class="kstats" id="kStats"></div><div class="klist" id="kList"></div></section></div></div></dialog>
 
 <dialog id="dC" aria-labelledby="dCt"><div class="dh"><h2 id="dCt">Add a café</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
 <form class="db" id="fc" novalidate>
@@ -447,9 +476,9 @@ $('hi').textContent=g+', '+${JSON.stringify((user.name || "").split(" ")[0] || "
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 const STATUS={setup:'Setting up',pilot:'Pilot',active:'Active',paused:'Paused'};
 const PLAN={starter:'Starter plan',growth:'Growth plan',pro:'Pro plan',custom:'Custom plan'};
-const dC=$('dC'),dU=$('dU'),dA=$('dA'),dR=$('dR'),dE=$('dE');
+const dC=$('dC'),dU=$('dU'),dA=$('dA'),dR=$('dR'),dE=$('dE'),dD=$('dD'),dK=$('dK');
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-[dC,dU,dA,dR,dE].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+[dC,dU,dA,dR,dE,dD,dK].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
 const showAnswers=(title,answers)=>{$('dAt').textContent=title;const b=$('ansBody');b.textContent='';(answers||[]).forEach(sc=>{if(!sc.lines||!sc.lines.length)return;const sec=el('section');sec.append(el('h4',sc.title==='Choose your plan'?'Plan':sc.title));sc.lines.forEach(l=>sec.append(el('p',l)));b.append(sec)});if(!b.children.length)b.append(el('p','No answers saved.','muted'));dA.showModal()};
 const openEdit=c=>{showErr($('ee'),'');$('eid').value=c.id;$('en').value=c.name;$('fe').querySelector('[name=es][value='+c.status+']').checked=true;$('ep').value=c.plan;dE.showModal()};
@@ -481,6 +510,7 @@ const ppl=el('div',null,'people');const us=users.filter(u=>u.cafe_id===c.id);
 const ph=el('div',null,'person');ph.style.justifyContent='space-between';ph.append(el('span',PLAN[c.plan]||c.plan,'rl'));
 const tools=el('div',null,'tools');let info={};try{info=JSON.parse(c.info||'{}')}catch(e){}
 if(info.answers&&info.answers.length){const a=el('button','Answers','btn ghost xs');a.type='button';a.onclick=()=>showAnswers(c.name,info.answers);tools.append(a)}
+const ch=el('button','Chats','btn ghost xs');ch.type='button';ch.title='Try the assistant and read customer chats';ch.onclick=()=>openChats(c);tools.append(ch);
 const ed=el('button','Edit','btn ghost xs');ed.type='button';ed.onclick=()=>openEdit(c);tools.append(ed);
 const dsh=el('a','Dashboard','btn ghost xs');dsh.href='/dashboard?cafe='+encodeURIComponent(c.id);dsh.title='See what the owner sees';tools.prepend(dsh);
 const site=el('a','Site','btn ghost xs');site.href='/c/'+c.slug;site.target='_blank';site.rel='noopener';site.title=c.status==='setup'?'Preview (not public yet)':'Open the café website';tools.prepend(site);
@@ -506,6 +536,31 @@ if(r.ok){showLink(r.d,'Invite link ready');$('un').value='';$('ue').value='';loa
 $('fe').onsubmit=async e=>{e.preventDefault();showErr($('ee'),'');busy($('ge'),true);
 const r=await post('/api/admin/cafes/update',{id:$('eid').value,name:$('en').value.trim(),status:$('fe').querySelector('[name=es]:checked').value,plan:$('ep').value});busy($('ge'),false);
 if(r.ok){dE.close();toast('Saved');load()}else showErr($('ee'),r.d.message||'Could not save.')};
+let delC=null;
+$('delOpen').onclick=()=>{const c=data.cafes.find(x=>x.id===$('eid').value);if(!c)return;delC=c;$('dDn').textContent=c.name;$('dDn2').textContent=c.name;$('dc').value='';showErr($('ed'),'');$('gd').disabled=true;dE.close();dD.showModal();setTimeout(()=>$('dc').focus(),50)};
+$('dc').oninput=()=>{$('gd').disabled=!delC||$('dc').value.trim().toLowerCase()!==delC.name.trim().toLowerCase()};
+$('fd').onsubmit=async e=>{e.preventDefault();if(!delC||$('gd').disabled)return;showErr($('ed'),'');busy($('gd'),true);const r=await post('/api/admin/cafes/delete',{id:delC.id,confirm:$('dc').value});busy($('gd'),false);
+if(r.ok){dD.close();toast(delC.name+' deleted');delC=null;load()}else{showErr($('ed'),r.d.message||'Could not delete.');$('dc').oninput()}};
+let kc=null,kMsgs=[];
+const kLog=$('kLog');
+const kHello=()=>{kMsgs=[];kLog.textContent='';kLog.append(el('div','Try: "Are you open on Sunday?" or "Can I book a table for 4?"','tm a hint'))};
+const kScroll=()=>{kLog.scrollTop=kLog.scrollHeight};
+$('kNew').onclick=()=>{kHello();$('kIn').focus()};
+const renderChats=d=>{const st=$('kStats'),ls=$('kList');st.textContent='';ls.textContent='';const t=d.totals||{};
+[[t.chats||0,'chat','chats'],[t.questions||0,'question','questions'],[t.handoffs||0,'handed to owner','handed to owner']].forEach(([n,a,b])=>st.append(el('span',n+' '+(n==1?a:b))));
+if(!d.chats||!d.chats.length){ls.append(el('p','No customer chats yet. They appear here once the café is live and customers use the chat.','muted small'));return}
+d.chats.forEach(c=>{const det=el('details',null,'kchat');const sm=el('summary');const first=(c.messages.find(m=>m.role==='user')||{}).content||'';
+const left=el('span');left.append(el('b',first.length>60?first.slice(0,60)+'…':first));sm.append(left);const right=el('span');right.style.cssText='display:flex;gap:6px;align-items:center;flex:none';
+if(c.handoff)right.append(el('span','Handed over','ho'));right.append(el('span',ago(c.started_at),'muted small'));sm.append(right);det.append(sm);
+const th=el('div',null,'thread');c.messages.forEach(m=>th.append(el('div',m.content,'tm '+(m.role==='user'?'u':'a'))));det.append(th);ls.append(det)})};
+const openChats=async c=>{kc=c;$('dKt').textContent='Chats · '+c.name;kHello();$('kIn').value='';$('kStats').textContent='';$('kList').textContent='';$('kList').append(el('p','Loading…','muted small'));dK.showModal();
+const r=await fetch('/api/admin/chats?cafe='+encodeURIComponent(c.id),{credentials:'same-origin'});let d={chats:[]};try{if(r.ok)d=await r.json()}catch(e){}renderChats(d)};
+$('kF').onsubmit=async e=>{e.preventDefault();const q=$('kIn').value.trim();if(!q||!kc)return;if(!kMsgs.length)kLog.textContent='';
+kMsgs.push({role:'user',content:q});kLog.append(el('div',q,'tm u'));$('kIn').value='';const w=el('div','Thinking…','tm a');kLog.append(w);kScroll();busy($('kGo'),true);
+const r=await post('/api/chat',{cafe:kc.slug,messages:kMsgs.slice(-12),test:true});busy($('kGo'),false);
+if(r.ok&&r.d.reply){w.textContent=r.d.reply;kMsgs.push({role:'assistant',content:r.d.reply});const tags=[];if(r.d.topic)tags.push('Topic: '+r.d.topic);if(r.d.handoff)tags.push("Would go to the owner's inbox");if(r.d.booking_requested)tags.push('Would save a booking request');if(tags.length)kLog.append(el('div',tags.join(' · '),'kmeta'))}
+else{kMsgs.pop();w.className='tm err';w.textContent=r.status===503?"The AI key isn't added yet, so the assistant can't answer. Add ANTHROPIC_API_KEY as a secret in Cloudflare, then try again.":r.status===429?'Too many messages. Wait a minute and try again.':'Something went wrong. Try again.'}
+kScroll();$('kIn').focus()};
 $('rCp').onclick=async()=>{try{await navigator.clipboard.writeText($('rLnk').value)}catch(e){$('rLnk').select()}$('rCp').querySelector('.lbl').textContent='Copied';toast('Link copied')};
 $('cp1').onclick=async()=>{try{await navigator.clipboard.writeText($('lnk').value)}catch(e){$('lnk').select()}$('cp1').querySelector('.lbl').textContent='Copied';toast('Link copied')};
 load();`,
