@@ -261,12 +261,59 @@ async function acceptInvite(req, env) {
   return new Response(JSON.stringify({ ok: true, next: homeFor(u) }), { headers: { "content-type": "application/json", "cache-control": "no-store", "set-cookie": cookie } });
 }
 
+// Public: the website's "Get started" form. Saved for the hXe team to review in /admin.
+const PLAN_KEYS = ["starter", "growth", "pro"];
+async function onboard(req, env) {
+  if (!sameOrigin(req)) return fail("Forbidden.", 403);
+  if (Number(req.headers.get("content-length") || 0) > 60000) return fail("That's too much text. Send the rest by email.", 413);
+  let b;
+  try { b = await req.json(); } catch { return fail("Bad request."); }
+  if (b.website) return json({ ok: true }); // honeypot field: only bots fill it in
+  const db = env.DB, ip = clientIp(req);
+  const recent = await db.prepare("SELECT COUNT(*) AS n FROM signups WHERE ip = ? AND created_at > ?").bind(ip, now() - 3600 * 1000).first();
+  if ((recent?.n || 0) >= 5) return fail("You've sent this a few times already. We'll be in touch soon.", 429);
+  const str = (v, n) => String(v ?? "").trim().slice(0, n);
+  const cafe = str(b.cafe_name, 80), email = str(b.email, 200).toLowerCase(), phone = str(b.phone, 40);
+  if (!cafe) return fail("Add your business name first.");
+  if (!email && !phone) return fail("Add an email or phone number so we can reply.");
+  if (email && !EMAIL_RE.test(email)) return fail("Check your email address.");
+  const answers = (Array.isArray(b.sections) ? b.sections : []).slice(0, 20).map((sc) => ({
+    title: str(sc?.title, 80),
+    lines: (Array.isArray(sc?.lines) ? sc.lines : []).slice(0, 120).map((l) => str(l, 600)),
+  }));
+  const planText = str(b.plan_text, 200);
+  const plan = PLAN_KEYS.find((k) => planText.toLowerCase().includes(k)) || "starter";
+  const id = newId();
+  await db
+    .prepare("INSERT INTO signups (id, cafe_name, contact_name, email, phone, plan, plan_text, answers, ip, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(id, cafe, str(b.contact, 80), email, phone, plan, planText, JSON.stringify(answers), ip, now())
+    .run();
+  await audit(db, null, "signup_received", cafe);
+  return json({ ok: true });
+}
+
+async function createCafe(db, name, status, plan, info) {
+  let slug = slugify(name);
+  for (let i = 2; await db.prepare("SELECT 1 FROM cafes WHERE slug = ?").bind(slug).first(); i++) slug = slugify(name) + "-" + i;
+  const id = newId(), t = now();
+  await db
+    .prepare("INSERT INTO cafes (id, slug, name, status, plan, info, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(id, slug, name, status, plan, info || "{}", t, t)
+    .run();
+  return { id, slug };
+}
+const linkFor = (req, token) => {
+  const link = new URL("/invite?t=" + token, req.url).toString();
+  return { link, qr: qrSvg(link) };
+};
+
 async function adminApi(req, env, me, path) {
   const db = env.DB;
   if (path === "/api/admin/overview" && req.method === "GET") {
-    const cafes = (await db.prepare("SELECT id, slug, name, status, plan, addons, created_at FROM cafes ORDER BY created_at DESC").all()).results;
+    const cafes = (await db.prepare("SELECT id, slug, name, status, plan, addons, info, created_at FROM cafes ORDER BY created_at DESC").all()).results;
     const users = (await db.prepare("SELECT id, email, name, role, cafe_id, pw_hash IS NULL AS pending, last_login_at FROM users WHERE role <> 'admin' ORDER BY created_at").all()).results;
-    return json({ cafes, users });
+    const signups = (await db.prepare("SELECT id, cafe_name, contact_name, email, phone, plan, plan_text, answers, created_at FROM signups WHERE status = 'new' ORDER BY created_at DESC LIMIT 50").all()).results;
+    return json({ cafes, users, signups });
   }
   if (req.method !== "POST") return fail("Not found.", 404);
   const b = await readJson(req);
@@ -276,10 +323,7 @@ async function adminApi(req, env, me, path) {
     if (!name) return fail("Give the café a name.");
     const status = ["setup", "pilot", "active", "paused"].includes(b.status) ? b.status : "setup";
     const plan = ["starter", "growth", "pro", "custom"].includes(b.plan) ? b.plan : "starter";
-    let slug = slugify(name);
-    for (let i = 2; await db.prepare("SELECT 1 FROM cafes WHERE slug = ?").bind(slug).first(); i++) slug = slugify(name) + "-" + i;
-    const id = newId(), t = now();
-    await db.prepare("INSERT INTO cafes (id, slug, name, status, plan, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, slug, name, status, plan, t, t).run();
+    const { id, slug } = await createCafe(db, name, status, plan);
     await audit(db, me, "cafe_created", name, id);
     return json({ ok: true, id, slug });
   }
@@ -294,14 +338,46 @@ async function adminApi(req, env, me, path) {
     await db.prepare("INSERT INTO users (id, email, name, role, cafe_id, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(id, email, name, role, cafe.id, now()).run();
     const token = await createInvite(db, id, "invite", 72);
     await audit(db, me, "user_invited", email + " as " + role, cafe.id);
-    { const link = new URL("/invite?t=" + token, req.url).toString(); return json({ ok: true, link, qr: qrSvg(link) }); }
+    return json({ ok: true, ...linkFor(req, token) });
+  }
+  if (path === "/api/admin/cafes/update") {
+    const c = await db.prepare("SELECT id FROM cafes WHERE id = ?").bind(String(b.id || "")).first();
+    if (!c) return fail("Café not found.", 404);
+    const name = String(b.name || "").trim().slice(0, 80);
+    if (!name) return fail("Give the café a name.");
+    const status = ["setup", "pilot", "active", "paused"].includes(b.status) ? b.status : null;
+    const plan = ["starter", "growth", "pro", "custom"].includes(b.plan) ? b.plan : null;
+    if (!status || !plan) return fail("Pick a status and plan.");
+    await db.prepare("UPDATE cafes SET name = ?, status = ?, plan = ?, updated_at = ? WHERE id = ?").bind(name, status, plan, now(), c.id).run();
+    await audit(db, me, "cafe_updated", name + " · " + status + " · " + plan, c.id);
+    return json({ ok: true });
+  }
+  if (path === "/api/admin/signups/approve") {
+    const sg = await db.prepare("SELECT * FROM signups WHERE id = ? AND status = 'new'").bind(String(b.id || "")).first();
+    if (!sg) return fail("That sign-up was already handled.", 404);
+    const info = JSON.stringify({ source: "onboarding", plan_text: sg.plan_text, contact: { name: sg.contact_name, email: sg.email, phone: sg.phone }, answers: JSON.parse(sg.answers || "[]") });
+    const cafe = await createCafe(db, sg.cafe_name, "setup", sg.plan, info);
+    let invite = null, note = "";
+    if (sg.email && !(await db.prepare("SELECT 1 FROM users WHERE email = ?").bind(sg.email).first())) {
+      const uid = newId();
+      await db.prepare("INSERT INTO users (id, email, name, role, cafe_id, created_at) VALUES (?, ?, ?, 'owner', ?, ?)").bind(uid, sg.email, sg.contact_name.split(/[,(]/)[0].trim().slice(0, 80), cafe.id, now()).run();
+      invite = linkFor(req, await createInvite(db, uid, "invite", 72));
+    } else note = sg.email ? "That email already has an account, so no invite was made." : "No email was given, so invite them with Invite someone once you have it.";
+    await db.prepare("UPDATE signups SET status = 'approved', cafe_id = ? WHERE id = ?").bind(cafe.id, sg.id).run();
+    await audit(db, me, "signup_approved", sg.cafe_name, cafe.id);
+    return json({ ok: true, cafe, ...(invite || {}), note });
+  }
+  if (path === "/api/admin/signups/dismiss") {
+    const r = await db.prepare("UPDATE signups SET status = 'dismissed' WHERE id = ? AND status = 'new'").bind(String(b.id || "")).run();
+    await audit(db, me, "signup_dismissed", String(b.id || ""));
+    return json({ ok: true, changed: r.meta?.changes || 0 });
   }
   if (path === "/api/admin/reset") {
     const u = await db.prepare("SELECT id, email, role, cafe_id, pw_hash FROM users WHERE id = ?").bind(String(b.user_id || "")).first();
     if (!u || u.role === "admin") return fail("Can't make a link for that account.");
     const token = await createInvite(db, u.id, u.pw_hash ? "reset" : "invite", 72);
     await audit(db, me, "link_created", u.email, u.cafe_id);
-    { const link = new URL("/invite?t=" + token, req.url).toString(); return json({ ok: true, link, qr: qrSvg(link) }); }
+    return json({ ok: true, ...linkFor(req, token) });
   }
   return fail("Not found.", 404);
 }
@@ -327,6 +403,7 @@ async function accounts(req, env, path) {
     const secret = inv.role === "admin" && !inv.totp_secret ? newTotpSecret() : null;
     return html(invitePage(nonce, inv, secret, secret ? totpUri(secret, inv.email) : ""), nonce);
   }
+  if (path === "/api/onboard") return req.method === "POST" ? onboard(req, env) : fail("Not found.", 404);
   if (path.startsWith("/api/")) {
     if (!me) return fail("Please log in.", 401);
     if (path === "/api/me") {
@@ -351,7 +428,7 @@ async function accounts(req, env, path) {
   return fail("Not found.", 404);
 }
 
-const ACCOUNT_PATHS = /^\/(login|invite|admin|dashboard|auth\/(login|invite|logout)|api\/(me|admin\/[a-z]+))$/;
+const ACCOUNT_PATHS = /^\/(login|invite|admin|dashboard|auth\/(login|invite|logout)|api\/(me|onboard|admin\/[a-z]+(\/[a-z]+)?))$/;
 
 export default {
   async fetch(req, env) {

@@ -188,6 +188,18 @@ dialog::backdrop{background:rgba(10,10,10,.35);backdrop-filter:blur(3px);-webkit
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:500;transition:opacity .3s,transform .4s var(--ease);z-index:50;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+.sups{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.sup{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:20px;padding:18px 20px;display:grid;gap:10px;animation:rise .6s var(--ease) both}
+.sup h3{font-size:17px}
+.sup .ln{display:flex;gap:8px;align-items:center;font-size:14px;color:#333;overflow:hidden}
+.sup .ln span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sup .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;margin-left:8px;vertical-align:3px}
+.ans{display:grid;gap:12px}
+.ans section{background:var(--soft);border-radius:16px;padding:14px 16px}
+.ans h4{font-size:14px;margin-bottom:6px;letter-spacing:-.01em}
+.ans p{font-size:13.5px;color:#333;margin-top:3px;word-break:break-word}
+.cafe .tools{display:flex;gap:6px;flex-wrap:wrap}
 /* owner dashboard */
 .hero{position:relative;overflow:hidden;margin-top:26px;border-radius:26px;background:#000;color:#fff;padding:28px clamp(22px,4vw,36px)}
 .hero .glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(80px);opacity:.35;background:#2f6e4c;right:-120px;top:-160px;pointer-events:none}
@@ -340,10 +352,26 @@ export const adminPage = (nonce, user) =>
 <div class="stat"><span class="k">${icon("spark", 16)} On a pilot</span><b id="sPilot">–</b></div>
 <div class="stat"><span class="k">${icon("users", 16)} People</span><b id="sPeople">–</b></div>
 <div class="stat"><span class="k">${icon("link", 16)} Invites waiting</span><b id="sWait">–</b></div></div>
+<div id="supWrap" hidden><div class="head2"><h2>New sign-ups<span class="count" id="supN">0</span></h2></div><div class="sups" id="sups"></div></div>
 <div class="head2"><h2>Cafés</h2></div>
 <div class="cafes" id="cafes"><div class="skel"></div><div class="skel"></div></div>
 </main>
 <template id="plusIcon">${PLUS14}</template>
+<dialog id="dA" aria-labelledby="dAt"><div class="dh"><h2 id="dAt">Answers</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div><div class="db"><div class="ans" id="ansBody"></div></div></dialog>
+<dialog id="dR" aria-labelledby="dRt"><div class="dh"><h2 id="dRt">Café added</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div><div class="db">
+<p class="muted" id="rNote"></p>
+<div class="result" id="rOut" hidden><div class="ok">${icon("link", 18)} <span>Owner invite ready</span></div><p>Send this to the owner. It works once, for 3 days.</p>
+<div class="linkrow"><input id="rLnk" readonly aria-label="Invite link"><button type="button" class="btn sm" id="rCp">${icon("copy", 16)}<span class="lbl">Copy</span></button></div><div class="qr" id="rQr" role="img" aria-label="QR code of the invite link"></div></div></div></dialog>
+<dialog id="dE" aria-labelledby="dEt"><div class="dh"><h2 id="dEt">Edit café</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
+<form class="db" id="fe" novalidate><input type="hidden" id="eid">
+<div class="field"><label for="en">Café name</label><input id="en" maxlength="80" required></div>
+<div class="field"><label>Status</label><div class="seg" role="radiogroup" aria-label="Status">
+<input type="radio" name="es" id="es1" value="setup"><label for="es1">Setting up</label>
+<input type="radio" name="es" id="es2" value="pilot"><label for="es2">Pilot</label>
+<input type="radio" name="es" id="es3" value="active"><label for="es3">Active</label>
+<input type="radio" name="es" id="es4" value="paused"><label for="es4">Paused</label></div></div>
+<div class="field"><label for="ep">Plan</label><select id="ep"><option value="starter">Starter · S$79/mo</option><option value="growth">Growth · S$129/mo</option><option value="pro">Pro · S$179/mo</option><option value="custom">Custom (build your own)</option></select></div>
+${BTN("ge", "Save changes")}${ERR("ee")}</form></dialog>
 
 <dialog id="dC" aria-labelledby="dCt"><div class="dh"><h2 id="dCt">Add a café</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
 <form class="db" id="fc" novalidate>
@@ -374,15 +402,30 @@ $('hi').textContent=g+', '+${JSON.stringify((user.name || "").split(" ")[0] || "
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 const STATUS={setup:'Setting up',pilot:'Pilot',active:'Active',paused:'Paused'};
 const PLAN={starter:'Starter plan',growth:'Growth plan',pro:'Pro plan',custom:'Custom plan'};
-const dC=$('dC'),dU=$('dU');
+const dC=$('dC'),dU=$('dU'),dA=$('dA'),dR=$('dR'),dE=$('dE');
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-[dC,dU].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
-let data={cafes:[],users:[]};
+[dC,dU,dA,dR,dE].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const showAnswers=(title,answers)=>{$('dAt').textContent=title;const b=$('ansBody');b.textContent='';(answers||[]).forEach(sc=>{if(!sc.lines||!sc.lines.length)return;const sec=el('section');sec.append(el('h4',sc.title==='Choose your plan'?'Plan':sc.title));sc.lines.forEach(l=>sec.append(el('p',l)));b.append(sec)});if(!b.children.length)b.append(el('p','No answers saved.','muted'));dA.showModal()};
+const openEdit=c=>{showErr($('ee'),'');$('eid').value=c.id;$('en').value=c.name;$('fe').querySelector('[name=es][value='+c.status+']').checked=true;$('ep').value=c.plan;dE.showModal()};
+let data={cafes:[],users:[],signups:[]};
 const openInvite=(cafeId)=>{showErr($('eu'),'');$('out1').hidden=true;$('fu').reset();if(cafeId)$('uc').value=cafeId;if(!dU.open)dU.showModal();setTimeout(()=>$('ue').focus(),50)};
 $('openC').onclick=()=>{showErr($('ec'),'');$('fc').reset();dC.showModal();setTimeout(()=>$('cn').focus(),50)};
 $('openU').onclick=()=>{if(!data.cafes.length){toast('Add a café first');return}openInvite()};
 const showLink=(d,title)=>{$('okTitle').textContent=title;$('lnk').value=d.link;$('lqr').innerHTML=d.qr||'';$('lqr').hidden=!d.qr;$('out1').hidden=false;$('cp1').querySelector('.lbl').textContent='Copy';$('out1').scrollIntoView({block:'nearest',behavior:'smooth'})};
-const render=()=>{const {cafes,users}=data,box=$('cafes');box.textContent='';
+const renderSups=()=>{const sp=data.signups||[],w=$('sups');w.textContent='';$('supWrap').hidden=!sp.length;$('supN').textContent=sp.length;
+sp.forEach((g,i)=>{const c=el('article',null,'sup');c.style.animationDelay=(i*40)+'ms';let ans=[];try{ans=JSON.parse(g.answers)}catch(e){}
+const h=el('div');h.style.cssText='display:flex;justify-content:space-between;gap:10px;align-items:baseline';h.append(el('h3',g.cafe_name),el('span',ago(g.created_at),'muted small'));c.append(h);
+if(g.contact_name)c.append(el('div',g.contact_name,'ln'));
+[g.email,g.phone].filter(Boolean).forEach(v=>{const l=el('div',null,'ln');l.append(el('span',v));c.append(l)});
+if(g.plan_text)c.append(el('div',g.plan_text,'muted small'));
+const row=el('div',null,'row');const v=el('button','View answers','btn ghost xs');v.type='button';v.onclick=()=>showAnswers(g.cafe_name,ans);
+const ok=el('button','Approve','btn xs');ok.type='button';ok.onclick=async()=>{ok.disabled=true;const r=await post('/api/admin/signups/approve',{id:g.id});ok.disabled=false;
+if(!r.ok){toast(r.d.message||'Could not approve');return}$('dRt').textContent=g.cafe_name+' added';$('rNote').textContent=r.d.link?'The café is set up. Next, send the owner their invite.':(r.d.note||'');
+$('rOut').hidden=!r.d.link;if(r.d.link){$('rLnk').value=r.d.link;$('rQr').innerHTML=r.d.qr||'';$('rCp').querySelector('.lbl').textContent='Copy'}dR.showModal();load()};
+const no=el('button','Dismiss','btn ghost xs');no.type='button';no.onclick=async()=>{if(!confirm('Dismiss the sign-up from '+g.cafe_name+'? It will disappear from this list.'))return;const r=await post('/api/admin/signups/dismiss',{id:g.id});if(r.ok){toast('Dismissed');load()}else toast(r.d.message||'Could not dismiss')};
+row.append(ok,v,no);c.append(row);w.append(c)})};
+const render=()=>{renderSups();const {cafes,users}=data,box=$('cafes');box.textContent='';
 $('sCafes').textContent=cafes.length;$('sPilot').textContent=cafes.filter(c=>c.status==='pilot').length;
 $('sPeople').textContent=users.length;$('sWait').textContent=users.filter(u=>u.pending).length;
 if(!cafes.length){const e=el('div',null,'empty');e.style.gridColumn='1/-1';e.append(el('div','+','mono'),el('b','No cafés yet'),el('p','Add your first café, then invite its owner.'));box.append(e);return}
@@ -391,7 +434,10 @@ const top=el('div',null,'top');const t=el('div');t.append(el('h3',c.name),el('di
 const meta=el('div',null,'meta');meta.append(el('span',STATUS[c.status]||c.status,'pill '+c.status));top.append(el('div',(c.name.trim()[0]||'?').toUpperCase(),'mono'),t,meta);
 const ppl=el('div',null,'people');const us=users.filter(u=>u.cafe_id===c.id);
 const ph=el('div',null,'person');ph.style.justifyContent='space-between';ph.append(el('span',PLAN[c.plan]||c.plan,'rl'));
-const add=el('button',null,'btn ghost xs');add.type='button';add.append($('plusIcon').content.cloneNode(true),el('span','Invite','lbl'));add.onclick=()=>openInvite(c.id);ph.append(add);ppl.append(ph);
+const tools=el('div',null,'tools');let info={};try{info=JSON.parse(c.info||'{}')}catch(e){}
+if(info.answers&&info.answers.length){const a=el('button','Answers','btn ghost xs');a.type='button';a.onclick=()=>showAnswers(c.name,info.answers);tools.append(a)}
+const ed=el('button','Edit','btn ghost xs');ed.type='button';ed.onclick=()=>openEdit(c);tools.append(ed);
+const add=el('button',null,'btn ghost xs');add.type='button';add.append($('plusIcon').content.cloneNode(true),el('span','Invite','lbl'));add.onclick=()=>openInvite(c.id);tools.append(add);ph.append(tools);ppl.append(ph);
 if(!us.length)ppl.append(el('div','No one invited yet','muted small'));
 us.forEach(u=>{const r=el('div',null,'person');r.append(el('span',(u.name||u.email).trim()[0].toUpperCase(),'av'));
 const nm=el('span',null,'nm');nm.append(document.createTextNode((u.name||u.email)+' '),el('span',u.role,'rl'));r.append(nm);
@@ -409,6 +455,10 @@ if(r.ok){dC.close();toast(name+' added');await load()}else showErr($('ec'),r.d.m
 $('fu').onsubmit=async e=>{e.preventDefault();showErr($('eu'),'');$('out1').hidden=true;busy($('gu'),true);
 const r=await post('/api/admin/users',{cafe_id:$('uc').value,name:$('un').value.trim(),email:$('ue').value.trim(),role:$('fu').querySelector('[name=ur]:checked').value});busy($('gu'),false);
 if(r.ok){showLink(r.d,'Invite link ready');$('un').value='';$('ue').value='';load()}else showErr($('eu'),r.d.message||'Could not create the invite.')};
+$('fe').onsubmit=async e=>{e.preventDefault();showErr($('ee'),'');busy($('ge'),true);
+const r=await post('/api/admin/cafes/update',{id:$('eid').value,name:$('en').value.trim(),status:$('fe').querySelector('[name=es]:checked').value,plan:$('ep').value});busy($('ge'),false);
+if(r.ok){dE.close();toast('Saved');load()}else showErr($('ee'),r.d.message||'Could not save.')};
+$('rCp').onclick=async()=>{try{await navigator.clipboard.writeText($('rLnk').value)}catch(e){$('rLnk').select()}$('rCp').querySelector('.lbl').textContent='Copied';toast('Link copied')};
 $('cp1').onclick=async()=>{try{await navigator.clipboard.writeText($('lnk').value)}catch(e){$('lnk').select()}$('cp1').querySelector('.lbl').textContent='Copied';toast('Link copied')};
 load();`,
   });

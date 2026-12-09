@@ -250,6 +250,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .onb .btn{--btn:#0a0a0a;--btnink:#fff}
 .onb .btn.ghost{color:#0a0a0a;border-color:#d4d4d4}
 .sendrow{display:flex;flex-wrap:wrap;gap:10px}
+.sentok{padding:18px 20px;border-radius:18px;background:#eef6f0;border:1px solid #cfe5d6}.sentok b{display:block;font-size:17px;margin-bottom:4px}.sentok p{color:#3d4a42;font-size:14.5px}
+#sendDirectRow .btn{min-width:200px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .opt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 10px;padding:16px;border:1.5px solid #d4d4d4;border-radius:16px;cursor:pointer;font-weight:400}
 .opt input{accent-color:#0a0a0a;width:18px;height:18px;margin:2px 0 0}
@@ -337,6 +339,9 @@ footer{flex:none}
 @media(max-width:520px){.exsw button{padding:0 12px;font-size:14px}}
 .tabs .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:#fff;transition:transform .4s cubic-bezier(.3,.7,.2,1),width .4s cubic-bezier(.3,.7,.2,1)}
 .nbtn{display:flex;gap:10px}
+.lgn{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 10px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:15px;transition:color .2s,background .2s}
+.lgn:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+@media(max-width:600px){.lgn{width:44px;justify-content:center;padding:0;border:1px solid var(--line)}.lgn span{display:none}}
 @keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .pg.in-up{animation:pgin 1s cubic-bezier(.16,1,.3,1)}
 .pg.in-r{animation:pgInR 1s cubic-bezier(.16,1,.3,1)}
@@ -934,7 +939,7 @@ nav.hide{transform:translateY(-100%)}
   <div class="wrap">
     <a class="logo" href="#home" aria-label="hXe home">h<i>X</i>e</a>
     <div class="tabs" id="tabs"><span class="ind" aria-hidden="true"></span><a href="#home">Home</a><a href="#showcase">Showcase</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-    <div class="nbtn"><a class="btn ghost" href="#contact">Contact us</a>
+    <div class="nbtn"><a class="lgn" href="https://hxe-ai.hxeai-sg.workers.dev/login" aria-label="Log in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Log in</span></a><a class="btn ghost" href="#contact">Contact us</a>
     <button type="button" class="btn" data-onb>Get started</button></div>
   </div>
 </nav>
@@ -1411,11 +1416,16 @@ nav.hide{transform:translateY(-100%)}
       <p class="hint">Check your answers. Tap <b>Change</b> on any section to edit it right here, then send them to us. We'll reply within one working day.</p>
       <div class="revl" id="revList"></div>
       <details class="rawsum"><summary>See the text we'll send</summary><div class="sum" id="sum"></div></details>
-      <div class="sendrow"><a class="btn" id="sendMail" href="mailto:hxeai.sg@gmail.com">Send by email</a><a class="btn ghost" href="https://ig.me/m/hxeai.sg" target="_blank" rel="noopener">Message us on Instagram</a><button type="button" class="btn ghost" id="copySum">Copy answers</button></div>
+      <div class="sentok" id="sentOk" hidden role="status"><b>Sent! Thank you.</b><p>We've got your answers and will reply within one working day. If you have item photos, send them to us on Instagram (@hxeai.sg) or by email.</p></div>
+      <div class="sendrow" id="sendDirectRow" hidden><button type="button" class="btn" id="sendHxe">Send to hXe</button></div>
+      <p class="err" id="sendErr" hidden></p>
+      <p class="hint" id="altLbl" hidden style="margin:0">Or send them another way:</p>
+      <div class="sendrow" id="sendAltRow"><a class="btn" id="sendMail" href="mailto:hxeai.sg@gmail.com">Send by email</a><a class="btn ghost" href="https://ig.me/m/hxeai.sg" target="_blank" rel="noopener">Message us on Instagram</a><button type="button" class="btn ghost" id="copySum">Copy answers</button></div>
       <p class="hint" id="photoMsg" hidden style="margin:0"><b>Item photos:</b> photos can't be added to the email automatically. Please attach them to the email when it opens, or send them to us on Instagram.</p>
       <p class="hint" id="copyMsg" style="margin:0">Email didn't open? Copy your answers and send them to hxeai.sg@gmail.com, or paste them into an Instagram message to @hxeai.sg.</p>
     </fieldset>
   </form>
+  <input type="text" id="o_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <div class="of"><button type="button" class="btn ghost" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
   <div class="obh" id="obHelp" role="dialog" aria-label="Help with the onboarding questions" hidden>
     <div class="obhh"><span class="obhi">?</span><div><b>Onboarding help</b><small>Ask about any question on this form</small></div><button type="button" id="obhClose" aria-label="Close help">×</button></div>
@@ -1738,6 +1748,20 @@ const valid=()=>{const s=act()[cur].dataset.s;
 $('next').addEventListener('click',()=>{if(cur===act().length-1){revBack();closeD(onb);return}if(valid())show(cur+1)});
 $('back').addEventListener('click',()=>{if(cur>0)show(cur-1)});
 onb.addEventListener('close',()=>{revBack();obPrev=-1});
+/* send straight to hXe's inbox (only on hXe's own site; the email/Instagram buttons stay as a backup) */
+const onOwnSite=/^https?:$/.test(location.protocol)&&!/claude|anthropic|localhost$/.test(location.hostname)||location.hostname==='localhost'&&location.port==='8799';
+$('sendDirectRow').hidden=!onOwnSite;$('altLbl').hidden=!onOwnSite;
+$('sendHxe').addEventListener('click',async()=>{const b=$('sendHxe'),err=$('sendErr');err.hidden=true;
+ const email=$('o_email').value.trim(),phone=$('o_phone').value.trim();
+ if(!email&&!phone){err.textContent='Add an email or phone number in Business details so we can reply.';err.hidden=false;return}
+ b.disabled=true;b.textContent='Sending…';const sc=sections();
+ try{const r=await fetch('/api/onboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cafe_name:$('o_name').value.trim(),contact:$('o_person').value.trim(),email,phone,plan_text:(sc[0]&&sc[0].title==='Choose your plan'?sc[0].lines.join(' · '):''),sections:sc.map(x=>({title:x.title,lines:x.lines})),website:$('o_hp').value})});
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(d.message||'');
+  $('sentOk').hidden=false;$('sendDirectRow').hidden=true;$('altLbl').hidden=true;$('sendAltRow').hidden=true;$('copyMsg').hidden=true;
+  try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-plan')}catch(e){}
+  $('sentOk').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+ }catch(e){err.textContent=(e.message||'We couldn\'t send it just now.')+' You can send it by email or Instagram below instead.';err.hidden=false;b.disabled=false;b.textContent='Send to hXe'}});
 $('copySum').addEventListener('click',async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into an email to hxeai.sg@gmail.com or an Instagram message to @hxeai.sg.'}catch(e){$('copyMsg').textContent='Copy didn\'t work here. Select the text above and copy it.'}});
 let loaded=false;
 document.addEventListener('click',e=>{const ob=e.target.closest('[data-onb]');if(!ob)return;if(!loaded){load();loaded=true;pmChips();preSync();opLoad()}
