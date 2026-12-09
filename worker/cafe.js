@@ -7,6 +7,7 @@ const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 const SKIP_FOR_AI = new Set(["Choose your plan", "Reports and consent"]);
 const PRIVATE_FIELDS = new Set(["Contact person", "Email", "Channels", "Websites they like", "Logo and photos", "Brand colours"]);
 
+export const ALL_DAYS = DAYS;
 export function buildProfile(cafe) {
   let info = {};
   try { info = JSON.parse(cafe.info || "{}"); } catch {}
@@ -32,6 +33,16 @@ export function buildProfile(cafe) {
     }
   }
   const themeWord = String(f["Theme"] || "").split(" ")[0].toLowerCase();
+  // the owner's own edits from the dashboard win over the original answers
+  const ov = info.overrides || {};
+  const finalHours = ov.hours && typeof ov.hours === "object" ? ov.hours : hours;
+  const finalMenu = Array.isArray(ov.menu) ? ov.menu : menu;
+  const ovLines = [];
+  if (ov.hours) ovLines.push("Opening hours: " + DAYS.map((d) => d + " " + (finalHours[d] || "not given")).join("; "));
+  if (Array.isArray(ov.menu)) ovLines.push("Menu (current):\n" + finalMenu.map((m) => "- " + m.n + (m.p != null ? " ($" + m.p + ")" : "") + (m.d ? ": " + m.d : "") + " | Allergens: " + (m.a && m.a.length ? m.a.join(", ") : "none") + (m.sold ? " | SOLD OUT today" : "")).join("\n"));
+  else if (menu.some((m) => m.sold)) ovLines.push("Sold out today: " + menu.filter((m) => m.sold).map((m) => m.n).join(", "));
+  if (ov.closures) ovLines.push("Closures and changes: " + ov.closures);
+  if (ov.notice) ovLines.push("Notice to customers: " + ov.notice);
   return {
     name: cafe.name,
     slug: cafe.slug,
@@ -41,9 +52,10 @@ export function buildProfile(cafe) {
     address: f["Outlets"] || "",
     mrt: f["Nearest MRT"] || "",
     parking: f["Parking"] || "",
-    closures: f["Planned closures"] || "",
-    hours,
-    menu,
+    closures: ov.closures != null ? ov.closures : f["Planned closures"] || "",
+    notice: ov.notice || "",
+    hours: finalHours,
+    menu: finalMenu,
     halal: f["Halal status"] || "",
     milk: [f["Milk alternatives"], f["Milk alternative charge"]].filter(Boolean).join(" · "),
     bookings: (f["Takes reservations"] || "").toLowerCase() === "yes",
@@ -62,7 +74,7 @@ export function buildProfile(cafe) {
       .filter((sc) => !SKIP_FOR_AI.has(sc.title))
       .map((sc) => `## ${sc.title}\n` + (sc.lines || []).filter((l) => !PRIVATE_FIELDS.has((l.match(/^([^:]{1,40}):/) || [])[1])).join("\n"))
       .join("\n\n")
-      .slice(0, 12000),
+      .slice(0, 12000) + (ovLines.length ? "\n\n## Latest from the owner (this overrides anything above)\n" + ovLines.join("\n") : ""),
   };
 }
 
@@ -128,8 +140,8 @@ const ALLERGEN_ORDER = ["Gluten", "Dairy", "Egg", "Nuts", "Peanuts", "Soy", "Ses
 
 export function cafePage(nonce, p, { preview = false, embed = false } = {}) {
   const t = THEMES[p.theme] || THEMES.pandan;
-  const allergens = ALLERGEN_ORDER.filter((a) => p.menu.some((m) => m.a.includes(a))).concat(
-    [...new Set(p.menu.flatMap((m) => m.a))].filter((a) => !ALLERGEN_ORDER.includes(a))
+  const allergens = ALLERGEN_ORDER.filter((a) => p.menu.some((m) => (m.a || []).includes(a))).concat(
+    [...new Set(p.menu.flatMap((m) => m.a || []))].filter((a) => !ALLERGEN_ORDER.includes(a))
   );
   const hoursRows = DAYS.concat(p.hours["Public holidays"] ? ["Public holidays"] : [])
     .filter((d) => p.hours[d])
@@ -152,6 +164,8 @@ a{color:inherit}button{font:inherit;color:inherit}
 h1,h2,h3{letter-spacing:-.035em;line-height:1.05;font-weight:650;text-wrap:balance}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
 .pv{background:#0a0a0a;color:#fff;text-align:center;font-size:13.5px;padding:9px 16px}
+.notice{background:var(--g);color:var(--on);text-align:center;font-size:14.5px;font-weight:500;padding:10px 16px}
+.item.sold{opacity:.55}.sold-t{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--bg)}
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:14px;height:66px}
 .mk{width:38px;height:38px;border-radius:12px;background:var(--g);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:-.02em}
@@ -269,7 +283,7 @@ $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent
 
   const body = embed
     ? `<body class="embed">${chat}`
-    : `<body>${preview ? `<div class="pv">Preview: only you and the hXe team can see this until the café goes live.</div>` : ""}
+    : `<body>${preview ? `<div class="pv">Preview: only you and the hXe team can see this until the café goes live.</div>` : ""}${p.notice ? `<div class="notice">${esc(p.notice)}</div>` : ""}
 <header><div class="wrap"><span class="mk">${esc(initials(p.name))}</span><span class="nm">${esc(p.name)}</span>
 <nav><a href="#menu">Menu</a><a href="#visit">Visit</a>${p.good.length ? `<a href="#good">Good to know</a>` : ""}</nav></div></header>
 <main>
@@ -281,7 +295,7 @@ $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent
 <div class="fact"><small>Contact</small><b>${esc(p.phone || (ig ? "@" + ig : "Chat with us"))}</b></div></div></div></section>
 <section class="s" id="menu"><div class="wrap"><h2>Menu</h2><p class="sub">${p.menu.length ? "Tap an allergen to hide dishes that contain it." : "Ask our assistant what's on today."}</p>
 ${allergens.length ? `<div class="filters" role="group" aria-label="Hide dishes containing">${allergens.map((a) => `<button type="button" class="chip" aria-pressed="false" data-a="${esc(a)}">No ${esc(a.toLowerCase())}</button>`).join("")}</div>` : ""}
-<div class="menu">${p.menu.map((m) => `<article class="item" data-a="${esc(m.a.join("|"))}"><div class="top"><h3>${esc(m.n)}</h3><span class="pr">${money(m.p)}</span></div>${m.d ? `<p>${esc(m.d)}</p>` : ""}${m.a.length ? `<div class="tags">${m.a.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div>` : ""}</article>`).join("")}</div>
+<div class="menu">${p.menu.map((m) => `<article class="item${m.sold ? " sold" : ""}" data-a="${esc((m.a || []).join("|"))}"><div class="top"><h3>${esc(m.n)}</h3><span class="pr">${m.sold ? '<span class="sold-t">Sold out</span>' : money(m.p)}</span></div>${m.d ? `<p>${esc(m.d)}</p>` : ""}${(m.a || []).length ? `<div class="tags">${m.a.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div>` : ""}</article>`).join("")}</div>
 ${p.menu.length ? `<p class="warn">Allergen information is a guide. Please tell our staff about any allergy when you order.${p.milk ? " Milk alternatives: " + esc(p.milk) + "." : ""}</p>` : ""}</div></section>
 <section class="s" id="visit"><div class="wrap"><h2>Visit</h2><div class="visit">
 <div class="box"><h3>Opening hours</h3>${hoursRows ? `<table>${hoursRows}</table>` : `<p>Ask our assistant for today's hours.</p>`}${p.closures ? `<p>${esc(p.closures)}</p>` : ""}</div>

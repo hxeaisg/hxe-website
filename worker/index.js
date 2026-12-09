@@ -6,6 +6,7 @@ import {
 } from "./auth.js";
 import { loginPage, messagePage, invitePage, adminPage, dashboardPage, securityHeaders, qrSvg } from "./ui.js";
 import { buildProfile, cafeSystemPrompt, cafeTool, cafePage, embedJs } from "./cafe.js";
+import { ownerApi } from "./owner.js";
 
 //   POST /api/chat  -> the sample café's assistant (homepage demo and cafe.html)
 //   POST /api/hxe   -> the "Ask hXe" assistant, used when its built-in answers don't cover a question
@@ -487,6 +488,10 @@ async function accounts(req, env, path) {
       const cafe = me.cafe_id ? await db.prepare("SELECT id, slug, name, status, plan, addons FROM cafes WHERE id = ?").bind(me.cafe_id).first() : null;
       return json({ user: { email: me.email, name: me.name, role: me.role }, cafe });
     }
+    if (path.startsWith("/api/owner/")) {
+      if (req.method === "POST" && !sameOrigin(req)) return fail("Forbidden.", 403);
+      return ownerApi(req, env, me, path);
+    }
     if (path.startsWith("/api/admin/")) {
       if (me.role !== "admin") return fail("Admins only.", 403);
       if (req.method === "POST" && !sameOrigin(req)) return fail("Forbidden.", 403);
@@ -500,12 +505,17 @@ async function accounts(req, env, path) {
   }
   if (path === "/dashboard") {
     if (!me) return redirect("/login");
-    return me.role === "admin" ? redirect("/admin") : html(dashboardPage(nonce, me), nonce);
+    if (me.role === "admin") {
+      const id = new URL(req.url).searchParams.get("cafe");
+      const c = id ? await db.prepare("SELECT id FROM cafes WHERE id = ?").bind(id).first() : null;
+      return c ? html(dashboardPage(nonce, me, c.id), nonce) : redirect("/admin");
+    }
+    return html(dashboardPage(nonce, me), nonce);
   }
   return fail("Not found.", 404);
 }
 
-const ACCOUNT_PATHS = /^\/(login|invite|admin|dashboard|auth\/(login|invite|logout)|api\/(me|onboard|admin\/[a-z]+(\/[a-z]+)?))$/;
+const ACCOUNT_PATHS = /^\/(login|invite|admin|dashboard|auth\/(login|invite|logout)|api\/(me|onboard|owner\/[a-z]+|admin\/[a-z]+(\/[a-z]+)?))$/;
 
 export default {
   async fetch(req, env) {
