@@ -217,8 +217,7 @@ dialog::backdrop{background:rgba(10,10,10,.35);backdrop-filter:blur(3px);-webkit
 .result p{font-size:13.5px;color:var(--mut);margin-top:6px}
 .linkrow{display:flex;gap:8px;margin-top:12px}
 .linkrow input{height:42px;font-size:13px;background:#fff}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:500;transition:opacity .3s,transform .4s var(--ease);z-index:50;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;inset:auto auto 24px 50%;margin:0;border:0;transform:translate(-50%,14px) scale(.97);opacity:0;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(420px,calc(100vw - 24px));padding:10px 18px 10px 10px;background:#141414;color:#fff;border-radius:18px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);font-size:14.5px;line-height:1.35;text-align:left;transition:opacity .25s,transform .4s var(--ease);z-index:90;pointer-events:none;overflow:visible}.toast .ti{flex:none;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:#1f9d62;color:#fff}.toast.err .ti{background:#e5484d}.toast.new .ti{background:#f0a020;color:#1a1200}.toast .tx{display:grid;gap:1px;min-width:0}.toast .tx b{font-weight:600}.toast .tx span{color:rgba(255,255,255,.7);font-size:13.5px}.toast.on{opacity:1;transform:translate(-50%,0) scale(1)}@media(max-width:600px){.toast{bottom:16px}}
 
 .sups{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .sup{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:20px;padding:18px 20px;display:grid;gap:10px;animation:rise .6s var(--ease) both}
@@ -387,7 +386,7 @@ details summary{cursor:pointer;font-size:13.5px;color:var(--mut);list-style:none
 .ach{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;cursor:pointer}.ach[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .savebar{position:sticky;bottom:12px;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:0 18px 40px -26px rgba(0,0,0,.4)}
 .savebar .btn{width:auto;margin:0}
-body:has(#p-info:not([hidden]) .savebar.on) .toast{bottom:124px}
+body:has(#p-info:not([hidden]) .savebar.on) .toast{bottom:124px!important}
 #saveInfo{white-space:nowrap;flex:none}
 @media(max-width:600px){#saveMsg{font-size:12.5px;line-height:1.3}}
 .per{max-width:340px}.per label{display:flex}
@@ -518,7 +517,7 @@ const appBar = (user, tag) => `<header class="bar">${LOGO}${tag ? `<span class="
 <div class="who"><span>${esc(user.email)}</span><span class="av" aria-hidden="true">${esc((user.name || user.email || "?").trim()[0].toUpperCase())}</span>
 <button class="btn ghost sm" id="out" type="button">${icon("out", 16)}<span class="lbl">Log out</span></button></div></header>`;
 const LOGOUT_JS = `$('out').onclick=async()=>{await post('/auth/logout');location.href='/login'};
-const toast=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};`;
+const TOAST_IC={ok:'<path d="M5.5 12.5l4 4 9-9.5"/>',err:'<path d="M12 7.5v5.5M12 16.6v.4"/><circle cx="12" cy="12" r="9"/>',new:'<path d="M6.5 16v-4.5a5.5 5.5 0 0111 0V16l1.5 2h-14zM10 20.5a2 2 0 004 0"/>'};const toast=(m,k)=>{m=String(m||'');k=k||(/^new (order|booking)/i.test(m)?'new':/^(could not|couldn|the new passwords|add their|add a caf|your current|alerts are blocked|this browser|that )|not right|blocked|failed|isn.t|can.t|don.t|too many|sorry|check the/i.test(m)?'err':'ok');let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');if(t.showPopover)t.popover='manual';document.body.append(t)}const cut=m.indexOf('. '),title=cut>0&&cut<60&&m.length>cut+3?m.slice(0,cut):m.replace(/[.]$/,''),body=cut>0&&cut<60&&m.length>cut+3?m.slice(cut+2):'';t.className='toast '+k;t.textContent='';const ic=document.createElement('span');ic.className='ti';ic.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TOAST_IC[k]+'</svg>';const tx=document.createElement('span');tx.className='tx';const b=document.createElement('b');b.textContent=title;tx.append(b);if(body){const s=document.createElement('span');s.textContent=body;tx.append(s)}t.append(ic,tx);try{if(t.showPopover){if(t.matches(':popover-open'))t.hidePopover();t.showPopover()}}catch(e){}void t.offsetWidth;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),body||k==='err'?4200:2600)};`;
 const PLUS14 = icon("plus", 14);
 
 export const adminPage = (nonce, user) =>
@@ -1001,7 +1000,7 @@ $('oSave').onclick=saveSettings;$('bSave').onclick=saveSettings;
 let stamp=null,prevO=null,prevB=null;const baseTitle=document.title;
 const chime=()=>{try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach((t,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=i?1046:784;o.connect(g);g.connect(a.destination);const s=a.currentTime+t;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.4);o.start(s);o.stop(s+.45)})}catch(e){}};
 const poll=async()=>{try{const r=await fetch('/api/owner/poll?x=1'+Q,{credentials:'same-origin'});if(!r.ok)return;const p=await r.json();
-if(stamp!==null&&p.stamp!==stamp){if(p.orders>prevO){chime();toast('New order!');notify('New order')}else if(p.bookings>prevB){chime();toast('New booking request');notify('New booking request')}load(false)}
+if(stamp!==null&&p.stamp!==stamp){if(p.orders>prevO){chime();toast('New order. It’s waiting in the Orders tab.');notify('New order')}else if(p.bookings>prevB){chime();toast('New booking request. Confirm it in the Bookings tab.');notify('New booking request')}load(false)}
 stamp=p.stamp;prevO=p.orders;prevB=p.bookings;const n=p.orders+p.bookings;document.title=(n?'('+n+') ':'')+baseTitle}catch(e){}};
 setInterval(poll,20000);setTimeout(poll,1500);
 /* busy: pause new orders */
