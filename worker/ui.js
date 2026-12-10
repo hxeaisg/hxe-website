@@ -311,7 +311,9 @@ dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
 .otools{display:grid;gap:10px;margin-bottom:14px}.otools[hidden]{display:none}
 .tbtns{display:flex;flex-wrap:wrap;gap:8px}.tbtns .btn{width:auto;margin:0}.tbtns .btn[hidden]{display:none}
 .tbtns .btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.pausebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:#fff4d6;color:#5c4200}.pausebar[hidden],.pausechips[hidden]{display:none}.pausebar .btn{width:auto;margin:0}
+.pausebar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:12px 14px;border-radius:16px;background:#fff4d6;color:#5c4200}.pausebar[hidden],.pausechips[hidden]{display:none}.pausebar .btn{width:auto;margin:0;white-space:nowrap}
+#tmAdd,#pwSave,#oSave,#bSave{white-space:nowrap;flex:none}
+#kTd small{display:block;margin-top:2px}
 .pausechips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .soldq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}.soldq[hidden]{display:none}.soldq summary{cursor:pointer;font-weight:600;font-size:14.5px}.soldq summary::before,.soldq[open] summary::before{content:none}.soldq p{margin:8px 0}
 .chips2{display:flex;flex-wrap:wrap;gap:6px}
