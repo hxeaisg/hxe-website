@@ -387,6 +387,9 @@ details summary{cursor:pointer;font-size:13.5px;color:var(--mut);list-style:none
 .ach{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;cursor:pointer}.ach[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .savebar{position:sticky;bottom:12px;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:0 18px 40px -26px rgba(0,0,0,.4)}
 .savebar .btn{width:auto;margin:0}
+body:has(#p-info:not([hidden]) .savebar.on) .toast{bottom:124px}
+#saveInfo{white-space:nowrap;flex:none}
+@media(max-width:600px){#saveMsg{font-size:12.5px;line-height:1.3}}
 .per{max-width:340px}.per label{display:flex}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .bars{display:grid;gap:9px}.rbar{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;gap:10px;align-items:center;font-size:14px}
@@ -853,7 +856,7 @@ $('iNotice').oninput=markDirty;$('iClose').oninput=markDirty;
 $('saveInfo').onclick=async()=>{const hours={};document.querySelectorAll('.hr').forEach(r=>{const [o,c]=r.querySelectorAll('input[type=time]');const cb=r.querySelector('input[type=checkbox]');if(cb.checked)hours[r.dataset.d]={closed:true};else if(o.value&&c.value)hours[r.dataset.d]={open:o.value,close:c.value}});
 const menu=[...document.querySelectorAll('.mi')].map(w=>({n:w.querySelector('.mn').value.trim(),p:w.querySelector('.mp').value.trim().replace('$',''),d:w.querySelectorAll('input')[2].value.trim(),a:[...w.querySelectorAll('.ach[aria-pressed=true]')].map(b=>b.dataset.a),sold:w.querySelector('.sold input').checked})).filter(m=>m.n);
 busy($('saveInfo'),true);const r=await post('/api/owner/info',{cafe:CAFE||undefined,hours,menu,closures:$('iClose').value,notice:$('iNotice').value});busy($('saveInfo'),false);
-if(r.ok){dirty=false;$('saveMsg').textContent='Saved. Your website and assistant are updated.';toast('Saved');load(false);setTimeout(()=>{if(!dirty)document.querySelector('.savebar').classList.remove('on')},2500)}else toast(r.d.message||'Could not save')};
+if(r.ok){dirty=false;$('saveMsg').textContent='Saved. Your website and assistant are updated.';toast('Saved');if(!D.setup.info){D.setup.info=true;renderSetup()}load(false);setTimeout(()=>{if(!dirty)document.querySelector('.savebar').classList.remove('on')},2500)}else toast(r.d.message||'Could not save')};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 /* report */
 const renderReport=()=>{const R=D.report;{const tb=$('rTop');tb.textContent='';$('rTopW').hidden=!R.topItems.length;const mx=Math.max(1,...R.topItems.map(x=>x.q));R.topItems.forEach(x=>{const r=el('div',null,'rbar');const tr=el('span',null,'tr');const f=el('i');f.style.width=(x.q/mx*100)+'%';tr.append(f);r.append(el('span',x.n),tr,el('b',String(x.q)));tb.append(r)})}$('rO').textContent=R.orders.total;$('rS').textContent='$'+R.orders.sales.toFixed(2).replace(/[.]00$/,'');$('rC').textContent=R.chats;$('rQ').textContent=R.questions;$('rH').textContent=R.handoffs;$('rB').textContent=R.bookings.total;
@@ -907,6 +910,7 @@ else{tMsgs.pop();w.className='tm err';w.textContent=r.status===503?"Your assista
 tLog.scrollTop=tLog.scrollHeight;$('tIn').focus()};
 /* getting-started checklist */
 const renderSetup=()=>{const S=D.setup,box=$('setup');if(D.role==='staff'){box.hidden=true;return}
+{const sb=document.querySelector('.savebar');if(sb&&!S.info&&!dirty){sb.classList.add('on');$('saveMsg').textContent='Everything right? Tap Save to confirm.'}}
 const fmt=t=>new Date(t).toLocaleDateString('en-SG',{day:'numeric',month:'short'});
 const st=[
 {t:'Set up your login',d:'Done when you opened your invite link.',done:true},
@@ -914,6 +918,8 @@ const st=[
 {t:'Check your website',d:'Look through it the way a customer would.',done:S.site,b:'Open website',f:openSite},
 {t:'Check your hours and menu',d:'Fix anything wrong or missing under Your info, then tap Save.',done:S.info,b:'Open Your info',f:()=>{show('info');$('p-info').scrollIntoView({behavior:'smooth',block:'start'})}},
 {t:'Confirm your allergen info',d:S.allergens?'Confirmed by '+S.allergens.by+' on '+fmt(S.allergens.at)+'.':'Customers rely on this. Check every item before you go live.',done:!!S.allergens,b:'Confirm',f:openAllergens,own:true},
+{t:'Set up orders, payments and bookings',d:'Choose pickup or table orders, how customers pay, and table bookings. Test your PayNow code with your own bank app.',done:S.orders,b:'Open Settings',f:()=>{show('settings');qrSite();$('p-settings').scrollIntoView({behavior:'smooth',block:'start'})},own:true},
+{t:'Print your QR codes',d:'One for the counter and one for each table, so customers can order from their seat.',done:S.qr,b:'Make QR codes',f:()=>{show('settings');qrSite();setTimeout(()=>$('qrCard').scrollIntoView({behavior:'smooth',block:'start'}),60)},own:true},
 {t:'Try your assistant',d:'Ask it a few things your customers usually ask.',done:S.test,b:'Try it',f:openTest},
 {t:'Go live',d:S.live?'Your website is live for customers.':'hXe switches your website on once the steps above are done.',done:S.live}];
 const n=st.filter(x=>x.done).length;if(n===st.length){box.hidden=true;return}
@@ -923,14 +929,14 @@ st.forEach((x,i)=>{const li=el('li',null,'stp'+(x.done?' done':'')+(i===nx?' nex
 if(!x.done&&x.f&&!(x.own&&D.role!=='owner')){const bt=el('button',x.b,'btn xs'+(i===nx?'':' ghost'));bt.type='button';bt.onclick=x.f;li.append(bt)}ol.append(li)})};
 /* first-time tour */
 const PLAN_N={starter:'Starter',growth:'Growth',pro:'Pro',custom:'Custom'};
-const READY=['Your café website with the AI chat built in','Menu with allergen filter and sold-out tags','Booking requests from the chat','Inbox for questions handed to you','Report on what customers ask','Change hours, menu and notices yourself'];
-const S1=['Table QR codes for the chat','Email alerts for new questions and bookings'],S2=S1.concat(['WhatsApp auto-replies','Booking reminders','Reviews in your report']);
+const READY=['Your café website with the AI chat built in','Menu with allergen filter and sold-out tags','Online orders for pickup or at the table, paid by PayNow or at the counter','Table bookings with a day and time picker','QR codes for your counter and tables','Inbox for questions handed to you','Report on questions, orders and best sellers','Change hours, menu and notices yourself','Staff logins you manage yourself'];
+const S1=['Email alerts for new orders, bookings and questions'],S2=S1.concat(['WhatsApp auto-replies','Booking reminders','Reviews in your report']);
 const SOON={starter:S1,growth:S2,pro:S2.concat(['Sales reports from your POS','Monthly check-in with hXe']),custom:S1};
 const slides=()=>{const own=D.role!=='staff',c=D.cafe.name,first=(document.getElementById('hi').textContent.split(', ')[1]||'');const out=[
 {i:'store',h:'Welcome to hXe'+(first?', '+first:''),p:'This is where you run '+c+'’s website and AI assistant. Here’s a quick tour. It takes about a minute.'},
 {i:'spark',h:'Your AI assistant',p:'It answers customers on your website any time of day, using only '+c+'’s own info.',l:['Answers questions on hours, menu, halal, parking and more','Reminds customers to check allergens with your staff','Takes booking requests for you to confirm','Passes anything it can’t answer to your Inbox']},
 ...(D.settings.orders.on?[{i:'bag',h:'Orders',p:'Customers order on your website. New orders pop up in the Orders tab with a sound.',l:['Accept and pick when it’ll be ready, then mark it ready and collected','Busy? Pause new orders, or mark items sold out in one tap','Keep the screen on at the counter, and turn on alerts']}]:[]),{i:'inbox',h:'Inbox',p:'Questions your assistant couldn’t answer land here, with the chat so you can see what was asked.',l:['Reply to the customer if they left a contact','Tap Mark done to clear it']},
-{i:'cal',h:'Bookings',p:'Booking requests from your website chat. Nothing is confirmed until you say so.',l:['Confirm or decline each request','Tap Message on WhatsApp: the message is already written','After the visit, mark Came or No-show']}];
+{i:'cal',h:'Bookings',p:'Booking requests from your website. Nothing is confirmed until you say so.',l:['Confirm or decline each request','Tap Message on WhatsApp: the message is already written','After the visit, mark Came or No-show']}];
 if(own)out.push({i:'edit',h:'Your info',p:'Keep your website and assistant up to date yourself.',l:['Change opening hours or add a holiday notice','Edit prices and allergens, or mark items sold out','Your website and assistant update straight away']});
 if(own)out.push({i:'shield',h:'Settings',p:'Set up how your website works for customers.',l:['Turn online orders and table bookings on or off','Add PayNow and test it with your own bank app','Print QR codes for your counter and tables','Add your staff and change your password']});
 out.push({i:'chart',h:'Report',p:'See how customers use your assistant over 7, 30 or 90 days.',l:['What customers ask about most','Questions your assistant couldn’t answer, so you can add the answers']});
@@ -1021,7 +1027,7 @@ const n=D.info.menu.filter(m=>m.sold).length;$('soldN').textContent=n?'· '+n:''
 const qrLoad=async n=>{const r=await fetch('/api/owner/qr?tables='+n+Q,{credentials:'same-origin'});return r.ok?r.json():null};
 let qrDone=false;const qrSite=async()=>{if(qrDone)return;qrDone=true;const d=await qrLoad(0);if(!d)return;$('qrSite').innerHTML=d.site.svg;$('qrSiteUrl').textContent=d.site.url;$('qrCopy').onclick=async()=>{try{await navigator.clipboard.writeText(d.site.url);toast('Link copied')}catch(e){toast(d.site.url)}}};
 $('qrMake').onclick=async()=>{const n=Math.min(60,Math.max(1,+$('qrN').value||1));busy($('qrMake'),true);const d=await qrLoad(n);busy($('qrMake'),false);if(!d){toast('Could not make the codes');return}
-const g=$('qrGrid'),pa=$('qrPrintArea');g.textContent='';pa.textContent='';d.tables.forEach(t=>{const mk=()=>{const c=el('div',null,'qcard');const q=el('div',null,'qq');q.innerHTML=t.svg;c.append(el('b',D.cafe.name),q,el('span','Scan to order','muted small'),el('strong','Table '+t.n));return c};g.append(mk());pa.append(mk())});$('qrPrint').hidden=false};
+const g=$('qrGrid'),pa=$('qrPrintArea');g.textContent='';pa.textContent='';if(!D.setup.qr&&D.role==='owner'){post('/api/owner/progress',{step:'qr',cafe:CAFE||undefined});D.setup.qr=true;renderSetup()}d.tables.forEach(t=>{const mk=()=>{const c=el('div',null,'qcard');const q=el('div',null,'qq');q.innerHTML=t.svg;c.append(el('b',D.cafe.name),q,el('span','Scan to order','muted small'),el('strong','Table '+t.n));return c};g.append(mk());pa.append(mk())});$('qrPrint').hidden=false};
 $('qrPrint').onclick=()=>window.print();
 /* team */
 const showLink=(title,sub,d)=>{$('dLkt').textContent=title;$('lkSub').textContent=sub;$('lkQr').innerHTML=d.qr;$('lkUrl').value=d.link;$('dLk').showModal()};

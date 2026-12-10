@@ -90,7 +90,9 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
     return json({
       setup: {
         site: !!su.site_at,
-        info: !!(raw.overrides || su.info_at),
+        info: !!su.info_at,
+        orders: !!raw.settings,
+        qr: !!su.qr_at,
         allergens: su.allergens || null,
         test: !!su.test_at,
         live: cafe.status === "pilot" || cafe.status === "active",
@@ -284,13 +286,13 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
       if (me.role !== "admin") await db.prepare("UPDATE users SET tour_at = ? WHERE id = ?").bind(now(), me.id).run();
       return json({ ok: true });
     }
-    if (!["site", "allergens"].includes(step)) return fail("Unknown step.");
+    if (!["site", "allergens", "qr"].includes(step)) return fail("Unknown step.");
     if (step === "allergens" && me.role !== "owner") return fail("Only the café owner can confirm the allergen info.", 403);
     if (step === "allergens" && body.confirm !== true) return fail("Tick the box to confirm.");
     let info = {};
     try { info = JSON.parse(cafe.info || "{}"); } catch {}
     info.setup = info.setup || {};
-    if (step === "site") { if (info.setup.site_at) return json({ ok: true }); info.setup.site_at = now(); }
+    if (step === "site" || step === "qr") { if (info.setup[step + "_at"]) return json({ ok: true }); info.setup[step + "_at"] = now(); }
     if (step === "allergens") info.setup.allergens = { at: now(), by: me.name || me.email };
     await db.prepare("UPDATE cafes SET info = ? WHERE id = ?").bind(JSON.stringify(info), cafe.id).run();
     if (step === "allergens") await audit(db, me, "allergens_confirmed", me.email, cafe.id);
@@ -317,6 +319,8 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
     let info = {};
     try { info = JSON.parse(cafe.info || "{}"); } catch {}
     info.overrides = { hours, menu, closures: str(body.closures, 500), notice: str(body.notice, 200) };
+    info.setup = info.setup || {};
+    if (!info.setup.info_at) info.setup.info_at = now();
     await db.prepare("UPDATE cafes SET info = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify(info), now(), cafe.id).run();
     await audit(db, me, "info_updated", `${menu.length} menu items`, cafe.id);
     return json({ ok: true });
