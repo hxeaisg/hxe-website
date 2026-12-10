@@ -140,7 +140,10 @@ input::placeholder{color:var(--faint)}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;animation:rise .6s var(--ease) both}
 .stat:nth-child(2){animation-delay:.05s}.stat:nth-child(3){animation-delay:.1s}.stat:nth-child(4){animation-delay:.15s}
 .stat .k{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13.5px}
-.stat b{display:block;font-size:34px;font-weight:650;letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums}
+.stat{display:flex;flex-direction:column}.stat b.n{display:flex;align-items:baseline;font-size:40px;line-height:1;font-weight:600;letter-spacing:-.035em;margin-top:14px;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:'tnum','lnum';white-space:nowrap}
+.stat b.n.z{color:color-mix(in srgb,var(--ink) 28%,transparent)}
+.stat b .cur{font-size:.5em;font-weight:600;margin-right:.06em;align-self:flex-start;margin-top:.14em;letter-spacing:0}.stat b .cents{font-size:.5em;font-weight:600;color:var(--mut);margin-left:1px;letter-spacing:0}
+.stat .sub{margin-top:8px;font-size:13px;color:var(--mut);line-height:1.3}
 .head2{display:flex;align-items:center;justify-content:space-between;margin:40px 0 14px}
 .head2 h2{font-size:22px}
 .cafes{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -312,7 +315,7 @@ dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
 .tbtns .btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pausebar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:12px 14px;border-radius:16px;background:#fff4d6;color:#5c4200}.pausebar[hidden],.pausechips[hidden]{display:none}.pausebar .btn{width:auto;margin:0;white-space:nowrap}
 #tmAdd,#pwSave,#oSave,#bSave{white-space:nowrap;flex:none}
-#kTd small{display:block;margin-top:2px}
+
 .pausechips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .soldq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}.soldq[hidden]{display:none}.soldq summary{cursor:pointer;font-weight:600;font-size:14.5px}.soldq summary::before,.soldq[open] summary::before{content:none}.soldq p{margin:8px 0}
 .chips2{display:flex;flex-wrap:wrap;gap:6px}
@@ -347,7 +350,7 @@ dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
 .ecard select{height:46px;border:1px solid var(--line);border-radius:14px;padding:0 12px;font:inherit;background:#fff;max-width:260px}
 .ecard .ehd .btn{width:auto;margin:0}
 .savebar.on{display:flex;animation:rise .35s var(--ease)}
-.stat b small{font-size:14px;font-weight:600;color:var(--mut);margin-left:6px;letter-spacing:0}
+
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two2 input{width:100%}
 .err2{color:#b42a18;font-size:13.5px}
 /* owner dashboard sections */
@@ -709,10 +712,10 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <section class="getready" id="setup" hidden aria-labelledby="setupH"><div class="sh"><div><h2 id="setupH">Get your café ready</h2><p class="muted small">Finish these and hXe switches your website on for customers.</p></div><b class="pct" id="pctN"></b></div>
 <div class="pbar" role="progressbar" aria-labelledby="setupH" aria-valuemin="0" aria-valuemax="7" id="pbarW"><i id="pbar"></i></div><ol class="chk" id="steps"></ol></section>
 <div class="stats" id="qstats">
-<div class="stat"><span class="k">${icon("inbox", 16)} Needs your reply</span><b id="kIn">–</b></div>
-<div class="stat"><span class="k">${icon("cal", 16)} Bookings waiting</span><b id="kBk">–</b></div>
-<div class="stat"><span class="k">${icon("bag", 16)} New orders</span><b id="kOr">–</b></div>
-<div class="stat"><span class="k">${icon("chart", 16)} Sales today</span><b id="kTd">–</b></div></div>
+<div class="stat"><span class="k">${icon("inbox", 16)} Needs your reply</span><b id="kIn" class="n">–</b><span class="sub" id="kInS">&nbsp;</span></div>
+<div class="stat"><span class="k">${icon("cal", 16)} Bookings waiting</span><b id="kBk" class="n">–</b><span class="sub" id="kBkS">&nbsp;</span></div>
+<div class="stat"><span class="k">${icon("bag", 16)} New orders</span><b id="kOr" class="n">–</b><span class="sub" id="kOrS">&nbsp;</span></div>
+<div class="stat"><span class="k">${icon("chart", 16)} Sales today</span><b id="kTd" class="n">–</b><span class="sub" id="kTdS">&nbsp;</span></div></div>
 <nav class="tabs2" role="tablist" aria-label="Dashboard sections">
 <button role="tab" data-t="orders" aria-selected="false">Orders <span class="bdg" id="bOr" hidden></span></button>
 <button role="tab" data-t="inbox" aria-selected="true">Inbox <span class="bdg" id="bIn" hidden></span></button>
@@ -866,8 +869,10 @@ R.perDay.forEach(x=>{const col=el('div',null,'col');const f=el('i');f.style.heig
 const ms=$('rMiss');ms.textContent='';if(!R.unanswered.length)ms.append(el('p','Nothing missed. Your assistant answered everything.','muted small'));
 R.unanswered.forEach(x=>{const r=el('div',null,'mq');r.append(el('span',x.content),el('span',ago(x.created_at),'muted small'));ms.append(r)})};
 document.querySelectorAll('[name=per]').forEach(r=>r.onchange=()=>{days=+r.value;load(false)});
-const counts=()=>{const nOr=D.orders.filter(o=>o.status==='new').length;$('kOr').textContent=nOr;$('bOr').textContent=nOr;$('bOr').hidden=!nOr;$('kTd').textContent='$'+D.today.sales.toFixed(2).replace(/[.]00$/,'');if(D.today.orders)$('kTd').append(el('small',D.today.orders+(D.today.orders===1?' order':' orders')));
-const nIn=D.inbox.length,nBk=D.bookings.filter(b=>b.status==='new').length;$('kIn').textContent=nIn;$('kBk').textContent=nBk;$('bIn').textContent=nIn;$('bIn').hidden=!nIn;$('bBk').textContent=nBk;$('bBk').hidden=!nBk};
+const sub=(k,t)=>{$(k+'S').textContent=t};
+const setMoney=(e,v)=>{const p=(Math.round(v*100)/100).toFixed(2).split('.');e.textContent='';e.append(el('span','$','cur'),document.createTextNode(Number(p[0]).toLocaleString('en-SG')),el('span','.'+p[1],'cents'))};
+const counts=()=>{const nOr=D.orders.filter(o=>o.status==='new').length;$('kOr').textContent=nOr;$('bOr').textContent=nOr;$('bOr').hidden=!nOr;setMoney($('kTd'),D.today.sales);sub('kTd',D.today.orders?D.today.orders+(D.today.orders===1?' order today':' orders today'):'No orders yet');$('kTd').classList.toggle('z',!D.today.orders);sub('kOr',nOr?'To accept':'None waiting');$('kOr').classList.toggle('z',!nOr);
+const nIn=D.inbox.length,nBk=D.bookings.filter(b=>b.status==='new').length;$('kIn').textContent=nIn;$('kBk').textContent=nBk;sub('kIn',nIn?'To answer':'All caught up');sub('kBk',nBk?'To confirm':'None waiting');$('kIn').classList.toggle('z',!nIn);$('kBk').classList.toggle('z',!nBk);$('bIn').textContent=nIn;$('bIn').hidden=!nIn;$('bBk').textContent=nBk;$('bBk').hidden=!nBk};
 const load=async(all=true)=>{const r=await fetch('/api/owner/data?days='+days+Q,{credentials:'same-origin'});if(r.status===401){location.href='/login';return}
 if(!r.ok){toast('Could not load your dashboard');return}D=await r.json();const c=D.cafe;
 $('cn').textContent=c.name;const S={setup:'Being set up',pilot:'Free pilot',active:'Live',paused:'Paused'},P={starter:'Starter',growth:'Growth',pro:'Pro',custom:'Custom'};
