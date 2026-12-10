@@ -147,6 +147,7 @@ input::placeholder{color:var(--faint)}
 .cafe:hover{box-shadow:0 18px 40px -26px rgba(0,0,0,.35)}
 .cafe{padding:14px 18px;gap:0}
 .crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:16px;align-items:center}
+.crow .pill{white-space:nowrap;align-self:center;height:auto}
 .crow .sub2{color:var(--mut);font-size:13px;margin-top:2px}
 .team{border-top:1px solid var(--line);margin-top:12px}
 .team summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding-top:4px;font-size:13.5px;font-weight:600}
@@ -262,11 +263,11 @@ dialog.wide{width:min(980px,calc(100vw - 32px))}
 .kstats{display:flex;flex-wrap:wrap;gap:6px}.kstats span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft)}
 .klist{display:grid;gap:8px;max-height:56vh;overflow:auto}
 .kchat{border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:#fff}
-.kchat summary{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kchat summary b{font-weight:600}
+.kchat summary{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kchat summary>span:first-of-type{flex:1;text-align:left}.kchat summary b{font-weight:600}
 .kchat .ho{font-size:11.5px;font-weight:600;color:#9a5b00;background:#fff4d6;padding:2px 8px;border-radius:999px;white-space:nowrap}
 @media(max-width:760px){.kgrid{grid-template-columns:1fr}}
-.setup{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 22px 14px;animation:rise .5s var(--ease)}
-.setup .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.setup h2{font-size:19px}
+.getready{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 22px 14px;animation:rise .5s var(--ease)}
+.getready .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.getready h2{font-size:19px}
 .pct{font-size:14px;font-weight:600;white-space:nowrap}
 .pbar{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin:14px 0 8px}
 .pbar i{display:block;height:100%;width:0;background:var(--ink);border-radius:10px;transition:width .9s cubic-bezier(.2,.9,.3,1)}
@@ -304,7 +305,7 @@ dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
 .ach.on{background:var(--ink);color:#fff;border-color:var(--ink);height:24px;font-size:11.5px;cursor:default}
 .ach.none{background:#fff4d6;color:#7a5200;border-color:#f0dba0;height:24px;font-size:11.5px;cursor:default}
 .cfm{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}.cfm input{width:20px;height:20px;accent-color:#0a0a0a;flex:none;margin-top:1px}
-@media(max-width:600px){.setup .sh{flex-wrap:wrap}.hello .acts .pill{flex-basis:100%;background:none;border:0;padding:0}.hello .acts .btn{flex:1 1 40%}.stp{grid-template-columns:30px minmax(0,1fr)}.stp .btn{grid-column:2;justify-self:start}.tplan{grid-template-columns:1fr}.tvis{height:120px}}
+@media(max-width:600px){.getready .sh{flex-wrap:wrap}.hello .acts .pill{flex-basis:100%;background:none;border:0;padding:0}.hello .acts .btn{flex:1 1 40%}.stp{grid-template-columns:30px minmax(0,1fr)}.stp .btn{grid-column:2;justify-self:start}.tplan{grid-template-columns:1fr}.tvis{height:120px}}
 /* owner dashboard sections */
 .support{background:#fff4d6;color:#5c4200;text-align:center;font-size:14px;padding:10px 16px}.support a{font-weight:600}
 .tabs2{position:sticky;top:63px;z-index:15;display:flex;gap:4px;margin:30px 0 0;padding:5px;background:var(--soft);border-radius:16px;overflow-x:auto;scrollbar-width:none}
@@ -350,7 +351,7 @@ details summary{cursor:pointer;font-size:13.5px;color:var(--mut);list-style:none
 .col i{align-self:end;width:70%;max-width:34px;background:var(--ink);border-radius:6px 6px 2px 2px}.col b{font-size:11.5px;color:var(--ink)}
 .miss{display:grid;gap:8px}.mq{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--soft);border-radius:12px;font-size:14px}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr}}
-@media(max-width:600px){.hr{grid-template-columns:1fr 1fr auto 1fr;row-gap:4px}.hr .dn{grid-column:1/-1;font-weight:600;font-size:14px}.hr .cl{grid-column:1/-1}.mrow{grid-template-columns:1fr 90px 38px}.savebar{border-radius:20px}.tabs2{top:62px}}
+@media(max-width:600px){.hr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);row-gap:4px}.hr .dn{grid-column:1/-1;font-weight:600;font-size:14px}.hr .cl{grid-column:1/-1}.mrow{grid-template-columns:1fr 90px 38px}.savebar{border-radius:20px}.tabs2{top:62px}}
 @media(max-width:600px){
  .who>span:first-child{display:none}
  .cafes{grid-template-columns:1fr}
@@ -658,7 +659,7 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="acts"><span class="pill" id="st">Loading</span><a class="btn ghost sm" id="site" href="#" target="_blank" rel="noopener" hidden>${icon("store", 16)}<span class="lbl">My website</span></a><button type="button" class="btn ghost sm" id="tourBtn">${icon("spark", 16)}<span class="lbl">Tour</span></button></div></div>
 <section class="hero" id="hero" hidden><span class="glow"></span><h2 id="hh"></h2><p id="hp"></p>
 <div class="track" aria-label="Progress"><div id="t1">Setting up</div><div id="t2">Free pilot</div><div id="t3">Live</div></div></section>
-<section class="setup" id="setup" hidden aria-labelledby="setupH"><div class="sh"><div><h2 id="setupH">Get your café ready</h2><p class="muted small">Finish these and hXe switches your website on for customers.</p></div><b class="pct" id="pctN"></b></div>
+<section class="getready" id="setup" hidden aria-labelledby="setupH"><div class="sh"><div><h2 id="setupH">Get your café ready</h2><p class="muted small">Finish these and hXe switches your website on for customers.</p></div><b class="pct" id="pctN"></b></div>
 <div class="pbar" role="progressbar" aria-labelledby="setupH" aria-valuemin="0" aria-valuemax="7" id="pbarW"><i id="pbar"></i></div><ol class="chk" id="steps"></ol></section>
 <div class="stats" id="qstats">
 <div class="stat"><span class="k">${icon("inbox", 16)} Needs your reply</span><b id="kIn">–</b></div>
