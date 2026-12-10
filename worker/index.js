@@ -7,6 +7,7 @@ import {
 import { loginPage, messagePage, invitePage, adminPage, dashboardPage, securityHeaders, qrSvg } from "./ui.js";
 import { buildProfile, cafeSystemPrompt, cafeTool, cafePage, embedJs } from "./cafe.js";
 import { ownerApi } from "./owner.js";
+import { customerApi } from "./orders.js";
 
 //   POST /api/chat  -> the sample café's assistant (homepage demo and cafe.html)
 //   POST /api/hxe   -> the "Ask hXe" assistant, used when its built-in answers don't cover a question
@@ -570,7 +571,7 @@ async function accounts(req, env, path) {
   return fail("Not found.", 404);
 }
 
-const ACCOUNT_PATHS = /^\/(login|invite|admin|dashboard|auth\/(login|invite|logout)|api\/(me|onboard|owner\/[a-z]+|admin\/[a-z]+(\/[a-z]+)?))$/;
+const ACCOUNT_PATHS = /^\/(login|invite|admin|dashboard|auth\/(login|invite|logout)|api\/(me|onboard|owner\/[a-z-]+|admin\/[a-z]+(\/[a-z]+)?))$/;
 
 export default {
   async fetch(req, env) {
@@ -582,6 +583,10 @@ export default {
       try { return await cafeSite(req, env, cm[1]); } catch (e) { console.error("cafe page", String(e && e.stack || e)); return json({ error: true }, 500); }
     }
     if (pathname === "/embed.js") return new Response(embedJs(new URL(req.url).origin), { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" } });
+    if (/^\/api\/(order|book|track(\/(paid|cancel))?)$/.test(pathname)) {
+      if (!env.DB) return json({ error: "not_configured" }, 503);
+      try { return await customerApi(req, env, pathname, visibleCafe); } catch (e) { console.error("customer api", pathname, String(e && e.stack || e)); return json({ error: true, message: "Something went wrong on our side. Please try again." }, 500); }
+    }
     if (ACCOUNT_PATHS.test(pathname)) {
       if (!env.DB) return json({ error: "not_configured" }, 503);
       try {

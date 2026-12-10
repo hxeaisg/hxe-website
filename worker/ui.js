@@ -16,6 +16,7 @@ export const qrSvg = (text) => {
 
 // ---------- icons (24px line icons) ----------
 const I = {
+  bag: '<path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
   inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
   cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
@@ -306,6 +307,30 @@ dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
 .ach.none{background:#fff4d6;color:#7a5200;border-color:#f0dba0;height:24px;font-size:11.5px;cursor:default}
 .cfm{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}.cfm input{width:20px;height:20px;accent-color:#0a0a0a;flex:none;margin-top:1px}
 @media(max-width:600px){.getready .sh{flex-wrap:wrap}.hello .acts .pill{flex-basis:100%;background:none;border:0;padding:0}.hello .acts .btn{flex:1 1 40%}.stp{grid-template-columns:30px minmax(0,1fr)}.stp .btn{grid-column:2;justify-self:start}.tplan{grid-template-columns:1fr}.tvis{height:120px}}
+.oc .ocode{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-right:10px}.owhen{font-weight:600;font-size:15px}
+.icard.oc.new{border-left:4px solid #d99a1e}.oc .irow .pill{flex:none}.icard.oc.ready{border-left:4px solid #1f9d55}
+.oitems{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:15px}.oitems em{color:var(--mut);font-style:normal}
+.onote{background:#fff4d6;border-radius:10px;padding:8px 10px;font-size:14px;margin:0}
+.ofoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.ofoot b{font-size:18px}
+.rdy{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ch2{height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .2s}
+.ch2:hover{border-color:var(--ink)}.ch2.def{background:var(--ink);color:#fff;border-color:var(--ink)}
+.olddone{margin-top:16px}.olddone summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mut);margin-bottom:10px}.olddone[hidden]{display:none}
+.ohd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#1f7a45;white-space:nowrap;margin-top:2px}.live i{width:8px;height:8px;border-radius:50%;background:#1f9d55;animation:lv 1.6s infinite}@keyframes lv{50%{opacity:.3}}
+.sw{position:relative;width:52px;height:30px;flex:none}.sw input{position:absolute;inset:0;opacity:0;width:100%!important;height:100%!important;margin:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .2s}.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.sw input:checked+i{background:var(--ink)}.sw input:checked+i::after{transform:translateX(22px)}.sw input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+.omore{display:grid;gap:10px}.omore[hidden],.pnbox[hidden]{display:none}
+.ck2{display:flex;gap:10px;align-items:center;font-size:14.5px;cursor:pointer}.ecard .ck2 input{width:20px;height:20px;accent-color:#0a0a0a;flex:none}
+.pnbox{display:grid;gap:8px;padding:14px;border-radius:16px;background:var(--soft)}.pnbox .vseg{justify-self:start}.pnbox .btn{justify-self:start;width:auto;margin:4px 0 0}
+.pnq{width:200px;height:200px;background:#fff;border-radius:14px;padding:6px}.pnq svg{width:100%;height:100%;display:block}
+.ecard select{height:46px;border:1px solid var(--line);border-radius:14px;padding:0 12px;font:inherit;background:#fff;max-width:260px}
+.ecard .ehd .btn{width:auto;margin:0}
+.savebar.on{display:flex;animation:rise .35s var(--ease)}
+.stat b small{font-size:14px;font-weight:600;color:var(--mut);margin-left:6px;letter-spacing:0}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two2 input{width:100%}
+.err2{color:#b42a18;font-size:13.5px}
 /* owner dashboard sections */
 .support{background:#fff4d6;color:#5c4200;text-align:center;font-size:14px;padding:10px 16px}.support a{font-weight:600}
 .tabs2{position:sticky;top:63px;z-index:15;display:flex;gap:4px;margin:30px 0 0;padding:5px;background:var(--soft);border-radius:16px;overflow-x:auto;scrollbar-width:none}
@@ -340,7 +365,7 @@ details summary{cursor:pointer;font-size:13.5px;color:var(--mut);list-style:none
 .mrow{display:grid;grid-template-columns:1fr 110px 38px;gap:8px}.mi input{height:42px;background:#fff}
 .algs{display:flex;flex-wrap:wrap;gap:6px}
 .ach{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;cursor:pointer}.ach[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.savebar{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:0 18px 40px -26px rgba(0,0,0,.4)}
+.savebar{position:sticky;bottom:12px;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:0 18px 40px -26px rgba(0,0,0,.4)}
 .savebar .btn{width:auto;margin:0}
 .per{max-width:340px}.per label{display:flex}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
@@ -646,7 +671,7 @@ $('cp1').onclick=async()=>{try{await navigator.clipboard.writeText($('lnk').valu
 load();`,
   });
 
-const TOUR_ICONS = JSON.stringify(Object.fromEntries(["store", "spark", "inbox", "cal", "edit", "chart", "shield", "eye"].map((k) => [k, icon(k, 34)]))).replace(/</g, "\\u003c");
+const TOUR_ICONS = JSON.stringify(Object.fromEntries(["store", "spark", "inbox", "cal", "edit", "chart", "shield", "eye", "bag"].map((k) => [k, icon(k, 34)]))).replace(/</g, "\\u003c");
 
 export const dashboardPage = (nonce, user, supportCafe = null) =>
   page({
@@ -664,18 +689,35 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="stats" id="qstats">
 <div class="stat"><span class="k">${icon("inbox", 16)} Needs your reply</span><b id="kIn">–</b></div>
 <div class="stat"><span class="k">${icon("cal", 16)} Bookings waiting</span><b id="kBk">–</b></div>
-<div class="stat"><span class="k">${icon("mail", 16)} Questions this week</span><b id="kQ">–</b></div>
-<div class="stat"><span class="k">${icon("users", 16)} Chats this week</span><b id="kC">–</b></div></div>
+<div class="stat"><span class="k">${icon("bag", 16)} New orders</span><b id="kOr">–</b></div>
+<div class="stat"><span class="k">${icon("chart", 16)} Sales today</span><b id="kTd">–</b></div></div>
 <nav class="tabs2" role="tablist" aria-label="Dashboard sections">
+<button role="tab" data-t="orders" aria-selected="false">Orders <span class="bdg" id="bOr" hidden></span></button>
 <button role="tab" data-t="inbox" aria-selected="true">Inbox <span class="bdg" id="bIn" hidden></span></button>
 <button role="tab" data-t="bookings" aria-selected="false">Bookings <span class="bdg" id="bBk" hidden></span></button>
 <button role="tab" data-t="info" aria-selected="false" id="tabInfo">Your info</button>
 <button role="tab" data-t="report" aria-selected="false">Report</button></nav>
 
+<section class="tp" id="p-orders" role="tabpanel" hidden><div class="ohd"><p class="muted small intro" id="orIntro"></p><span class="live" title="This page checks for new orders every 20 seconds"><i></i>Live</span></div><div id="orders" class="list"></div>
+<details class="olddone" id="orDoneW" hidden><summary>Finished today (<span id="orDoneN">0</span>)</summary><div id="ordersDone" class="list"></div></details></section>
 <section class="tp" id="p-inbox" role="tabpanel"><p class="muted small intro">Questions your assistant couldn't answer, handed over to you. Reply to the customer if they left a contact, then tick it off.</p><div id="inbox" class="list"></div></section>
-<section class="tp" id="p-bookings" role="tabpanel" hidden><p class="muted small intro" id="bkIntro">Booking requests from your website chat. Confirm, then message the customer on WhatsApp.</p><div id="bookings" class="list"></div></section>
+<section class="tp" id="p-bookings" role="tabpanel" hidden><p class="muted small intro" id="bkIntro">Booking requests from your website. Confirm, then message the customer on WhatsApp.</p><div id="bookings" class="list"></div></section>
 <section class="tp" id="p-info" role="tabpanel" hidden>
 <p class="muted small intro">Changes show on your website and in your assistant's answers straight away.</p>
+<div class="ecard" id="setOrders"><div class="ehd"><h3>Online orders</h3><label class="sw" title="Online orders on or off"><input type="checkbox" id="oOn" aria-label="Take orders online"><i></i></label></div>
+<p class="muted small">Customers order from your website for pickup or to their table, and pay at the counter or by PayNow. New orders appear in the Orders tab.</p>
+<div id="oMore" class="omore"><span class="lbl2">Order types</span><label class="ck2"><input type="checkbox" id="oPick"> Pickup</label><label class="ck2"><input type="checkbox" id="oDine"> At the table (customers type their table number)</label>
+<label class="lbl2" for="oPrep">Usual time to get an order ready</label><select id="oPrep"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select>
+<span class="lbl2">How customers pay</span><label class="ck2"><input type="checkbox" id="oCounter"> At the counter</label><label class="ck2"><input type="checkbox" id="oPn"> PayNow, when they order</label>
+<div id="pnBox" class="pnbox"><div class="vseg" id="pnSeg" role="group" aria-label="PayNow type"><button type="button" data-v="mobile">Mobile number</button><button type="button" data-v="uen">Business UEN</button></div>
+<label class="lbl2" for="oPnId" id="pnLbl">Mobile number registered for PayNow</label><input id="oPnId" maxlength="14" autocomplete="off">
+<label class="lbl2" for="oPnName">Name customers see when they pay</label><input id="oPnName" maxlength="25" placeholder="As your bank shows it">
+<button type="button" class="btn ghost sm" id="pnTestBtn"><span class="lbl">Test this PayNow code</span></button><div id="pnTest"></div></div></div>
+<div class="ehd"><span class="muted small"></span><button type="button" class="btn sm" id="oSave"><span class="spin"></span><span class="lbl">Save</span></button></div></div>
+<div class="ecard" id="setBook"><div class="ehd"><h3>Table bookings</h3><label class="sw" title="Bookings on or off"><input type="checkbox" id="bOn" aria-label="Take bookings online"><i></i></label></div>
+<p class="muted small">Customers pick a day and time on your website. You confirm each request in the Bookings tab.</p>
+<div id="bMore" class="omore"><div class="two2"><div><label class="lbl2" for="bMax">Biggest group online</label><input type="number" id="bMax" min="1" max="30"></div><div><label class="lbl2" for="bDays">How far ahead</label><select id="bDays"><option value="7">1 week</option><option value="14">2 weeks</option><option value="30">1 month</option><option value="60">2 months</option></select></div></div></div>
+<div class="ehd"><span class="muted small"></span><button type="button" class="btn sm" id="bSave"><span class="spin"></span><span class="lbl">Save</span></button></div></div>
 <div class="ecard"><h3>Notice at the top of your website</h3><p class="muted small">For example: "Closed 24 to 26 Dec. Merry Christmas!" Leave empty for none.</p><input id="iNotice" maxlength="200" placeholder="No notice"></div>
 <div class="ecard"><h3>Opening hours</h3><div id="iHours" class="hrs"></div>
 <label class="lbl2" for="iClose">Planned closures or changes</label><textarea id="iClose" maxlength="500" rows="2" placeholder="e.g. Closed on public holidays"></textarea></div>
@@ -687,7 +729,8 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="seg per" role="radiogroup" aria-label="Period"><input type="radio" name="per" id="per7" value="7" checked><label for="per7">7 days</label><input type="radio" name="per" id="per30" value="30"><label for="per30">30 days</label><input type="radio" name="per" id="per90" value="90"><label for="per90">90 days</label></div>
 <div class="stats" style="margin-top:16px">
 <div class="stat"><span class="k">Chats</span><b id="rC">–</b></div><div class="stat"><span class="k">Questions</span><b id="rQ">–</b></div>
-<div class="stat"><span class="k">Handed to you</span><b id="rH">–</b></div><div class="stat"><span class="k">Booking requests</span><b id="rB">–</b></div></div>
+<div class="stat"><span class="k">Handed to you</span><b id="rH">–</b></div><div class="stat"><span class="k">Booking requests</span><b id="rB">–</b></div>
+<div class="stat"><span class="k">Online orders</span><b id="rO">–</b></div><div class="stat"><span class="k">Online sales</span><b id="rS">–</b></div></div>
 <div class="rgrid"><div class="ecard"><h3>What customers asked about</h3><div id="rTopics" class="bars"></div></div>
 <div class="ecard"><h3>Questions per day</h3><div id="rDays" class="cols"></div></div></div>
 <div class="ecard"><h3>Questions your assistant couldn't answer</h3><p class="muted small">This is missed demand: things customers wanted that aren't in your info yet. Add the answers under Your info.</p><div id="rMiss" class="miss"></div></div>
@@ -740,7 +783,7 @@ const link=(b.status==='confirmed'||b.status==='declined')?wa(b,msg):null;if(lin
 c.append(row);box.append(c)})};
 /* your info */
 const hoursOf=v=>{const m=String(v||'').match(/(\\d{1,2}):(\\d{2})\\s*to\\s*(\\d{1,2}):(\\d{2})/);return m?{open:m[1].padStart(2,'0')+':'+m[2],close:m[3].padStart(2,'0')+':'+m[4]}:null};
-const markDirty=()=>{dirty=true;$('saveMsg').textContent='Unsaved changes'};
+const markDirty=()=>{dirty=true;$('saveMsg').textContent='Unsaved changes';document.querySelector('.savebar').classList.add('on')};
 const renderInfo=()=>{$('iNotice').value=D.info.notice||'';$('iClose').value=D.info.closures||'';
 const h=$('iHours');h.textContent='';D.info.days.forEach(d=>{const v=D.info.hours[d],t=hoursOf(v),closed=!t&&/closed/i.test(v||'');const r=el('div',null,'hr');r.dataset.d=d;
 const lab=el('span',d,'dn');const o=el('input');o.type='time';o.value=t?t.open:'';const c=el('input');c.type='time';c.value=t?t.close:'';
@@ -760,10 +803,10 @@ $('iNotice').oninput=markDirty;$('iClose').oninput=markDirty;
 $('saveInfo').onclick=async()=>{const hours={};document.querySelectorAll('.hr').forEach(r=>{const [o,c]=r.querySelectorAll('input[type=time]');const cb=r.querySelector('input[type=checkbox]');if(cb.checked)hours[r.dataset.d]={closed:true};else if(o.value&&c.value)hours[r.dataset.d]={open:o.value,close:c.value}});
 const menu=[...document.querySelectorAll('.mi')].map(w=>({n:w.querySelector('.mn').value.trim(),p:w.querySelector('.mp').value.trim().replace('$',''),d:w.querySelectorAll('input')[2].value.trim(),a:[...w.querySelectorAll('.ach[aria-pressed=true]')].map(b=>b.dataset.a),sold:w.querySelector('.sold input').checked})).filter(m=>m.n);
 busy($('saveInfo'),true);const r=await post('/api/owner/info',{cafe:CAFE||undefined,hours,menu,closures:$('iClose').value,notice:$('iNotice').value});busy($('saveInfo'),false);
-if(r.ok){dirty=false;$('saveMsg').textContent='Saved. Your website and assistant are updated.';toast('Saved');load(false)}else toast(r.d.message||'Could not save')};
+if(r.ok){dirty=false;$('saveMsg').textContent='Saved. Your website and assistant are updated.';toast('Saved');load(false);setTimeout(()=>{if(!dirty)document.querySelector('.savebar').classList.remove('on')},2500)}else toast(r.d.message||'Could not save')};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 /* report */
-const renderReport=()=>{const R=D.report;$('rC').textContent=R.chats;$('rQ').textContent=R.questions;$('rH').textContent=R.handoffs;$('rB').textContent=R.bookings.total;
+const renderReport=()=>{const R=D.report;$('rO').textContent=R.orders.total;$('rS').textContent='$'+R.orders.sales.toFixed(2).replace(/[.]00$/,'');$('rC').textContent=R.chats;$('rQ').textContent=R.questions;$('rH').textContent=R.handoffs;$('rB').textContent=R.bookings.total;
 const t=$('rTopics');t.textContent='';const max=Math.max(1,...R.topics.map(x=>x.n));if(!R.topics.length)t.append(el('p','No questions yet in this period.','muted small'));
 R.topics.forEach(x=>{const r=el('div',null,'rbar');const lab=el('span',x.topic);const tr=el('span',null,'tr');const f=el('i');f.style.width=(x.n/max*100)+'%';tr.append(f);r.append(lab,tr,el('b',String(x.n)));t.append(r)});
 const c=$('rDays');c.textContent='';const dm=Math.max(1,...R.perDay.map(x=>x.n));if(!R.perDay.length)c.append(el('p','No questions yet in this period.','muted small'));
@@ -771,7 +814,8 @@ R.perDay.forEach(x=>{const col=el('div',null,'col');const f=el('i');f.style.heig
 const ms=$('rMiss');ms.textContent='';if(!R.unanswered.length)ms.append(el('p','Nothing missed. Your assistant answered everything.','muted small'));
 R.unanswered.forEach(x=>{const r=el('div',null,'mq');r.append(el('span',x.content),el('span',ago(x.created_at),'muted small'));ms.append(r)})};
 document.querySelectorAll('[name=per]').forEach(r=>r.onchange=()=>{days=+r.value;load(false)});
-const counts=()=>{const nIn=D.inbox.length,nBk=D.bookings.filter(b=>b.status==='new').length;$('kIn').textContent=nIn;$('kBk').textContent=nBk;$('bIn').textContent=nIn;$('bIn').hidden=!nIn;$('bBk').textContent=nBk;$('bBk').hidden=!nBk};
+const counts=()=>{const nOr=D.orders.filter(o=>o.status==='new').length;$('kOr').textContent=nOr;$('bOr').textContent=nOr;$('bOr').hidden=!nOr;$('kTd').textContent='$'+D.today.sales.toFixed(2).replace(/[.]00$/,'');if(D.today.orders)$('kTd').append(el('small',D.today.orders+(D.today.orders===1?' order':' orders')));
+const nIn=D.inbox.length,nBk=D.bookings.filter(b=>b.status==='new').length;$('kIn').textContent=nIn;$('kBk').textContent=nBk;$('bIn').textContent=nIn;$('bIn').hidden=!nIn;$('bBk').textContent=nBk;$('bBk').hidden=!nBk};
 const load=async(all=true)=>{const r=await fetch('/api/owner/data?days='+days+Q,{credentials:'same-origin'});if(r.status===401){location.href='/login';return}
 if(!r.ok){toast('Could not load your dashboard');return}D=await r.json();const c=D.cafe;
 $('cn').textContent=c.name;const S={setup:'Being set up',pilot:'Free pilot',active:'Live',paused:'Paused'},P={starter:'Starter',growth:'Growth',pro:'Pro',custom:'Custom'};
@@ -779,9 +823,10 @@ $('st').textContent=(S[c.status]||c.status)+' · '+(P[c.plan]||c.plan);$('st').c
 const step={setup:1,pilot:2,active:3,paused:2}[c.status]||1;['t1','t2','t3'].forEach((id,i)=>$(id).classList.toggle('on',i<step));
 const H={setup:["We're setting up your assistant","Check your website and info below. We'll switch it on for customers when you're happy."],paused:["Your assistant is paused","Message hXe when you'd like to turn it back on."]}[c.status];
 $('hero').hidden=!H;if(H){$('hh').textContent=H[0];$('hp').textContent=H[1]}
-if(days===7){$('kQ').textContent=D.report.questions;$('kC').textContent=D.report.chats}
+
 renderSetup();if(!D.setup.tour&&D.role!=='admin'&&!tourAuto){tourAuto=true;setTimeout(openTour,600)}
-counts();renderInbox();renderBookings();renderReport();if(all||!dirty)renderInfo();if(!D.canEdit){$('tabInfo').hidden=true}};
+counts();renderOrders();renderInbox();renderBookings();renderReport();if(all||!dirty)renderInfo();if(all)renderSettings();if(!D.canEdit){$('tabInfo').hidden=true}
+if(all&&!firstShown){firstShown=true;if(!hadHash&&(D.settings.orders.on||D.orders.length))show('orders')}};
 const IC=${TOUR_ICONS};
 document.querySelectorAll('dialog').forEach(d=>{const shut=d.close.bind(d);d.close=()=>{if(!d.open||d.classList.contains('out'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){shut();return}d.classList.add('out');setTimeout(()=>{d.classList.remove('out');shut()},190)};d.addEventListener('cancel',e=>{e.preventDefault();d.close()});d.addEventListener('click',e=>{if(e.target===d)d.close()})});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -834,7 +879,7 @@ const SOON={starter:S1,growth:S2,pro:S2.concat(['Sales reports from your POS','M
 const slides=()=>{const own=D.role!=='staff',c=D.cafe.name,first=(document.getElementById('hi').textContent.split(', ')[1]||'');const out=[
 {i:'store',h:'Welcome to hXe'+(first?', '+first:''),p:'This is where you run '+c+'’s website and AI assistant. Here’s a quick tour. It takes about a minute.'},
 {i:'spark',h:'Your AI assistant',p:'It answers customers on your website any time of day, using only '+c+'’s own info.',l:['Answers questions on hours, menu, halal, parking and more','Reminds customers to check allergens with your staff','Takes booking requests for you to confirm','Passes anything it can’t answer to your Inbox']},
-{i:'inbox',h:'Inbox',p:'Questions your assistant couldn’t answer land here, with the chat so you can see what was asked.',l:['Reply to the customer if they left a contact','Tap Mark done to clear it']},
+...(D.settings.orders.on?[{i:'bag',h:'Orders',p:'Customers order on your website. New orders pop up in the Orders tab with a sound.',l:['Accept and pick when it’ll be ready','Mark it ready, then collected','PayNow orders show if the customer says they’ve paid: check your bank, then tap Mark paid']}]:[]),{i:'inbox',h:'Inbox',p:'Questions your assistant couldn’t answer land here, with the chat so you can see what was asked.',l:['Reply to the customer if they left a contact','Tap Mark done to clear it']},
 {i:'cal',h:'Bookings',p:'Booking requests from your website chat. Nothing is confirmed until you say so.',l:['Confirm or decline each request','Tap Message on WhatsApp: the message is already written','After the visit, mark Came or No-show']}];
 if(own)out.push({i:'edit',h:'Your info',p:'Keep your website and assistant up to date yourself.',l:['Change opening hours or add a holiday notice','Edit prices and allergens, or mark items sold out','Your website and assistant update straight away']});
 out.push({i:'chart',h:'Report',p:'See how customers use your assistant over 7, 30 or 90 days.',l:['What customers ask about most','Questions your assistant couldn’t answer, so you can add the answers']});
@@ -854,6 +899,54 @@ $('tNext').onclick=()=>{if(ti<TS.length-1){ti++;drawT()}else{dW.close();if(D.rol
 $('tBack').onclick=()=>{if(ti>0){ti--;drawT()}};
 dW.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('tNext').click();if(e.key==='ArrowLeft')$('tBack').click()});
 dW.addEventListener('close',()=>{if(D&&!D.setup.tour){D.setup.tour=true;renderSetup();prog('tour')}});
-const start=(location.hash||'#inbox').slice(1);show(['inbox','bookings','info','report'].includes(start)?start:'inbox');
+/* orders */
+let firstShown=false;
+const OS={new:'New',accepted:'Preparing',ready:'Ready',collected:'Done',declined:'Declined',cancelled:'Cancelled'};
+const t12=ms=>new Date(ms).toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Singapore'}).replace(' ','').toLowerCase();
+const hm12=v=>{const h=+v.slice(0,2),m=v.slice(3);return ((h+11)%12+1)+(m!=='00'?':'+m:'')+(h>=12?'pm':'am')};
+const whenOf=o=>o.mode==='dinein'?'Table '+o.table_no:o.pickup==='asap'?'Pickup · as soon as possible':'Pickup · '+hm12(o.pickup);
+const payOf=o=>o.pay_status==='paid'?['Paid','active']:o.pay_method==='paynow'?(o.pay_status==='claimed'?['PayNow · customer says paid, check your bank','pilot']:['PayNow · not paid yet','paused']):['Pays at the counter','setup'];
+const oact=async(o,action,mins)=>{const r=await post('/api/owner/order',{id:o.id,action,mins,cafe:CAFE||undefined});if(r.ok)toast({accept:'Accepted',decline:'Declined',ready:'Marked ready',collected:'Done',cancel:'Cancelled',paid:'Marked paid'}[action]);else toast(r.d.message||'Could not update');load(false)};
+const orderCard=o=>{const c=el('article',null,'icard oc '+o.status);const top=el('div',null,'irow');const l=el('div');l.append(el('b','#'+o.code,'ocode'),el('span',whenOf(o),'owhen'));
+top.append(l,el('span',OS[o.status],'pill '+({new:'pilot',accepted:'active',ready:'active'}[o.status]||'paused')));c.append(top);
+c.append(el('div',o.name+' · '+o.phone+' · '+ago(o.created_at)+(o.ready_at&&o.status==='accepted'?' · ready by '+t12(o.ready_at):''),'muted small'));
+const ul=el('ul',null,'oitems');o.items.forEach(it=>{const li=el('li');li.append(el('b',it.q+' ×'),document.createTextNode(' '+it.n));if(it.note)li.append(el('em',' · '+it.note));ul.append(li)});c.append(ul);
+if(o.note)c.append(el('p','Note: '+o.note,'onote'));
+const pv=payOf(o),ft=el('div',null,'ofoot');ft.append(el('b','$'+o.total.toFixed(2)),el('span',pv[0],'pill '+pv[1]));c.append(ft);
+if(o.status==='new'){const pick=el('div',null,'rdy');pick.append(el('span','Accept · ready in','muted small'));[5,10,15,20,30,45].forEach(m=>{const x=el('button',m+' min','ch2'+(m===D.settings.orders.prep?' def':''));x.type='button';x.onclick=()=>oact(o,'accept',m);pick.append(x)});c.append(pick)}
+const row=el('div',null,'acts2');const b=(t,fn,cls)=>{const x=el('button',t,'btn xs '+(cls||'ghost'));x.type='button';x.onclick=fn;row.append(x)};
+if(o.status==='new')b('Decline',()=>oact(o,'decline'));
+if(o.status==='accepted'){b('Mark ready',()=>oact(o,'ready'),'');b('Cancel',()=>oact(o,'cancel'))}
+if(o.status==='ready')b(o.mode==='dinein'?'Served':'Collected',()=>oact(o,'collected'),'');
+if(['new','accepted','ready','collected'].includes(o.status)&&o.pay_status!=='paid')b('Mark paid',()=>oact(o,'paid'));
+const cn=D.cafe.name,msg=o.status==='ready'?'Hi '+o.name+', your order #'+o.code+' from '+cn+(o.mode==='dinein'?' is on its way.':' is ready for pickup!'):o.status==='declined'?'Hi '+o.name+', sorry, '+cn+' can’t take your order #'+o.code+' right now.':'Hi '+o.name+', thanks for your order #'+o.code+' at '+cn+(o.ready_at?'. It will be ready around '+t12(o.ready_at)+'.':'.');
+const link=['accepted','ready','declined'].includes(o.status)?wa({contact:o.phone},msg):null;if(link){const a=el('a','Message on WhatsApp','btn ghost xs');a.href=link;a.target='_blank';a.rel='noopener';row.append(a)}
+if(row.children.length)c.append(row);return c};
+const renderOrders=()=>{const box=$('orders'),dn=$('ordersDone');box.textContent='';dn.textContent='';const on=D.settings.orders.on;
+$('orIntro').textContent=on?'New orders appear here by themselves, with a sound. Accept each one, then mark it ready.':'Online ordering is off. Turn it on under Your info.';
+const act=D.orders.filter(o=>['new','accepted','ready'].includes(o.status)),fin=D.orders.filter(o=>!['new','accepted','ready'].includes(o.status));
+if(!act.length){const e=el('div',null,'empty');e.append(el('div','0','mono'),el('b',on?'No orders right now':'Ordering is off'),el('p',on?'Keep this page open. New orders pop up here with a sound.':'Customers can still see your menu, book and ask questions.'));box.append(e)}
+act.forEach(o=>box.append(orderCard(o)));fin.forEach(o=>dn.append(orderCard(o)));$('orDoneW').hidden=!fin.length;$('orDoneN').textContent=fin.length};
+/* ordering and booking settings */
+let pnType='mobile';
+const syncSet=()=>{$('oMore').hidden=!$('oOn').checked;$('pnBox').hidden=!$('oPn').checked;$('bMore').hidden=!$('bOn').checked;
+$('pnSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===pnType)));$('oPnId').placeholder=pnType==='mobile'?'e.g. 91234567':'e.g. 201912345K';$('pnLbl').textContent=pnType==='mobile'?'Mobile number registered for PayNow':'Business UEN registered for PayNow'};
+const renderSettings=()=>{const S=D.settings;$('oOn').checked=S.orders.on;$('oPick').checked=S.orders.pickup;$('oDine').checked=S.orders.dinein;$('oPrep').value=String(S.orders.prep);$('oCounter').checked=S.orders.counter;
+const pn=S.orders.paynow;$('oPn').checked=!!pn;pnType=pn?pn.type:'mobile';$('oPnId').value=pn?pn.id:'';$('oPnName').value=pn?pn.name:'';$('bOn').checked=S.bookings.on;$('bMax').value=S.bookings.max;$('bDays').value=String(S.bookings.days);$('pnTest').textContent='';syncSet()};
+['oOn','oPn','bOn'].forEach(id=>$(id).onchange=syncSet);
+$('pnSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{pnType=b.dataset.v;$('pnTest').textContent='';syncSet()});
+$('pnTestBtn').onclick=async()=>{const box=$('pnTest');box.textContent='';const r=await fetch('/api/owner/paynow-test?type='+pnType+'&id='+encodeURIComponent($('oPnId').value)+'&name='+encodeURIComponent($('oPnName').value)+Q,{credentials:'same-origin'});const d=await r.json().catch(()=>({}));
+if(!r.ok){box.append(el('p',d.message||'Check the details.','err2'));return}const q=el('div',null,'pnq');q.innerHTML=d.svg;box.append(q,el('p','Scan this with your own banking app. It should show '+$('oPnName').value.trim()+' as who you are paying. Don’t finish the payment: just check the name, then cancel.','muted small'))};
+const saveSettings=async e=>{const b=e.currentTarget;busy(b,true);const r=await post('/api/owner/settings',{cafe:CAFE||undefined,orders:{on:$('oOn').checked,pickup:$('oPick').checked,dinein:$('oDine').checked,prep:+$('oPrep').value,counter:$('oCounter').checked,paynow:$('oPn').checked?{type:pnType,id:$('oPnId').value,name:$('oPnName').value}:null},bookings:{on:$('bOn').checked,max:+$('bMax').value,days:+$('bDays').value}});
+busy(b,false);if(r.ok){toast('Saved. Your website is updated.');load(false)}else toast(r.d.message||'Could not save')};
+$('oSave').onclick=saveSettings;$('bSave').onclick=saveSettings;
+/* live: check for new orders, bookings and questions every 20 seconds */
+let stamp=null,prevO=null,prevB=null;const baseTitle=document.title;
+const chime=()=>{try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach((t,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=i?1046:784;o.connect(g);g.connect(a.destination);const s=a.currentTime+t;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.4);o.start(s);o.stop(s+.45)})}catch(e){}};
+const poll=async()=>{try{const r=await fetch('/api/owner/poll?x=1'+Q,{credentials:'same-origin'});if(!r.ok)return;const p=await r.json();
+if(stamp!==null&&p.stamp!==stamp){if(p.orders>prevO){chime();toast('New order!')}else if(p.bookings>prevB){chime();toast('New booking request')}load(false)}
+stamp=p.stamp;prevO=p.orders;prevB=p.bookings;const n=p.orders+p.bookings;document.title=(n?'('+n+') ':'')+baseTitle}catch(e){}};
+setInterval(poll,20000);setTimeout(poll,1500);
+const hadHash=!!location.hash;const start=(location.hash||'#inbox').slice(1);show(['orders','inbox','bookings','info','report'].includes(start)?start:'inbox');
 load();`,
   });

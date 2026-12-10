@@ -2,6 +2,7 @@
 // Owners and staff only ever reach their own café; the hXe admin can open any café (support view).
 import { now, audit } from "./auth.js";
 import { buildProfile, ALL_DAYS } from "./cafe.js";
+import { paynowQr, sgNow } from "./orders.js";
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -42,8 +43,19 @@ export async function ownerApi(req, env, me, path) {
         .bind(m.chat_id, cafe.id).all()).results.reverse();
       inbox.push({ id: m.id, chat_id: m.chat_id, question: m.content, topic: m.topic, at: m.created_at, context: ctx });
     }
+    // Orders: everything still in progress, plus today's finished ones (Singapore day)
+    const dayStart = Date.parse(sgNow().date + "T00:00:00+08:00");
+    const orders = (await db
+      .prepare("SELECT id, code, items, total_cents, mode, table_no, pickup, name, phone, note, pay_method, pay_status, status, ready_at, created_at, updated_at FROM orders WHERE cafe_id = ? AND (status IN ('new','accepted','ready') OR created_at > ?) ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'accepted' THEN 1 WHEN 'ready' THEN 2 ELSE 3 END, created_at DESC LIMIT 80")
+      .bind(cafe.id, dayStart).all()).results.map((o) => ({ ...o, items: JSON.parse(o.items || "[]"), total: o.total_cents / 100 }));
+    const today = await db
+      .prepare("SELECT COUNT(*) AS n, SUM(total_cents) AS c FROM orders WHERE cafe_id = ? AND created_at > ? AND status NOT IN ('declined','cancelled')")
+      .bind(cafe.id, dayStart).first();
+    const ord = await db
+      .prepare("SELECT COUNT(*) AS n, SUM(total_cents) AS c FROM orders WHERE cafe_id = ? AND created_at > ? AND status NOT IN ('declined','cancelled')")
+      .bind(cafe.id, since).first();
     const bookings = (await db
-      .prepare("SELECT id, name, contact, party, at_text, notes, status, created_at FROM bookings WHERE cafe_id = ? AND (status IN ('new','confirmed') OR created_at > ?) ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'confirmed' THEN 1 ELSE 2 END, created_at DESC LIMIT 100")
+      .prepare("SELECT id, code, name, contact, party, at_text, day, time, source, notes, status, created_at FROM bookings WHERE cafe_id = ? AND (status IN ('new','confirmed') OR created_at > ?) ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'confirmed' THEN 1 ELSE 2 END, created_at DESC LIMIT 100")
       .bind(cafe.id, now() - 30 * 86400000).all()).results;
     // Report for the chosen period
     const r1 = await db
@@ -78,8 +90,11 @@ export async function ownerApi(req, env, me, path) {
       role: me.role,
       canEdit: me.role !== "staff",
       info: { hours: p.hours, menu: p.menu, closures: p.closures, notice: p.notice, bookings: p.bookings, days: ALL_DAYS },
+      settings: { orders: p.orders, bookings: { on: p.bookings, max: p.book.max, days: p.book.days } },
       inbox,
       bookings,
+      orders,
+      today: { orders: today?.n || 0, sales: (today?.c || 0) / 100 },
       report: {
         days,
         chats: r1?.chats || 0,
@@ -89,8 +104,24 @@ export async function ownerApi(req, env, me, path) {
         unanswered,
         perDay,
         bookings: { total: bk?.total || 0, ok: bk?.ok || 0, people: bk?.people || 0 },
+        orders: { total: ord?.n || 0, sales: (ord?.c || 0) / 100 },
       },
     });
+  }
+
+  // Cheap check the dashboard runs every 20 seconds to spot new orders, bookings and questions
+  if (path === "/api/owner/poll" && req.method === "GET") {
+    const r = await db
+      .prepare("SELECT (SELECT COUNT(*) FROM orders WHERE cafe_id = ?1 AND status = 'new') AS orders, (SELECT COUNT(*) FROM bookings WHERE cafe_id = ?1 AND status = 'new') AS bookings, (SELECT COUNT(*) FROM messages WHERE cafe_id = ?1 AND role = 'user' AND handoff = 1 AND resolved = 0) AS inbox, (SELECT MAX(updated_at) FROM orders WHERE cafe_id = ?1) AS o_at, (SELECT MAX(created_at) FROM bookings WHERE cafe_id = ?1) AS b_at")
+      .bind(cafe.id).first();
+    return json({ orders: r?.orders || 0, bookings: r?.bookings || 0, inbox: r?.inbox || 0, stamp: [r?.o_at || 0, r?.b_at || 0, r?.inbox || 0].join(".") });
+  }
+
+  // A test PayNow code (any amount) so the owner can check the name their bank app shows
+  if (path === "/api/owner/paynow-test" && req.method === "GET") {
+    const pn = cleanPaynow({ type: url.searchParams.get("type"), id: url.searchParams.get("id"), name: url.searchParams.get("name") });
+    if (pn.error) return fail(pn.error);
+    return json({ svg: paynowQr(pn, null, null) });
   }
 
   if (req.method !== "POST") return fail("Not found.", 404);
@@ -101,6 +132,48 @@ export async function ownerApi(req, env, me, path) {
     const r = await db.prepare("UPDATE bookings SET status = ? WHERE id = ? AND cafe_id = ?").bind(status, String(body.id || ""), cafe.id).run();
     if (!r.meta?.changes) return fail("Booking not found.", 404);
     await audit(db, me, "booking_" + status, String(body.id), cafe.id);
+    return json({ ok: true });
+  }
+
+  if (path === "/api/owner/order") {
+    const o = await db.prepare("SELECT id, status, pay_status FROM orders WHERE id = ? AND cafe_id = ?").bind(String(body.id || ""), cafe.id).first();
+    if (!o) return fail("Order not found.", 404);
+    const act = String(body.action || ""), t = now();
+    const move = {
+      accept: [["new"], "accepted"], decline: [["new"], "declined"], ready: [["new", "accepted"], "ready"],
+      collected: [["accepted", "ready"], "collected"], cancel: [["new", "accepted", "ready"], "cancelled"],
+    }[act];
+    if (move) {
+      if (!move[0].includes(o.status)) return fail("This order has already moved on. Refresh to see the latest.", 409);
+      const mins = Math.min(180, Math.max(1, Math.floor(Number(body.mins) || 0)));
+      await db.prepare("UPDATE orders SET status = ?, ready_at = CASE WHEN ? THEN ? ELSE ready_at END, updated_at = ? WHERE id = ?")
+        .bind(move[1], act === "accept" ? 1 : 0, t + mins * 60000, t, o.id).run();
+    } else if (act === "paid" || act === "unpaid") {
+      await db.prepare("UPDATE orders SET pay_status = ?, updated_at = ? WHERE id = ?").bind(act, t, o.id).run();
+    } else return fail("Unknown action.");
+    await audit(db, me, "order_" + act, o.id, cafe.id);
+    return json({ ok: true });
+  }
+
+  if (path === "/api/owner/settings") {
+    if (me.role === "staff") return fail("Only the owner can change these settings.", 403);
+    let info = {};
+    try { info = JSON.parse(cafe.info || "{}"); } catch {}
+    const so = body.orders || {}, sb = body.bookings || {};
+    let paynow = null;
+    if (so.paynow && (so.paynow.id || so.paynow.name)) {
+      paynow = cleanPaynow(so.paynow);
+      if (paynow.error) return fail(paynow.error);
+    }
+    const counter = so.counter !== false;
+    if (so.on && !counter && !paynow) return fail("Choose at least one way for customers to pay.");
+    if (so.on && so.pickup === false && so.dinein !== true) return fail("Choose pickup, dine-in or both.");
+    info.settings = {
+      orders: { on: so.on === true, pickup: so.pickup !== false, dinein: so.dinein === true, prep: Math.min(90, Math.max(5, Math.floor(Number(so.prep) || 15))), counter, paynow },
+      bookings: { on: sb.on === true, max: Math.min(30, Math.max(1, Math.floor(Number(sb.max) || 8))), days: Math.min(60, Math.max(1, Math.floor(Number(sb.days) || 14))) },
+    };
+    await db.prepare("UPDATE cafes SET info = ? WHERE id = ?").bind(JSON.stringify(info), cafe.id).run();
+    await audit(db, me, "settings_saved", paynow ? "paynow " + paynow.type + " …" + paynow.id.slice(-3) : "no paynow", cafe.id);
     return json({ ok: true });
   }
 
@@ -156,4 +229,15 @@ export async function ownerApi(req, env, me, path) {
   }
 
   return fail("Not found.", 404);
+}
+
+// PayNow details as the owner typed them: an 8-digit Singapore mobile or a UEN, plus the name customers should see.
+function cleanPaynow(v) {
+  const type = v?.type === "uen" ? "uen" : "mobile";
+  const id = String(v?.id || "").toUpperCase().replace(/[\s-]/g, "").replace(/^\+?65(?=[89]\d{7}$)/, "");
+  const name = String(v?.name || "").trim().slice(0, 25);
+  if (type === "mobile" && !/^[89]\d{7}$/.test(id)) return { error: "Enter the 8-digit mobile number registered for PayNow." };
+  if (type === "uen" && !/^(\d{8}[A-Z]|\d{9}[A-Z]|[RST]\d{2}[A-Z]{2}\d{4}[A-Z])$/.test(id)) return { error: "Check the UEN, e.g. 201912345K." };
+  if (!name) return { error: "Add the name customers will see when they pay." };
+  return { type, id, name };
 }
