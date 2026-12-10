@@ -546,7 +546,7 @@ async function accounts(req, env, path) {
     }
     if (path.startsWith("/api/owner/")) {
       if (req.method === "POST" && !sameOrigin(req)) return fail("Forbidden.", 403);
-      return ownerApi(req, env, me, path);
+      return ownerApi(req, env, me, path, session?.tokenHash);
     }
     if (path.startsWith("/api/admin/")) {
       if (me.role !== "admin") return fail("Admins only.", 403);

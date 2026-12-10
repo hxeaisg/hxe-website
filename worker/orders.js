@@ -107,6 +107,7 @@ export async function customerApi(req, env, path, visibleCafe) {
     if (!v) return fail("This café isn't taking orders online.", 404);
     const p = buildProfile(v.cafe);
     if (!p.orders.on) return fail("This café isn't taking orders online right now.");
+    if (p.orders.pausedUntil) return fail("We've paused online orders for a bit because we're busy. Please order at the counter or try again after " + new Date(p.orders.pausedUntil).toLocaleTimeString("en-SG", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Singapore" }) + ".", 409);
     const ip = await ipKey(req), t = now();
     const recent = await db.prepare("SELECT COUNT(*) AS n FROM orders WHERE ip = ? AND created_at > ?").bind(ip, t - 3600000).first();
     if ((recent?.n || 0) >= 6) return fail("You've placed a few orders already. Please call the café if you need more.", 429);

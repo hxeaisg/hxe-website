@@ -308,6 +308,24 @@ dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
 .cfm{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}.cfm input{width:20px;height:20px;accent-color:#0a0a0a;flex:none;margin-top:1px}
 @media(max-width:600px){.getready .sh{flex-wrap:wrap}.hello .acts .pill{flex-basis:100%;background:none;border:0;padding:0}.hello .acts .btn{flex:1 1 40%}.stp{grid-template-columns:30px minmax(0,1fr)}.stp .btn{grid-column:2;justify-self:start}.tplan{grid-template-columns:1fr}.tvis{height:120px}}
 .oc .ocode{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-right:10px}.owhen{font-weight:600;font-size:15px}
+.otools{display:grid;gap:10px;margin-bottom:14px}.otools[hidden]{display:none}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px}.tbtns .btn{width:auto;margin:0}.tbtns .btn[hidden]{display:none}
+.tbtns .btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pausebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:#fff4d6;color:#5c4200}.pausebar[hidden],.pausechips[hidden]{display:none}.pausebar .btn{width:auto;margin:0}
+.pausechips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.soldq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}.soldq[hidden]{display:none}.soldq summary{cursor:pointer;font-weight:600;font-size:14.5px}.soldq summary::before,.soldq[open] summary::before{content:none}.soldq p{margin:8px 0}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.bgrp{font-size:13px;font-weight:700;color:var(--mut);margin:6px 0 -2px;letter-spacing:.01em}
+.qrsite{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.qrbox{width:130px;height:130px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px}.qrbox svg{width:100%;height:100%;display:block}
+.qrsite .btn{width:auto;margin:6px 0 0}
+.qrmake{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}.qrmake input{width:110px}.qrmake .btn{width:auto;margin:0}.qrmake .btn[hidden]{display:none}.qrmake .lbl2{width:100%}
+.qrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.qcard{display:grid;justify-items:center;gap:4px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center}.qcard b{font-size:13px}.qcard strong{font-size:18px}.qq{width:120px;height:120px}.qq svg{width:100%;height:100%;display:block}
+.qrprint{display:none}
+.tlist{display:grid;gap:8px}.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:var(--soft)}.trow>div:first-child{display:grid}
+.two2>div{display:grid;align-content:start}.two2 select{width:100%}
+@media(max-width:560px){.tbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tbtns .btn{padding:9px 6px;font-size:13px;line-height:1.2;white-space:normal;min-height:44px}.two2{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden!important}#qrPrintArea,#qrPrintArea *{visibility:visible!important}#qrPrintArea{display:grid!important;position:absolute;left:0;top:0;width:100%;grid-template-columns:repeat(3,1fr);gap:8mm}#qrPrintArea .qcard{break-inside:avoid;border:1px solid #999;padding:6mm}#qrPrintArea .qq{width:45mm;height:45mm}}
 .icard.oc.new{border-left:4px solid #d99a1e}.oc .irow .pill{flex:none}.icard.oc.ready{border-left:4px solid #1f9d55}
 .oitems{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:15px}.oitems em{color:var(--mut);font-style:normal}
 .onote{background:#fff4d6;border-radius:10px;padding:8px 10px;font-size:14px;margin:0}
@@ -696,14 +714,28 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <button role="tab" data-t="inbox" aria-selected="true">Inbox <span class="bdg" id="bIn" hidden></span></button>
 <button role="tab" data-t="bookings" aria-selected="false">Bookings <span class="bdg" id="bBk" hidden></span></button>
 <button role="tab" data-t="info" aria-selected="false" id="tabInfo">Your info</button>
-<button role="tab" data-t="report" aria-selected="false">Report</button></nav>
+<button role="tab" data-t="report" aria-selected="false">Report</button>
+<button role="tab" data-t="settings" aria-selected="false">Settings</button></nav>
 
-<section class="tp" id="p-orders" role="tabpanel" hidden><div class="ohd"><p class="muted small intro" id="orIntro"></p><span class="live" title="This page checks for new orders every 20 seconds"><i></i>Live</span></div><div id="orders" class="list"></div>
+<section class="tp" id="p-orders" role="tabpanel" hidden><div class="ohd"><p class="muted small intro" id="orIntro"></p><span class="live" title="This page checks for new orders every 20 seconds"><i></i>Live</span></div><div class="otools" id="oTools"><div class="pausebar" id="pauseBar" hidden><b id="pauseT"></b><button type="button" class="btn xs" id="resumeBtn">Resume orders</button></div>
+<div class="tbtns"><button type="button" class="btn ghost sm" id="pauseBtn"><span class="lbl">Pause orders</span></button><button type="button" class="btn ghost sm" id="wakeBtn" aria-pressed="false"><span class="lbl">Keep screen on</span></button><button type="button" class="btn ghost sm" id="notifBtn" aria-pressed="false"><span class="lbl">Alerts off</span></button></div>
+<div class="pausechips" id="pauseChips" hidden><span class="muted small">Pause for</span><button type="button" class="ch2" data-m="15">15 min</button><button type="button" class="ch2" data-m="30">30 min</button><button type="button" class="ch2" data-m="60">1 hour</button><button type="button" class="ch2" data-m="-1">Rest of today</button></div>
+<details class="soldq" id="soldQ"><summary>Sold out today <span class="muted" id="soldN"></span></summary><p class="muted small">Tap an item to mark it sold out or back on. Customers see it straight away.</p><div class="chips2" id="soldChips"></div></details></div>
+<div id="orders" class="list"></div>
 <details class="olddone" id="orDoneW" hidden><summary>Finished today (<span id="orDoneN">0</span>)</summary><div id="ordersDone" class="list"></div></details></section>
 <section class="tp" id="p-inbox" role="tabpanel"><p class="muted small intro">Questions your assistant couldn't answer, handed over to you. Reply to the customer if they left a contact, then tick it off.</p><div id="inbox" class="list"></div></section>
 <section class="tp" id="p-bookings" role="tabpanel" hidden><p class="muted small intro" id="bkIntro">Booking requests from your website. Confirm, then message the customer on WhatsApp.</p><div id="bookings" class="list"></div></section>
 <section class="tp" id="p-info" role="tabpanel" hidden>
 <p class="muted small intro">Changes show on your website and in your assistant's answers straight away.</p>
+<div class="ecard"><h3>Notice at the top of your website</h3><p class="muted small">For example: "Closed 24 to 26 Dec. Merry Christmas!" Leave empty for none.</p><input id="iNotice" maxlength="200" placeholder="No notice"></div>
+<div class="ecard"><h3>Opening hours</h3><div id="iHours" class="hrs"></div>
+<label class="lbl2" for="iClose">Planned closures or changes</label><textarea id="iClose" maxlength="500" rows="2" placeholder="e.g. Closed on public holidays"></textarea></div>
+<div class="ecard"><div class="ehd"><h3>Menu</h3><button type="button" class="btn ghost sm" id="addItem">${icon("plus", 16)}<span class="lbl">Add item</span></button></div>
+<p class="muted small">Tap allergens to mark what each item contains. "Sold out" hides the price and tells customers it's not available.</p><div id="iMenu" class="menued"></div></div>
+<div class="savebar"><span class="muted small" id="saveMsg">No unsaved changes</span><button type="button" class="btn" id="saveInfo"><span class="spin"></span><span class="lbl">Save changes</span></button></div>
+</section>
+<section class="tp" id="p-settings" role="tabpanel" hidden>
+<p class="muted small intro">How your website takes orders and bookings, your QR codes, your team and your login.</p>
 <div class="ecard" id="setOrders"><div class="ehd"><h3>Online orders</h3><label class="sw" title="Online orders on or off"><input type="checkbox" id="oOn" aria-label="Take orders online"><i></i></label></div>
 <p class="muted small">Customers order from your website for pickup or to their table, and pay at the counter or by PayNow. New orders appear in the Orders tab.</p>
 <div id="oMore" class="omore"><span class="lbl2">Order types</span><label class="ck2"><input type="checkbox" id="oPick"> Pickup</label><label class="ck2"><input type="checkbox" id="oDine"> At the table (customers type their table number)</label>
@@ -718,12 +750,19 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <p class="muted small">Customers pick a day and time on your website. You confirm each request in the Bookings tab.</p>
 <div id="bMore" class="omore"><div class="two2"><div><label class="lbl2" for="bMax">Biggest group online</label><input type="number" id="bMax" min="1" max="30"></div><div><label class="lbl2" for="bDays">How far ahead</label><select id="bDays"><option value="7">1 week</option><option value="14">2 weeks</option><option value="30">1 month</option><option value="60">2 months</option></select></div></div></div>
 <div class="ehd"><span class="muted small"></span><button type="button" class="btn sm" id="bSave"><span class="spin"></span><span class="lbl">Save</span></button></div></div>
-<div class="ecard"><h3>Notice at the top of your website</h3><p class="muted small">For example: "Closed 24 to 26 Dec. Merry Christmas!" Leave empty for none.</p><input id="iNotice" maxlength="200" placeholder="No notice"></div>
-<div class="ecard"><h3>Opening hours</h3><div id="iHours" class="hrs"></div>
-<label class="lbl2" for="iClose">Planned closures or changes</label><textarea id="iClose" maxlength="500" rows="2" placeholder="e.g. Closed on public holidays"></textarea></div>
-<div class="ecard"><div class="ehd"><h3>Menu</h3><button type="button" class="btn ghost sm" id="addItem">${icon("plus", 16)}<span class="lbl">Add item</span></button></div>
-<p class="muted small">Tap allergens to mark what each item contains. "Sold out" hides the price and tells customers it's not available.</p><div id="iMenu" class="menued"></div></div>
-<div class="savebar"><span class="muted small" id="saveMsg">No unsaved changes</span><button type="button" class="btn" id="saveInfo"><span class="spin"></span><span class="lbl">Save changes</span></button></div>
+<div class="ecard" id="qrCard"><h3>QR codes</h3><p class="muted small">Put these on your counter and tables. Table codes fill in the table number, so customers can order straight to their table.</p>
+<div class="qrsite"><div class="qrbox" id="qrSite"></div><div><b>Your website</b><p class="muted small" id="qrSiteUrl"></p><button type="button" class="btn ghost sm" id="qrCopy"><span class="lbl">Copy link</span></button></div></div>
+<div class="qrmake"><label class="lbl2" for="qrN">How many tables?</label><input type="number" id="qrN" min="1" max="60" value="10"><button type="button" class="btn sm" id="qrMake"><span class="spin"></span><span class="lbl">Make table codes</span></button><button type="button" class="btn ghost sm" id="qrPrint" hidden><span class="lbl">Print</span></button></div>
+<div id="qrGrid" class="qrgrid"></div></div>
+<div class="ecard" id="teamCard"><h3>Your team</h3><p class="muted small">Give each staff member their own login. Staff can handle orders, bookings and the inbox, but can't change your info or these settings.</p>
+<div id="teamList" class="tlist"></div>
+<div class="two2"><div><label class="lbl2" for="tmName">Name</label><input id="tmName" maxlength="80" placeholder="e.g. Ben"></div><div><label class="lbl2" for="tmEmail">Email</label><input id="tmEmail" type="email" maxlength="200" placeholder="ben@email.com"></div></div>
+<div class="ehd"><span class="muted small">They get a one-time link (valid 3 days) to set their password.</span><button type="button" class="btn sm" id="tmAdd"><span class="spin"></span><span class="lbl">Add staff</span></button></div></div>
+<div class="ecard" id="acctCard"><h3>Your login</h3><p class="muted small" id="acctWho"></p>
+<label class="lbl2" for="pwCur">Current password</label><input id="pwCur" type="password" autocomplete="current-password">
+<div class="two2"><div><label class="lbl2" for="pwNew">New password</label><input id="pwNew" type="password" autocomplete="new-password"></div><div><label class="lbl2" for="pwNew2">Type it again</label><input id="pwNew2" type="password" autocomplete="new-password"></div></div>
+<div class="ehd"><span class="muted small">At least 10 characters. Your other devices will be logged out.</span><button type="button" class="btn sm" id="pwSave"><span class="spin"></span><span class="lbl">Change password</span></button></div></div>
+<div class="qrprint" id="qrPrintArea" aria-hidden="true"></div>
 </section>
 <section class="tp" id="p-report" role="tabpanel" hidden>
 <div class="seg per" role="radiogroup" aria-label="Period"><input type="radio" name="per" id="per7" value="7" checked><label for="per7">7 days</label><input type="radio" name="per" id="per30" value="30"><label for="per30">30 days</label><input type="radio" name="per" id="per90" value="90"><label for="per90">90 days</label></div>
@@ -733,6 +772,7 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="stat"><span class="k">Online orders</span><b id="rO">–</b></div><div class="stat"><span class="k">Online sales</span><b id="rS">–</b></div></div>
 <div class="rgrid"><div class="ecard"><h3>What customers asked about</h3><div id="rTopics" class="bars"></div></div>
 <div class="ecard"><h3>Questions per day</h3><div id="rDays" class="cols"></div></div></div>
+<div class="ecard" id="rTopW"><h3>Best sellers online</h3><div id="rTop" class="bars"></div></div>
 <div class="ecard"><h3>Questions your assistant couldn't answer</h3><p class="muted small">This is missed demand: things customers wanted that aren't in your info yet. Add the answers under Your info.</p><div id="rMiss" class="miss"></div></div>
 </section>
 </main>
@@ -745,6 +785,8 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <dialog id="dL" aria-labelledby="dLt"><div class="dh"><h2 id="dLt">Confirm your allergen info</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
 <div class="db" style="display:grid;gap:12px"><p class="muted small">Your website and assistant show these allergens to customers. If anything is wrong, close this and fix it under Your info first.</p>
 <div class="alist" id="aList"></div><label class="cfm"><input type="checkbox" id="aOk"> I've checked the allergens for every item on my menu</label>${BTN("aGo", "Confirm allergen info")}${ERR("aErr")}</div></dialog>
+<dialog id="dLk" aria-labelledby="dLkt"><div class="dh"><h2 id="dLkt">Login link</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
+<div class="db" style="display:grid;gap:12px;justify-items:center;text-align:center"><p class="muted small" id="lkSub"></p><div class="pnq" id="lkQr"></div><input id="lkUrl" readonly style="width:100%"><button type="button" class="btn" id="lkCopy"><span class="lbl">Copy link</span></button></div></dialog>
 <dialog id="dV" class="viewer" aria-labelledby="dVt"><div class="vh"><h2 id="dVt">Your website</h2><div class="vseg" id="vSize" role="group" aria-label="Preview size"><button type="button" data-v="phone" aria-pressed="true">Phone</button><button type="button" data-v="wide" aria-pressed="false">Wide</button></div><a class="btn ghost xs" id="vOpen" target="_blank" rel="noopener">Open in new tab</a><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div><div class="vb"><iframe id="vFrame" title="Your website"></iframe></div></dialog>`,
     script: `try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}
 ${JS_BASE}${LOGOUT_JS}${greet}
@@ -770,10 +812,16 @@ const row=el('div',null,'acts2');row.append(b);c.append(row);box.append(c)})};
 const BS={new:'Waiting for you',confirmed:'Confirmed',declined:'Declined',cancelled:'Cancelled',no_show:'No-show',done:'Done'};
 const wa=(b,msg)=>{let n=String(b.contact||'').replace(/[^0-9+]/g,'');if(!n)return null;if(n.startsWith('+'))n=n.slice(1);else if(n.length===8)n='65'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg)};
 const renderBookings=()=>{const box=$('bookings');box.textContent='';
-if(!D.info.bookings)$('bkIntro').textContent='Your café is set to not take bookings, so your assistant tells customers to walk in. Ask hXe to switch bookings on.';
-if(!D.bookings.length){const e=el('div',null,'empty');e.append(el('div','0','mono'),el('b','No booking requests yet'),el('p','Requests from your website chat will appear here.'));box.append(e);return}
-D.bookings.forEach(b=>{const c=el('article',null,'icard bk '+b.status);const top=el('div',null,'irow');const who=el('div');who.append(el('b',b.name+' · '+b.party+(b.party==1?' person':' people'),'iq'),el('div',b.at_text,'when'));top.append(who,el('span',BS[b.status]||b.status,'pill '+(b.status==='new'?'pilot':b.status==='confirmed'||b.status==='done'?'active':'paused')));c.append(top);
-const meta=el('div',null,'muted small');meta.textContent=b.contact+' · requested '+ago(b.created_at);c.append(meta);
+if(!D.info.bookings)$('bkIntro').textContent='Online bookings are off, so customers are told to walk in. Turn them on in Settings.';
+if(!D.bookings.length){const e=el('div',null,'empty');e.append(el('div','0','mono'),el('b','No booking requests yet'),el('p','Requests from your website will appear here.'));box.append(e);return}
+const todayK=new Date(Date.now()+288e5).toISOString().slice(0,10),tomK=new Date(Date.now()+288e5+864e5).toISOString().slice(0,10);
+const dayLab=k=>k===todayK?'Today':k===tomK?'Tomorrow':new Date(k+'T00:00:00Z').toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'});
+const rank=b=>b.status==='new'?0:b.status==='confirmed'?1:2;
+const list=D.bookings.slice().sort((x,y)=>rank(x)-rank(y)||(rank(x)===1?((x.day||'9')+(x.time||'')).localeCompare((y.day||'9')+(y.time||'')):y.created_at-x.created_at));
+let lastG='';
+list.forEach(b=>{const g=b.status==='new'?'Waiting for you':b.status==='confirmed'?(b.day?dayLab(b.day):'Confirmed'):'Earlier';if(g!==lastG){lastG=g;box.append(el('h4',g,'bgrp'))}
+const c=el('article',null,'icard bk '+b.status);const top=el('div',null,'irow');const who=el('div');who.append(el('b',b.name+' · '+b.party+(b.party==1?' person':' people'),'iq'),el('div',b.at_text,'when'));top.append(who,el('span',BS[b.status]||b.status,'pill '+(b.status==='new'?'pilot':b.status==='confirmed'||b.status==='done'?'active':'paused')));c.append(top);
+const meta=el('div',null,'muted small');meta.textContent=(b.code?'#'+b.code+' · ':'')+b.contact+' · '+(b.source==='web'?'booked online':'from the chat')+' · '+ago(b.created_at);c.append(meta);if(b.notes)c.append(el('p','Note: '+b.notes,'onote'));
 const row=el('div',null,'acts2');const act=(label,st,cls)=>{const x=el('button',label,'btn xs '+(cls||'ghost'));x.type='button';x.onclick=async()=>{x.disabled=true;const r=await post('/api/owner/booking',{id:b.id,status:st,cafe:CAFE||undefined});if(r.ok){b.status=st;renderBookings();counts();toast(BS[st]||'Saved')}else{x.disabled=false;toast(r.d.message||'Could not update')}};row.append(x)};
 const cafeName=D.cafe.name;
 if(b.status==='new'){act('Confirm','confirmed','');act('Decline','declined')}
@@ -806,7 +854,7 @@ busy($('saveInfo'),true);const r=await post('/api/owner/info',{cafe:CAFE||undefi
 if(r.ok){dirty=false;$('saveMsg').textContent='Saved. Your website and assistant are updated.';toast('Saved');load(false);setTimeout(()=>{if(!dirty)document.querySelector('.savebar').classList.remove('on')},2500)}else toast(r.d.message||'Could not save')};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 /* report */
-const renderReport=()=>{const R=D.report;$('rO').textContent=R.orders.total;$('rS').textContent='$'+R.orders.sales.toFixed(2).replace(/[.]00$/,'');$('rC').textContent=R.chats;$('rQ').textContent=R.questions;$('rH').textContent=R.handoffs;$('rB').textContent=R.bookings.total;
+const renderReport=()=>{const R=D.report;{const tb=$('rTop');tb.textContent='';$('rTopW').hidden=!R.topItems.length;const mx=Math.max(1,...R.topItems.map(x=>x.q));R.topItems.forEach(x=>{const r=el('div',null,'rbar');const tr=el('span',null,'tr');const f=el('i');f.style.width=(x.q/mx*100)+'%';tr.append(f);r.append(el('span',x.n),tr,el('b',String(x.q)));tb.append(r)})}$('rO').textContent=R.orders.total;$('rS').textContent='$'+R.orders.sales.toFixed(2).replace(/[.]00$/,'');$('rC').textContent=R.chats;$('rQ').textContent=R.questions;$('rH').textContent=R.handoffs;$('rB').textContent=R.bookings.total;
 const t=$('rTopics');t.textContent='';const max=Math.max(1,...R.topics.map(x=>x.n));if(!R.topics.length)t.append(el('p','No questions yet in this period.','muted small'));
 R.topics.forEach(x=>{const r=el('div',null,'rbar');const lab=el('span',x.topic);const tr=el('span',null,'tr');const f=el('i');f.style.width=(x.n/max*100)+'%';tr.append(f);r.append(lab,tr,el('b',String(x.n)));t.append(r)});
 const c=$('rDays');c.textContent='';const dm=Math.max(1,...R.perDay.map(x=>x.n));if(!R.perDay.length)c.append(el('p','No questions yet in this period.','muted small'));
@@ -825,7 +873,7 @@ const H={setup:["We're setting up your assistant","Check your website and info b
 $('hero').hidden=!H;if(H){$('hh').textContent=H[0];$('hp').textContent=H[1]}
 
 renderSetup();if(!D.setup.tour&&D.role!=='admin'&&!tourAuto){tourAuto=true;setTimeout(openTour,600)}
-counts();renderOrders();renderInbox();renderBookings();renderReport();if(all||!dirty)renderInfo();if(all)renderSettings();if(!D.canEdit){$('tabInfo').hidden=true}
+renderPause();renderSold();renderTeam();counts();renderOrders();renderInbox();renderBookings();renderReport();if(all||!dirty)renderInfo();if(all){renderSettings();renderAcct()}const staff=D.role==='staff';['setOrders','setBook','qrCard','teamCard'].forEach(id=>$(id).hidden=staff);$('acctCard').hidden=D.role==='admin';if(!D.canEdit){$('tabInfo').hidden=true}
 if(all&&!firstShown){firstShown=true;if(!hadHash&&(D.settings.orders.on||D.orders.length))show('orders')}};
 const IC=${TOUR_ICONS};
 document.querySelectorAll('dialog').forEach(d=>{const shut=d.close.bind(d);d.close=()=>{if(!d.open||d.classList.contains('out'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){shut();return}d.classList.add('out');setTimeout(()=>{d.classList.remove('out');shut()},190)};d.addEventListener('cancel',e=>{e.preventDefault();d.close()});d.addEventListener('click',e=>{if(e.target===d)d.close()})});
@@ -879,9 +927,10 @@ const SOON={starter:S1,growth:S2,pro:S2.concat(['Sales reports from your POS','M
 const slides=()=>{const own=D.role!=='staff',c=D.cafe.name,first=(document.getElementById('hi').textContent.split(', ')[1]||'');const out=[
 {i:'store',h:'Welcome to hXe'+(first?', '+first:''),p:'This is where you run '+c+'’s website and AI assistant. Here’s a quick tour. It takes about a minute.'},
 {i:'spark',h:'Your AI assistant',p:'It answers customers on your website any time of day, using only '+c+'’s own info.',l:['Answers questions on hours, menu, halal, parking and more','Reminds customers to check allergens with your staff','Takes booking requests for you to confirm','Passes anything it can’t answer to your Inbox']},
-...(D.settings.orders.on?[{i:'bag',h:'Orders',p:'Customers order on your website. New orders pop up in the Orders tab with a sound.',l:['Accept and pick when it’ll be ready','Mark it ready, then collected','PayNow orders show if the customer says they’ve paid: check your bank, then tap Mark paid']}]:[]),{i:'inbox',h:'Inbox',p:'Questions your assistant couldn’t answer land here, with the chat so you can see what was asked.',l:['Reply to the customer if they left a contact','Tap Mark done to clear it']},
+...(D.settings.orders.on?[{i:'bag',h:'Orders',p:'Customers order on your website. New orders pop up in the Orders tab with a sound.',l:['Accept and pick when it’ll be ready, then mark it ready and collected','Busy? Pause new orders, or mark items sold out in one tap','Keep the screen on at the counter, and turn on alerts']}]:[]),{i:'inbox',h:'Inbox',p:'Questions your assistant couldn’t answer land here, with the chat so you can see what was asked.',l:['Reply to the customer if they left a contact','Tap Mark done to clear it']},
 {i:'cal',h:'Bookings',p:'Booking requests from your website chat. Nothing is confirmed until you say so.',l:['Confirm or decline each request','Tap Message on WhatsApp: the message is already written','After the visit, mark Came or No-show']}];
 if(own)out.push({i:'edit',h:'Your info',p:'Keep your website and assistant up to date yourself.',l:['Change opening hours or add a holiday notice','Edit prices and allergens, or mark items sold out','Your website and assistant update straight away']});
+if(own)out.push({i:'shield',h:'Settings',p:'Set up how your website works for customers.',l:['Turn online orders and table bookings on or off','Add PayNow and test it with your own bank app','Print QR codes for your counter and tables','Add your staff and change your password']});
 out.push({i:'chart',h:'Report',p:'See how customers use your assistant over 7, 30 or 90 days.',l:['What customers ask about most','Questions your assistant couldn’t answer, so you can add the answers']});
 out.push({i:'shield',h:'What you get on '+(PLAN_N[D.cafe.plan]||'your')+' plan',plan:true});
 out.push(own&&!D.setup.live?{i:'eye',h:'Last step: your checklist',p:'Work through the checklist at the top of your dashboard. When it’s done, hXe switches your website on for customers.'}:{i:'eye',h:'You’re all set',p:'Need something changed? Message hXe on Instagram @hxeai.sg or email hxeai.sg@gmail.com.'});
@@ -944,9 +993,47 @@ $('oSave').onclick=saveSettings;$('bSave').onclick=saveSettings;
 let stamp=null,prevO=null,prevB=null;const baseTitle=document.title;
 const chime=()=>{try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach((t,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=i?1046:784;o.connect(g);g.connect(a.destination);const s=a.currentTime+t;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.4);o.start(s);o.stop(s+.45)})}catch(e){}};
 const poll=async()=>{try{const r=await fetch('/api/owner/poll?x=1'+Q,{credentials:'same-origin'});if(!r.ok)return;const p=await r.json();
-if(stamp!==null&&p.stamp!==stamp){if(p.orders>prevO){chime();toast('New order!')}else if(p.bookings>prevB){chime();toast('New booking request')}load(false)}
+if(stamp!==null&&p.stamp!==stamp){if(p.orders>prevO){chime();toast('New order!');notify('New order')}else if(p.bookings>prevB){chime();toast('New booking request');notify('New booking request')}load(false)}
 stamp=p.stamp;prevO=p.orders;prevB=p.bookings;const n=p.orders+p.bookings;document.title=(n?'('+n+') ':'')+baseTitle}catch(e){}};
 setInterval(poll,20000);setTimeout(poll,1500);
-const hadHash=!!location.hash;const start=(location.hash||'#inbox').slice(1);show(['orders','inbox','bookings','info','report'].includes(start)?start:'inbox');
+/* busy: pause new orders */
+const renderPause=()=>{const pu=D.settings.orders.pausedUntil,on=!!(pu&&pu>Date.now());$('oTools').hidden=!D.settings.orders.on&&!D.info.menu.length;$('pauseBar').hidden=!on;$('pauseBtn').hidden=on||!D.settings.orders.on;$('pauseChips').hidden=true;if(on)$('pauseT').textContent='New online orders are paused until '+t12(pu)+'.'};
+$('pauseBtn').onclick=()=>{$('pauseChips').hidden=!$('pauseChips').hidden};
+const setPause=async m=>{const r=await post('/api/owner/pause',{mins:m,cafe:CAFE||undefined});if(r.ok){toast(m?'Online orders paused':'Online orders are back on');load(false)}else toast(r.d.message||'Could not update')};
+$('pauseChips').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setPause(+b.dataset.m));$('resumeBtn').onclick=()=>setPause(0);
+/* keep the screen awake at the counter */
+let wl=null,wantWake=false;
+const paintWake=()=>{$('wakeBtn').setAttribute('aria-pressed',String(!!wl));$('wakeBtn').querySelector('.lbl').textContent=wl?'Screen stays on':'Keep screen on'};
+const wake=async on=>{wantWake=on;try{if(on&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;paintWake()})}else if(!on&&wl){await wl.release();wl=null}}catch(e){wantWake=false;toast('This browser can’t keep the screen on')}paintWake()};
+if(!('wakeLock' in navigator))$('wakeBtn').hidden=true;$('wakeBtn').onclick=()=>wake(!wl);
+document.addEventListener('visibilitychange',()=>{if(wantWake&&!wl&&!document.hidden)wake(true)});
+/* alerts when this tab is in the background */
+const paintNotif=()=>{const b=$('notifBtn');if(!('Notification' in window)){b.hidden=true;return}const on=Notification.permission==='granted';b.setAttribute('aria-pressed',String(on));b.querySelector('.lbl').textContent=on?'Alerts on':'Alerts off'};
+$('notifBtn').onclick=async()=>{try{await Notification.requestPermission()}catch(e){}paintNotif();if(window.Notification&&Notification.permission==='denied')toast('Alerts are blocked. Allow notifications for this site in your browser settings.')};paintNotif();
+const notify=t=>{try{if(window.Notification&&Notification.permission==='granted'&&document.hidden)new Notification(t,{body:D.cafe.name,tag:'hxe-'+t})}catch(e){}};
+/* quick sold out */
+const renderSold=()=>{const box=$('soldChips');box.textContent='';$('soldQ').hidden=!D.info.menu.length;D.info.menu.forEach((m,i)=>{const b=el('button',m.n,'ch2'+(m.sold?' def':''));b.type='button';b.setAttribute('aria-pressed',String(!!m.sold));
+b.onclick=async()=>{b.disabled=true;const r=await post('/api/owner/soldout',{i,n:m.n,sold:!m.sold,cafe:CAFE||undefined});b.disabled=false;if(r.ok){m.sold=!m.sold;renderSold();toast(m.n+(m.sold?' is sold out':' is back on'))}else toast(r.d.message||'Could not update')};box.append(b)});
+const n=D.info.menu.filter(m=>m.sold).length;$('soldN').textContent=n?'· '+n:''};
+/* QR codes */
+const qrLoad=async n=>{const r=await fetch('/api/owner/qr?tables='+n+Q,{credentials:'same-origin'});return r.ok?r.json():null};
+let qrDone=false;const qrSite=async()=>{if(qrDone)return;qrDone=true;const d=await qrLoad(0);if(!d)return;$('qrSite').innerHTML=d.site.svg;$('qrSiteUrl').textContent=d.site.url;$('qrCopy').onclick=async()=>{try{await navigator.clipboard.writeText(d.site.url);toast('Link copied')}catch(e){toast(d.site.url)}}};
+$('qrMake').onclick=async()=>{const n=Math.min(60,Math.max(1,+$('qrN').value||1));busy($('qrMake'),true);const d=await qrLoad(n);busy($('qrMake'),false);if(!d){toast('Could not make the codes');return}
+const g=$('qrGrid'),pa=$('qrPrintArea');g.textContent='';pa.textContent='';d.tables.forEach(t=>{const mk=()=>{const c=el('div',null,'qcard');const q=el('div',null,'qq');q.innerHTML=t.svg;c.append(el('b',D.cafe.name),q,el('span','Scan to order','muted small'),el('strong','Table '+t.n));return c};g.append(mk());pa.append(mk())});$('qrPrint').hidden=false};
+$('qrPrint').onclick=()=>window.print();
+/* team */
+const showLink=(title,sub,d)=>{$('dLkt').textContent=title;$('lkSub').textContent=sub;$('lkQr').innerHTML=d.qr;$('lkUrl').value=d.link;$('dLk').showModal()};
+$('lkCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('lkUrl').value);toast('Link copied')}catch(e){$('lkUrl').select()}};
+const renderTeam=()=>{const box=$('teamList');box.textContent='';(D.team||[]).forEach(u=>{const r=el('div',null,'trow');const tx=el('div');tx.append(el('b',(u.name||u.email)+(u.id===D.me.id?' (you)':'')),el('span',u.email+' · '+(u.role==='owner'?'Owner':'Staff')+' · '+(u.pending?'invite not used yet':u.last_login_at?'last in '+ago(u.last_login_at):'set up'),'muted small'));r.append(tx);
+if(u.role==='staff'){const lk=el('button',u.pending?'New invite link':'Password reset link','btn ghost xs');lk.type='button';lk.onclick=async()=>{const x=await post('/api/owner/team-link',{user_id:u.id,cafe:CAFE||undefined});if(x.ok)showLink(x.d.kind==='invite'?'Invite link':'Password reset link','For '+(u.name||u.email)+'. Send it to them, or let them scan the code. It works once.',x.d);else toast(x.d.message||'Could not make a link')};
+let arm=false;const rm=el('button','Remove','btn ghost xs');rm.type='button';rm.onclick=async()=>{if(!arm){arm=true;rm.textContent='Tap again to remove';setTimeout(()=>{arm=false;rm.textContent='Remove'},4000);return}const x=await post('/api/owner/team-remove',{user_id:u.id,cafe:CAFE||undefined});if(x.ok){toast('Removed');load(false)}else toast(x.d.message||'Could not remove')};const a=el('div',null,'acts2');a.append(lk,rm);r.append(a)}box.append(r)})};
+$('tmAdd').onclick=async()=>{const name=$('tmName').value.trim(),email=$('tmEmail').value.trim();if(!email){toast('Add their email');$('tmEmail').focus();return}busy($('tmAdd'),true);const r=await post('/api/owner/team-invite',{name,email,cafe:CAFE||undefined});busy($('tmAdd'),false);
+if(r.ok){$('tmName').value='';$('tmEmail').value='';showLink('Invite link','For '+(name||email)+'. Send it to them on WhatsApp, or let them scan the code. It works once and lasts 3 days.',r.d);load(false)}else toast(r.d.message||'Could not add them')};
+/* your login */
+const renderAcct=()=>{$('acctWho').textContent='Logged in as '+(D.me.name?D.me.name+' · ':'')+D.me.email};
+$('pwSave').onclick=async()=>{const a=$('pwNew').value;if(a!==$('pwNew2').value){toast('The new passwords don’t match');return}busy($('pwSave'),true);const r=await post('/api/owner/password',{current:$('pwCur').value,next:a,cafe:CAFE||undefined});busy($('pwSave'),false);
+if(r.ok){['pwCur','pwNew','pwNew2'].forEach(id=>$(id).value='');toast('Password changed')}else toast(r.d.message||'Could not change it')};
+tabs.forEach(b=>{if(b.dataset.t==='settings')b.addEventListener('click',qrSite)});if(location.hash==='#settings')setTimeout(qrSite,800);
+const hadHash=!!location.hash;const start=(location.hash||'#inbox').slice(1);show(['orders','inbox','bookings','info','report','settings'].includes(start)?start:'inbox');
 load();`,
   });

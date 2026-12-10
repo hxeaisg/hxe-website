@@ -219,7 +219,8 @@ if(O.paynow)opt('paynow','Pay now','Scan a PayNow QR with your banking app',true
 if(O.counter)opt('counter',mode==='dinein'?'Pay at the counter':'Pay when you collect','Cash, card or whatever the café takes');
 pw.append(ps);B.append(pw);
 const tot=el('div','tot');tot.append(el('span',null,'Total'),el('b',null,money(total())));B.append(tot,cErr,hp);
-const ok=mode==='pickup'?w.slots.length>0:w.openNow;$('cGo').disabled=!ok;$('cGoT').textContent='Place order · '+money(total());$('cGo').onclick=place};
+if(O.paused&&O.paused>Date.now())B.insertBefore(el('div','info','We\u2019re very busy, so online orders are paused until '+new Date(O.paused).toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Singapore'}).replace(' ','').toLowerCase()+'. Please order at the counter.'),B.firstChild);
+const ok=(mode==='pickup'?w.slots.length>0:w.openNow)&&!(O.paused&&O.paused>Date.now());$('cGo').disabled=!ok;$('cGoT').textContent='Place order · '+money(total());$('cGo').onclick=place};
 const openCart=()=>{cErr.hidden=true;prefill(nameI,phoneI);renderCart();show($('sCart'))};
 const valid=()=>{const n=nameI.value.trim(),ph=phoneI.value.trim();if(mode==='dinein'&&!tableI.value.trim())return[tableI,'Add your table number.'];if(!n)return[nameI,'Add your name so we know whose order it is.'];if(!/^\+?[\d\s-]{8,16}$/.test(ph))return[phoneI,'Add a phone number we can reach you on.'];return null};
 const busy=(b,on)=>{b.classList.toggle('busy',on);b.disabled=on};

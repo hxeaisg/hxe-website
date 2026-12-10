@@ -51,6 +51,7 @@ export function buildProfile(cafe) {
     prep: Math.min(90, Math.max(5, Number(so.prep) || 15)),
     counter: so.counter !== false,
     paynow: so.paynow && so.paynow.id && (so.paynow.type === "mobile" || so.paynow.type === "uen") ? so.paynow : null,
+    pausedUntil: Number(so.paused_until) > Date.now() ? Number(so.paused_until) : null,
   };
   if (!orders.counter && !orders.paynow) orders.counter = true;
   const takesBookings = typeof sb.on === "boolean" ? sb.on : (f["Takes reservations"] || "").toLowerCase() === "yes";
@@ -176,7 +177,7 @@ export function cafePage(nonce, p, { preview = false, embed = false } = {}) {
   const canBuy = (m) => o.on && !m.sold && m.p != null && Number(m.p) > 0;
   const DATA = {
     slug: p.slug, name: p.name, bot: p.bot, hours: p.hours, bookings: p.bookings, contact: p.handover, embed,
-    orders: { on: o.on, pickup: o.pickup, dinein: o.dinein, prep: o.prep, counter: o.counter, paynow: !!o.paynow },
+    orders: { on: o.on, pickup: o.pickup, dinein: o.dinein, prep: o.prep, counter: o.counter, paynow: !!o.paynow, paused: o.pausedUntil },
     book: p.book, menu: p.menu.map((m) => ({ n: m.n, p: m.p == null ? null : Number(m.p), d: m.d || "", a: m.a || [], sold: !!m.sold })),
     ic: { bag: IC.bag, minus: IC.minus, plus: IC.plus },
   };

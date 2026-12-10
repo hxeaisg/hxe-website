@@ -1,6 +1,7 @@
 // The owner dashboard's data: inbox, bookings, editable info and the weekly report.
 // Owners and staff only ever reach their own café; the hXe admin can open any café (support view).
-import { now, audit } from "./auth.js";
+import { now, audit, newId, createInvite, checkPassword, hashPassword, passwordProblem } from "./auth.js";
+import { qrSvg } from "./ui.js";
 import { buildProfile, ALL_DAYS } from "./cafe.js";
 import { paynowQr, sgNow } from "./orders.js";
 
@@ -18,7 +19,7 @@ async function cafeFor(db, me, requested) {
 const BOOKING_STATUSES = ["new", "confirmed", "declined", "cancelled", "no_show", "done"];
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
-export async function ownerApi(req, env, me, path) {
+export async function ownerApi(req, env, me, path, sessionHash = null) {
   const db = env.DB, url = new URL(req.url);
   let body = null;
   if (req.method === "POST") {
@@ -73,6 +74,15 @@ export async function ownerApi(req, env, me, path) {
     const bk = await db
       .prepare("SELECT COUNT(*) AS total, SUM(status = 'confirmed' OR status = 'done') AS ok, SUM(party) AS people FROM bookings WHERE cafe_id = ? AND created_at > ?")
       .bind(cafe.id, since).first();
+    // Best sellers from online orders in the period
+    const sold = {};
+    for (const o of (await db.prepare("SELECT items FROM orders WHERE cafe_id = ? AND created_at > ? AND status NOT IN ('declined','cancelled') ORDER BY created_at DESC LIMIT 1000").bind(cafe.id, since).all()).results) {
+      for (const it of JSON.parse(o.items || "[]")) { const k = it.n; sold[k] = sold[k] || { n: k, q: 0, sales: 0 }; sold[k].q += it.q; sold[k].sales += it.q * it.p; }
+    }
+    const topItems = Object.values(sold).sort((a, b) => b.q - a.q).slice(0, 8);
+    const team = me.role === "staff" ? [] : (await db
+      .prepare("SELECT id, name, email, role, pw_hash IS NULL AS pending, last_login_at FROM users WHERE cafe_id = ? ORDER BY role, created_at")
+      .bind(cafe.id).all()).results;
     let raw = {};
     try { raw = JSON.parse(cafe.info || "{}"); } catch {}
     const su = raw.setup || {};
@@ -91,6 +101,8 @@ export async function ownerApi(req, env, me, path) {
       canEdit: me.role !== "staff",
       info: { hours: p.hours, menu: p.menu, closures: p.closures, notice: p.notice, bookings: p.bookings, days: ALL_DAYS },
       settings: { orders: p.orders, bookings: { on: p.bookings, max: p.book.max, days: p.book.days } },
+      me: { id: me.id, name: me.name, email: me.email, role: me.role },
+      team,
       inbox,
       bookings,
       orders,
@@ -105,6 +117,7 @@ export async function ownerApi(req, env, me, path) {
         perDay,
         bookings: { total: bk?.total || 0, ok: bk?.ok || 0, people: bk?.people || 0 },
         orders: { total: ord?.n || 0, sales: (ord?.c || 0) / 100 },
+        topItems,
       },
     });
   }
@@ -122,6 +135,15 @@ export async function ownerApi(req, env, me, path) {
     const pn = cleanPaynow({ type: url.searchParams.get("type"), id: url.searchParams.get("id"), name: url.searchParams.get("name") });
     if (pn.error) return fail(pn.error);
     return json({ svg: paynowQr(pn, null, null) });
+  }
+
+  // QR codes to print: the café's website, and one per table for ordering at the table
+  if (path === "/api/owner/qr" && req.method === "GET") {
+    const n = Math.min(60, Math.max(0, Math.floor(Number(url.searchParams.get("tables")) || 0)));
+    const site = new URL("/c/" + cafe.slug, req.url).toString();
+    const tables = [];
+    for (let i = 1; i <= n; i++) { const u = site + "?table=" + i; tables.push({ n: i, url: u, svg: qrSvg(u) }); }
+    return json({ site: { url: site, svg: qrSvg(site) }, tables });
   }
 
   if (req.method !== "POST") return fail("Not found.", 404);
@@ -155,6 +177,78 @@ export async function ownerApi(req, env, me, path) {
     return json({ ok: true });
   }
 
+  // Busy: stop new online orders for a while (staff can do this too)
+  if (path === "/api/owner/pause") {
+    let info = {};
+    try { info = JSON.parse(cafe.info || "{}"); } catch {}
+    info.settings = info.settings || {};
+    info.settings.orders = info.settings.orders || {};
+    const mins = Math.floor(Number(body.mins) || 0);
+    let until = null;
+    if (mins === -1) until = Date.parse(sgNow().date + "T23:59:00+08:00");
+    else if (mins > 0) until = now() + Math.min(240, mins) * 60000;
+    info.settings.orders.paused_until = until;
+    await db.prepare("UPDATE cafes SET info = ? WHERE id = ?").bind(JSON.stringify(info), cafe.id).run();
+    await audit(db, me, until ? "orders_paused" : "orders_resumed", until ? String(mins) : "", cafe.id);
+    return json({ ok: true, paused_until: until });
+  }
+
+  // Quick "sold out today" switch from the Orders tab (staff can do this too)
+  if (path === "/api/owner/soldout") {
+    const p = buildProfile(cafe), i = Number(body.i), m = p.menu[i];
+    if (!m || m.n !== body.n) return fail("The menu changed. Refresh and try again.", 409);
+    let info = {};
+    try { info = JSON.parse(cafe.info || "{}"); } catch {}
+    info.overrides = info.overrides || {};
+    info.overrides.menu = p.menu.map((x, k) => ({ n: x.n, p: x.p, d: x.d || "", a: x.a || [], sold: k === i ? body.sold === true : !!x.sold }));
+    await db.prepare("UPDATE cafes SET info = ? WHERE id = ?").bind(JSON.stringify(info), cafe.id).run();
+    return json({ ok: true });
+  }
+
+  // The café's own team: the owner adds and removes staff logins
+  if (path === "/api/owner/team-invite" || path === "/api/owner/team-link" || path === "/api/owner/team-remove") {
+    if (me.role === "staff") return fail("Only the owner can manage the team.", 403);
+    if (path === "/api/owner/team-invite") {
+      const email = String(body.email || "").trim().toLowerCase(), name = String(body.name || "").trim().slice(0, 80);
+      if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(email)) return fail("Check the email address.");
+      if (await db.prepare("SELECT 1 FROM users WHERE email = ?").bind(email).first()) return fail("Someone already has an account with that email.");
+      const id = newId();
+      await db.prepare("INSERT INTO users (id, email, name, role, cafe_id, created_at) VALUES (?, ?, ?, 'staff', ?, ?)").bind(id, email, name, cafe.id, now()).run();
+      const token = await createInvite(db, id, "invite", 72);
+      await audit(db, me, "staff_invited", email, cafe.id);
+      const link = new URL("/invite?t=" + token, req.url).toString();
+      return json({ ok: true, link, qr: qrSvg(link) });
+    }
+    const u = await db.prepare("SELECT id, email, role, pw_hash IS NULL AS pending FROM users WHERE id = ? AND cafe_id = ?").bind(String(body.user_id || ""), cafe.id).first();
+    if (!u) return fail("Person not found.", 404);
+    if (u.role !== "staff") return fail("Ask hXe to change the owner's login.", 403);
+    if (path === "/api/owner/team-link") {
+      const token = await createInvite(db, u.id, u.pending ? "invite" : "reset", u.pending ? 72 : 24);
+      await audit(db, me, "staff_link", u.email, cafe.id);
+      const link = new URL("/invite?t=" + token, req.url).toString();
+      return json({ ok: true, link, qr: qrSvg(link), kind: u.pending ? "invite" : "reset" });
+    }
+    await db.batch([
+      db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(u.id),
+      db.prepare("DELETE FROM invites WHERE user_id = ?").bind(u.id),
+      db.prepare("DELETE FROM users WHERE id = ?").bind(u.id),
+    ]);
+    await audit(db, me, "staff_removed", u.email, cafe.id);
+    return json({ ok: true });
+  }
+
+  // Change your own password (signs out your other devices)
+  if (path === "/api/owner/password") {
+    const row = await db.prepare("SELECT pw_hash FROM users WHERE id = ?").bind(me.id).first();
+    if (!(await checkPassword(String(body.current || ""), row?.pw_hash))) return fail("Your current password isn't right.");
+    const problem = passwordProblem(body.next);
+    if (problem) return fail(problem);
+    await db.prepare("UPDATE users SET pw_hash = ? WHERE id = ?").bind(await hashPassword(body.next), me.id).run();
+    if (sessionHash) await db.prepare("DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?").bind(me.id, sessionHash).run();
+    await audit(db, me, "password_changed", me.email, cafe.id);
+    return json({ ok: true });
+  }
+
   if (path === "/api/owner/settings") {
     if (me.role === "staff") return fail("Only the owner can change these settings.", 403);
     let info = {};
@@ -169,7 +263,7 @@ export async function ownerApi(req, env, me, path) {
     if (so.on && !counter && !paynow) return fail("Choose at least one way for customers to pay.");
     if (so.on && so.pickup === false && so.dinein !== true) return fail("Choose pickup, dine-in or both.");
     info.settings = {
-      orders: { on: so.on === true, pickup: so.pickup !== false, dinein: so.dinein === true, prep: Math.min(90, Math.max(5, Math.floor(Number(so.prep) || 15))), counter, paynow },
+      orders: { on: so.on === true, pickup: so.pickup !== false, dinein: so.dinein === true, prep: Math.min(90, Math.max(5, Math.floor(Number(so.prep) || 15))), counter, paynow, paused_until: info.settings?.orders?.paused_until || null },
       bookings: { on: sb.on === true, max: Math.min(30, Math.max(1, Math.floor(Number(sb.max) || 8))), days: Math.min(60, Math.max(1, Math.floor(Number(sb.days) || 14))) },
     };
     await db.prepare("UPDATE cafes SET info = ? WHERE id = ?").bind(JSON.stringify(info), cafe.id).run();
