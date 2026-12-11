@@ -332,7 +332,12 @@ dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
 @media(max-width:560px){.tbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tbtns .btn{padding:9px 6px;font-size:13px;line-height:1.2;white-space:normal;min-height:44px}.two2{grid-template-columns:1fr}}
 @media print{body *{visibility:hidden!important}#qrPrintArea,#qrPrintArea *{visibility:visible!important}#qrPrintArea{display:grid!important;position:absolute;left:0;top:0;width:100%;grid-template-columns:repeat(3,1fr);gap:8mm}#qrPrintArea .qcard{break-inside:avoid;border:1px solid #999;padding:6mm}#qrPrintArea .qq{width:45mm;height:45mm}}
 .icard.oc.new{border-left:4px solid #d99a1e}
-.rtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.rtop .seg{flex:1 1 300px;max-width:420px}.rtop .seg label{display:flex}.rtop .btn{width:auto;margin:0}.rtop .btn[hidden]{display:none}
+.rtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.rtop .per{flex:1 1 300px;max-width:420px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:var(--soft);border-radius:14px;position:relative}
+.rtop .per input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.rtop .per label{display:flex;margin:0;justify-content:center;align-items:center;height:38px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--mut);transition:background .2s,color .2s}
+.rtop .per input:checked+label{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}.rtop .per input:focus-visible+label{outline:2px solid var(--ink)}
+#faqCard .ehd{flex-wrap:wrap;gap:8px}#faqAdd{white-space:nowrap;flex:none}
+.mq .ok{color:#1f9d62;font-weight:600;font-size:13px;white-space:nowrap}.rtop .btn{width:auto;margin:0}.rtop .btn[hidden]{display:none}
 .stat b .rstar{font-size:.55em;color:#f0a020;margin-left:4px;align-self:center}
 .revs{display:grid;gap:10px}.rev{padding:12px 14px;border-radius:14px;background:var(--soft)}.revh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rst{color:#f0a020;letter-spacing:1px}.rev p{margin:6px 0 0}
 .faql{display:grid;gap:8px}.faqi{border-radius:14px;background:var(--soft);padding:10px 14px}.faqi summary{cursor:pointer;font-weight:600}.faqi p{margin:8px 0}
@@ -884,7 +889,7 @@ R.topics.forEach(x=>{const r=el('div',null,'rbar');const lab=el('span',x.topic);
 const c=$('rDays');c.textContent='';const dm=Math.max(1,...R.perDay.map(x=>x.n));if(!R.perDay.length)c.append(el('p','No questions yet in this period.','muted small'));
 R.perDay.forEach(x=>{const col=el('div',null,'col');const f=el('i');f.style.height=Math.max(4,x.n/dm*100)+'%';f.title=x.d+': '+x.n;const dd=new Date(x.d+'T00:00:00');col.append(el('b',String(x.n)),f,el('span',dd.toLocaleDateString('en-SG',{day:'numeric',month:'short'})));c.append(col)});
 const ms=$('rMiss');ms.textContent='';if(!R.unanswered.length)ms.append(el('p','Nothing missed. Your assistant answered everything.','muted small'));
-R.unanswered.forEach(x=>{const r=el('div',null,'mq');r.append(el('span',x.content),el('span',ago(x.created_at),'muted small'));if(D.role==='owner'){const t=el('button','Answer','btn ghost xs');t.type='button';t.onclick=()=>teach(x.content,null);r.append(t)}ms.append(r)})};
+R.unanswered.forEach(x=>{const r=el('div',null,'mq');r.append(el('span',x.content),el('span',ago(x.created_at),'muted small'));const known=(D.info.faq||[]).some(f=>f.q.toLowerCase().replace(/[?!. ]+$/,'')===String(x.content).toLowerCase().replace(/[?!. ]+$/,''));if(known)r.append(el('span','✓ Answered','ok'));else if(D.role==='owner'){const t=el('button','Answer','btn ghost xs');t.type='button';t.onclick=()=>teach(x.content,null);r.append(t)}ms.append(r)})};
 document.querySelectorAll('[name=per]').forEach(r=>r.onchange=()=>{days=+r.value;load(false)});
 const sub=(k,t)=>{$(k+'S').textContent=t};
 const setMoney=(e,v)=>{const p=(Math.round(v*100)/100).toFixed(2).split('.');e.textContent='';e.append(el('span','$','cur'),document.createTextNode(Number(p[0]).toLocaleString('en-SG')),el('span','.'+p[1],'cents'))};
@@ -1067,7 +1072,7 @@ tabs.forEach(b=>{if(b.dataset.t==='settings')b.addEventListener('click',qrSite)}
 let teId=null;
 const teach=(q,id)=>{teId=id;$('teQ').value=q||'';$('teA').value='';$('teSub').textContent=id?'Answer once. Your assistant will use your answer next time, and this question leaves your Inbox.':'Answer once. Your assistant will use your answer whenever someone asks this.';$('dTe').showModal();setTimeout(()=>$(q?'teA':'teQ').focus(),50)};
 $('teSave').onclick=async()=>{busy($('teSave'),true);const r=await post('/api/owner/teach',{q:$('teQ').value,a:$('teA').value,id:teId||undefined,cafe:CAFE||undefined});busy($('teSave'),false);
-if(r.ok){$('dTe').close();D.info.faq=r.d.faq.map(x=>({q:x.q,a:x.a}));if(teId){D.inbox=D.inbox.filter(x=>x.id!==teId);renderInbox();counts()}renderFaq();toast('Saved. Your assistant knows this now.')}else toast(r.d.message||'Could not save')};
+if(r.ok){$('dTe').close();D.info.faq=r.d.faq.map(x=>({q:x.q,a:x.a}));if(teId){D.inbox=D.inbox.filter(x=>x.id!==teId);renderInbox();counts()}renderFaq();if(D.report)renderReport();toast('Saved. Your assistant knows this now.')}else toast(r.d.message||'Could not save')};
 $('faqAdd').onclick=()=>teach('',null);
 const renderFaq=()=>{const box=$('faqList');box.textContent='';const F=D.info.faq||[];
 if(!F.length){box.append(el('p','Nothing yet. When you answer a question from your Inbox, it shows up here.','muted small'));return}
