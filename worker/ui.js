@@ -153,6 +153,7 @@ input::placeholder{color:var(--faint)}
 .crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:16px;align-items:center}
 .crow .pill{white-space:nowrap;align-self:center;height:auto}
 .crow .sub2{color:var(--mut);font-size:13px;margin-top:2px}
+.hline{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12.5px;color:var(--mut)}.hline .warn{color:#b3261e;font-weight:600}
 .team{border-top:1px solid var(--line);margin-top:12px}
 .team summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding-top:4px;font-size:13.5px;font-weight:600}
 .team summary::-webkit-details-marker{display:none}.team summary::before,.team[open] summary::before{content:none}
@@ -330,7 +331,14 @@ dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
 .two2>div{display:grid;align-content:start}.two2 select{width:100%}
 @media(max-width:560px){.tbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tbtns .btn{padding:9px 6px;font-size:13px;line-height:1.2;white-space:normal;min-height:44px}.two2{grid-template-columns:1fr}}
 @media print{body *{visibility:hidden!important}#qrPrintArea,#qrPrintArea *{visibility:visible!important}#qrPrintArea{display:grid!important;position:absolute;left:0;top:0;width:100%;grid-template-columns:repeat(3,1fr);gap:8mm}#qrPrintArea .qcard{break-inside:avoid;border:1px solid #999;padding:6mm}#qrPrintArea .qq{width:45mm;height:45mm}}
-.icard.oc.new{border-left:4px solid #d99a1e}.oc .irow .pill{flex:none}.icard.oc.ready{border-left:4px solid #1f9d55}
+.icard.oc.new{border-left:4px solid #d99a1e}
+.rtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.rtop .seg{flex:1 1 300px;max-width:420px}.rtop .seg label{display:flex}.rtop .btn{width:auto;margin:0}.rtop .btn[hidden]{display:none}
+.stat b .rstar{font-size:.55em;color:#f0a020;margin-left:4px;align-self:center}
+.revs{display:grid;gap:10px}.rev{padding:12px 14px;border-radius:14px;background:var(--soft)}.revh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rst{color:#f0a020;letter-spacing:1px}.rev p{margin:6px 0 0}
+.faql{display:grid;gap:8px}.faqi{border-radius:14px;background:var(--soft);padding:10px 14px}.faqi summary{cursor:pointer;font-weight:600}.faqi p{margin:8px 0}
+.appc{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.appc img{border-radius:14px;flex:none}.appc>div{flex:1;min-width:200px}.appc h3{margin:0 0 2px}.appc .btn{width:auto;margin:0}.appc .btn[hidden]{display:none}
+.oc .rated{color:#f0a020;font-size:13px}
+#dTe textarea{width:100%;resize:vertical;font:inherit;font-size:15.5px;line-height:1.45;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit}#dTe textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(10,10,10,.06)}.oc .irow .pill{flex:none}.icard.oc.ready{border-left:4px solid #1f9d55}
 .oitems{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:15px}.oitems em{color:var(--mut);font-style:normal}
 .onote{background:#fff4d6;border-radius:10px;padding:8px 10px;font-size:14px;margin:0}
 .ofoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.ofoot b{font-size:18px}
@@ -417,7 +425,7 @@ export function page({ title, body, script, nonce }) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0a0a0a"><title>${esc(title)} · hXe</title>
 <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/icon-180.png"><style>${CSS}</style></head><body>
+<link rel="icon" href="/icon-180.png"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/icons/app-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="hXe"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>${CSS}</style></head><body>
 ${body}
 ${script ? `<script nonce="${nonce}">${script}</script>` : ""}
 </body></html>`;
@@ -426,7 +434,7 @@ ${script ? `<script nonce="${nonce}">${script}</script>` : ""}
 export const securityHeaders = (nonce) => ({
   "content-type": "text/html; charset=utf-8",
   "cache-control": "no-store",
-  "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-src 'self'; frame-ancestors 'self'`,
+  "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-src 'self'; frame-ancestors 'self'`,
   "x-frame-options": "SAMEORIGIN",
   "x-content-type-options": "nosniff",
   "referrer-policy": "no-referrer",
@@ -628,7 +636,7 @@ $('sPeople').textContent=users.length;$('sWait').textContent=users.filter(u=>u.p
 if(!cafes.length){const e=el('div',null,'empty');e.style.gridColumn='1/-1';e.append(el('div','+','mono'),el('b','No cafés yet'),el('p','Add your first café, then invite its owner.'));box.append(e);return}
 cafes.forEach((c,i)=>{const card=el('article',null,'cafe');card.style.animationDelay=(i*40)+'ms';
 const us=users.filter(u=>u.cafe_id===c.id),waiting=us.filter(u=>u.pending).length;
-const row=el('div',null,'crow');const t=el('div');t.append(el('h3',c.name),el('div','/'+c.slug+' · '+(PLAN[c.plan]||c.plan),'sub2'));
+const row=el('div',null,'crow');const t=el('div');t.append(el('h3',c.name),el('div','/'+c.slug+' · '+(PLAN[c.plan]||c.plan),'sub2'));{const H=(window.HEALTH||{})[c.id];if(H&&c.status!=='setup'){const hl=el('div',null,'hline');const bit=(txt,warn)=>{const x=el('span',txt);if(warn)x.className='warn';hl.append(x)};bit('7 days: '+H.orders+(H.orders===1?' order':' orders')+' · $'+H.sales.toFixed(2).replace(/[.]00$/,''));bit(H.chats+(H.chats===1?' chat':' chats'));if(H.rating)bit('★ '+H.rating.toFixed(1));if(H.open)bit(H.open+' unanswered',true);if(H.bookings)bit(H.bookings+(H.bookings===1?' booking':' bookings')+' waiting',true);t.append(hl)}}
 const tools=el('div',null,'tools');let info={};try{info=JSON.parse(c.info||'{}')}catch(e){}
 const btn=(label,title,fn)=>{const x=el('button',label,'btn ghost xs');x.type='button';if(title)x.title=title;x.onclick=fn;tools.append(x);return x};
 btn('Site',c.status==='setup'?'Preview the website (not public yet)':'Open the café website',()=>openView(c.name+' · website','/c/'+c.slug,'site'));
@@ -651,7 +659,7 @@ if(res.ok){openInvite(c.id);showLink(res.d,(u.pending?'New invite link for ':'Pa
 r.append(b);ppl.append(r)});
 team.append(ppl);card.append(row,team);box.append(card)});
 const sel=$('uc');const v=sel.value;sel.textContent='';cafes.forEach(c=>{const o=el('option',c.name);o.value=c.id;sel.append(o)});if(v)sel.value=v};
-const load=async()=>{const r=await fetch('/api/admin/overview',{credentials:'same-origin'});if(r.status===401){location.href='/login';return}data=await r.json();render()};
+const load=async()=>{const r=await fetch('/api/admin/overview',{credentials:'same-origin'});if(r.status===401){location.href='/login';return}data=await r.json();window.HEALTH=data.health||{};render()};
 $('fc').onsubmit=async e=>{e.preventDefault();showErr($('ec'),'');const name=$('cn').value.trim();if(!name){showErr($('ec'),'Give the café a name.');return}
 busy($('gc'),true);const r=await post('/api/admin/cafes',{name,status:$('fc').querySelector('[name=cs]:checked').value,plan:$('cp').value});busy($('gc'),false);
 if(r.ok){dC.close();toast(name+' added');await load()}else showErr($('ec'),r.d.message||'Could not add the café.')};
@@ -739,6 +747,7 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <label class="lbl2" for="iClose">Planned closures or changes</label><textarea id="iClose" maxlength="500" rows="2" placeholder="e.g. Closed on public holidays"></textarea></div>
 <div class="ecard"><div class="ehd"><h3>Menu</h3><button type="button" class="btn ghost sm" id="addItem">${icon("plus", 16)}<span class="lbl">Add item</span></button></div>
 <p class="muted small">Tap allergens to mark what each item contains. "Sold out" hides the price and tells customers it's not available.</p><div id="iMenu" class="menued"></div></div>
+<div class="ecard" id="faqCard"><div class="ehd"><h3>Answers your assistant knows</h3><button type="button" class="btn ghost sm" id="faqAdd">${icon("plus", 16)}<span class="lbl">Add an answer</span></button></div><p class="muted small">Your assistant uses these word for word. They also show on your website under Questions people ask.</p><div id="faqList" class="faql"></div></div>
 <div class="savebar"><span class="muted small" id="saveMsg">No unsaved changes</span><button type="button" class="btn" id="saveInfo"><span class="spin"></span><span class="lbl">Save changes</span></button></div>
 </section>
 <section class="tp" id="p-settings" role="tabpanel" hidden>
@@ -765,6 +774,7 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div id="teamList" class="tlist"></div>
 <div class="two2"><div><label class="lbl2" for="tmName">Name</label><input id="tmName" maxlength="80" placeholder="e.g. Ben"></div><div><label class="lbl2" for="tmEmail">Email</label><input id="tmEmail" type="email" maxlength="200" placeholder="ben@email.com"></div></div>
 <div class="ehd"><span class="muted small">They get a one-time link (valid 3 days) to set their password.</span><button type="button" class="btn sm" id="tmAdd"><span class="spin"></span><span class="lbl">Add staff</span></button></div></div>
+<div class="ecard" id="appCard"><div class="appc"><img src="/icons/app-192.png" alt="" width="56" height="56"><div><h3>Put hXe on your home screen</h3><p class="muted small" id="appHow">Open this page in Safari, tap Share, then Add to Home Screen. hXe then opens like an app, straight to your dashboard.</p></div><button type="button" class="btn sm" id="appBtn" hidden><span class="lbl">Install</span></button></div></div>
 <div class="ecard" id="acctCard"><h3>Your login</h3><p class="muted small" id="acctWho"></p>
 <label class="lbl2" for="pwCur">Current password</label><input id="pwCur" type="password" autocomplete="current-password">
 <div class="two2"><div><label class="lbl2" for="pwNew">New password</label><input id="pwNew" type="password" autocomplete="new-password"></div><div><label class="lbl2" for="pwNew2">Type it again</label><input id="pwNew2" type="password" autocomplete="new-password"></div></div>
@@ -772,15 +782,17 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="qrprint" id="qrPrintArea" aria-hidden="true"></div>
 </section>
 <section class="tp" id="p-report" role="tabpanel" hidden>
-<div class="seg per" role="radiogroup" aria-label="Period"><input type="radio" name="per" id="per7" value="7" checked><label for="per7">7 days</label><input type="radio" name="per" id="per30" value="30"><label for="per30">30 days</label><input type="radio" name="per" id="per90" value="90"><label for="per90">90 days</label></div>
+<div class="rtop"><div class="seg per" role="radiogroup" aria-label="Period"><input type="radio" name="per" id="per7" value="7" checked><label for="per7">7 days</label><input type="radio" name="per" id="per30" value="30"><label for="per30">30 days</label><input type="radio" name="per" id="per90" value="90"><label for="per90">90 days</label></div><a class="btn ghost sm" id="csvBtn" href="#" download>${icon("chart", 16)}<span class="lbl">Download orders</span></a></div>
 <div class="stats" style="margin-top:16px">
-<div class="stat"><span class="k">Chats</span><b id="rC">–</b></div><div class="stat"><span class="k">Questions</span><b id="rQ">–</b></div>
-<div class="stat"><span class="k">Handed to you</span><b id="rH">–</b></div><div class="stat"><span class="k">Booking requests</span><b id="rB">–</b></div>
-<div class="stat"><span class="k">Online orders</span><b id="rO">–</b></div><div class="stat"><span class="k">Online sales</span><b id="rS">–</b></div></div>
+<div class="stat"><span class="k">Chats</span><b id="rC" class="n">–</b></div><div class="stat"><span class="k">Questions</span><b id="rQ" class="n">–</b></div>
+<div class="stat"><span class="k">Handed to you</span><b id="rH" class="n">–</b></div><div class="stat"><span class="k">Booking requests</span><b id="rB" class="n">–</b></div>
+<div class="stat"><span class="k">Online orders</span><b id="rO" class="n">–</b></div><div class="stat"><span class="k">Online sales</span><b id="rS" class="n">–</b></div>
+<div class="stat"><span class="k">Average order</span><b id="rA" class="n">–</b></div><div class="stat"><span class="k">Customer rating</span><b id="rR" class="n">–</b><span class="sub" id="rRS">&nbsp;</span></div></div>
 <div class="rgrid"><div class="ecard"><h3>What customers asked about</h3><div id="rTopics" class="bars"></div></div>
 <div class="ecard"><h3>Questions per day</h3><div id="rDays" class="cols"></div></div></div>
 <div class="ecard" id="rTopW"><h3>Best sellers online</h3><div id="rTop" class="bars"></div></div>
-<div class="ecard"><h3>Questions your assistant couldn't answer</h3><p class="muted small">This is missed demand: things customers wanted that aren't in your info yet. Add the answers under Your info.</p><div id="rMiss" class="miss"></div></div>
+<div class="ecard" id="rRevW"><h3>What customers said</h3><p class="muted small">Ratings customers left after collecting their order.</p><div id="rRev" class="revs"></div></div>
+<div class="ecard"><h3>Questions your assistant couldn't answer</h3><p class="muted small">Things customers wanted to know that your assistant didn't. Tap Answer once and it will know next time.</p><div id="rMiss" class="miss"></div></div>
 </section>
 </main>
 <dialog id="dW" class="tour" aria-labelledby="tH"><div class="tvis" id="tVis" aria-hidden="true"></div><button class="xbtn tclose" type="button" data-close aria-label="Close the tour">${icon("x", 18)}</button>
@@ -792,6 +804,11 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <dialog id="dL" aria-labelledby="dLt"><div class="dh"><h2 id="dLt">Confirm your allergen info</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
 <div class="db" style="display:grid;gap:12px"><p class="muted small">Your website and assistant show these allergens to customers. If anything is wrong, close this and fix it under Your info first.</p>
 <div class="alist" id="aList"></div><label class="cfm"><input type="checkbox" id="aOk"> I've checked the allergens for every item on my menu</label>${BTN("aGo", "Confirm allergen info")}${ERR("aErr")}</div></dialog>
+<dialog id="dTe" aria-labelledby="dTet"><div class="dh"><h2 id="dTet">Teach your assistant</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
+<div class="db" style="display:grid;gap:12px"><p class="muted small" id="teSub">Answer once. Your assistant will use your answer whenever someone asks this.</p>
+<label class="lbl2" for="teQ">Question</label><input id="teQ" maxlength="200">
+<label class="lbl2" for="teA">Your answer</label><textarea id="teA" rows="4" maxlength="600" placeholder="e.g. Yes, dogs are welcome at our outdoor tables."></textarea>
+<button type="button" class="btn" id="teSave"><span class="spin"></span><span class="lbl">Save answer</span></button></div></dialog>
 <dialog id="dLk" aria-labelledby="dLkt"><div class="dh"><h2 id="dLkt">Login link</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
 <div class="db" style="display:grid;gap:12px;justify-items:center;text-align:center"><p class="muted small" id="lkSub"></p><div class="pnq" id="lkQr"></div><input id="lkUrl" readonly style="width:100%"><button type="button" class="btn" id="lkCopy"><span class="lbl">Copy link</span></button></div></dialog>
 <dialog id="dV" class="viewer" aria-labelledby="dVt"><div class="vh"><h2 id="dVt">Your website</h2><div class="vseg" id="vSize" role="group" aria-label="Preview size"><button type="button" data-v="phone" aria-pressed="true">Phone</button><button type="button" data-v="wide" aria-pressed="false">Wide</button></div><a class="btn ghost xs" id="vOpen" target="_blank" rel="noopener">Open in new tab</a><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div><div class="vb"><iframe id="vFrame" title="Your website"></iframe></div></dialog>`,
@@ -814,7 +831,7 @@ D.inbox.forEach(m=>{const c=el('article',null,'icard');const top=el('div',null,'
 if(m.topic)c.append(el('span',m.topic,'tagx'));
 const det=el('details');det.append(el('summary','Show the chat'));const th=el('div',null,'thread');m.context.forEach(x=>th.append(el('div',x.content,'tm '+(x.role==='user'?'u':'a'))));det.append(th);c.append(det);
 const b=el('button','Mark done','btn ghost xs');b.type='button';b.onclick=async()=>{b.disabled=true;const r=await post('/api/owner/resolve',{id:m.id,cafe:CAFE||undefined});if(r.ok){c.style.opacity='.4';setTimeout(()=>{D.inbox=D.inbox.filter(x=>x.id!==m.id);renderInbox();counts()},250)}else{b.disabled=false;toast(r.d.message||'Could not update')}};
-const row=el('div',null,'acts2');row.append(b);c.append(row);box.append(c)})};
+const row=el('div',null,'acts2');if(D.role==='owner'){const t=el('button','Answer and teach','btn xs');t.type='button';t.onclick=()=>teach(m.question,m.id);row.append(t)}row.append(b);c.append(row);box.append(c)})};
 /* bookings */
 const BS={new:'Waiting for you',confirmed:'Confirmed',declined:'Declined',cancelled:'Cancelled',no_show:'No-show',done:'Done'};
 const wa=(b,msg)=>{let n=String(b.contact||'').replace(/[^0-9+]/g,'');if(!n)return null;if(n.startsWith('+'))n=n.slice(1);else if(n.length===8)n='65'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg)};
@@ -861,13 +878,13 @@ busy($('saveInfo'),true);const r=await post('/api/owner/info',{cafe:CAFE||undefi
 if(r.ok){dirty=false;$('saveMsg').textContent='Saved. Your website and assistant are updated.';toast('Saved');if(!D.setup.info){D.setup.info=true;renderSetup()}load(false);setTimeout(()=>{if(!dirty)document.querySelector('.savebar').classList.remove('on')},2500)}else toast(r.d.message||'Could not save')};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 /* report */
-const renderReport=()=>{const R=D.report;{const tb=$('rTop');tb.textContent='';$('rTopW').hidden=!R.topItems.length;const mx=Math.max(1,...R.topItems.map(x=>x.q));R.topItems.forEach(x=>{const r=el('div',null,'rbar');const tr=el('span',null,'tr');const f=el('i');f.style.width=(x.q/mx*100)+'%';tr.append(f);r.append(el('span',x.n),tr,el('b',String(x.q)));tb.append(r)})}$('rO').textContent=R.orders.total;$('rS').textContent='$'+R.orders.sales.toFixed(2).replace(/[.]00$/,'');$('rC').textContent=R.chats;$('rQ').textContent=R.questions;$('rH').textContent=R.handoffs;$('rB').textContent=R.bookings.total;
+const renderReport=()=>{const R=D.report;{const tb=$('rTop');tb.textContent='';$('rTopW').hidden=!R.topItems.length;const mx=Math.max(1,...R.topItems.map(x=>x.q));R.topItems.forEach(x=>{const r=el('div',null,'rbar');const tr=el('span',null,'tr');const f=el('i');f.style.width=(x.q/mx*100)+'%';tr.append(f);r.append(el('span',x.n),tr,el('b',String(x.q)));tb.append(r)})}$('rO').textContent=R.orders.total;setMoney($('rS'),R.orders.sales);if(R.orders.total)setMoney($('rA'),R.orders.sales/R.orders.total);else $('rA').textContent='–';{const rt=R.rating;$('rR').textContent='';if(rt.avg){$('rR').append(document.createTextNode(rt.avg.toFixed(1)),el('span','★','rstar'));$('rRS').textContent=rt.n+(rt.n===1?' rating':' ratings')}else{$('rR').textContent='–';$('rRS').textContent='No ratings yet'}const rv=$('rRev');rv.textContent='';$('rRevW').hidden=!rt.reviews.length;rt.reviews.forEach(x=>{const r=el('div',null,'rev');const h=el('div',null,'revh');h.append(el('span','★★★★★'.slice(0,x.rating)+'☆☆☆☆☆'.slice(0,5-x.rating),'rst'),el('b',x.name||'A customer'),el('span','#'+x.code+' · '+ago(x.at),'muted small'));r.append(h,el('p',x.text));rv.append(r)})}$('csvBtn').href='/api/owner/export?days='+days+Q;$('csvBtn').hidden=D.role!=='owner';$('rC').textContent=R.chats;$('rQ').textContent=R.questions;$('rH').textContent=R.handoffs;$('rB').textContent=R.bookings.total;
 const t=$('rTopics');t.textContent='';const max=Math.max(1,...R.topics.map(x=>x.n));if(!R.topics.length)t.append(el('p','No questions yet in this period.','muted small'));
 R.topics.forEach(x=>{const r=el('div',null,'rbar');const lab=el('span',x.topic);const tr=el('span',null,'tr');const f=el('i');f.style.width=(x.n/max*100)+'%';tr.append(f);r.append(lab,tr,el('b',String(x.n)));t.append(r)});
 const c=$('rDays');c.textContent='';const dm=Math.max(1,...R.perDay.map(x=>x.n));if(!R.perDay.length)c.append(el('p','No questions yet in this period.','muted small'));
 R.perDay.forEach(x=>{const col=el('div',null,'col');const f=el('i');f.style.height=Math.max(4,x.n/dm*100)+'%';f.title=x.d+': '+x.n;const dd=new Date(x.d+'T00:00:00');col.append(el('b',String(x.n)),f,el('span',dd.toLocaleDateString('en-SG',{day:'numeric',month:'short'})));c.append(col)});
 const ms=$('rMiss');ms.textContent='';if(!R.unanswered.length)ms.append(el('p','Nothing missed. Your assistant answered everything.','muted small'));
-R.unanswered.forEach(x=>{const r=el('div',null,'mq');r.append(el('span',x.content),el('span',ago(x.created_at),'muted small'));ms.append(r)})};
+R.unanswered.forEach(x=>{const r=el('div',null,'mq');r.append(el('span',x.content),el('span',ago(x.created_at),'muted small'));if(D.role==='owner'){const t=el('button','Answer','btn ghost xs');t.type='button';t.onclick=()=>teach(x.content,null);r.append(t)}ms.append(r)})};
 document.querySelectorAll('[name=per]').forEach(r=>r.onchange=()=>{days=+r.value;load(false)});
 const sub=(k,t)=>{$(k+'S').textContent=t};
 const setMoney=(e,v)=>{const p=(Math.round(v*100)/100).toFixed(2).split('.');e.textContent='';e.append(el('span','$','cur'),document.createTextNode(Number(p[0]).toLocaleString('en-SG')),el('span','.'+p[1],'cents'))};
@@ -882,7 +899,7 @@ const H={setup:["We're setting up your assistant","Check your website and info b
 $('hero').hidden=!H;if(H){$('hh').textContent=H[0];$('hp').textContent=H[1]}
 
 renderSetup();if(!D.setup.tour&&D.role!=='admin'&&!tourAuto){tourAuto=true;setTimeout(openTour,600)}
-renderPause();renderSold();renderTeam();counts();renderOrders();renderInbox();renderBookings();renderReport();if(all||!dirty)renderInfo();if(all){renderSettings();renderAcct()}const staff=D.role==='staff';['setOrders','setBook','qrCard','teamCard'].forEach(id=>$(id).hidden=staff);$('acctCard').hidden=D.role==='admin';if(!D.canEdit){$('tabInfo').hidden=true}
+renderPause();renderSold();renderTeam();counts();renderOrders();renderInbox();renderBookings();renderReport();if(all||!dirty)renderInfo();if(all){renderSettings();renderAcct();renderFaq()}const staff=D.role==='staff';['setOrders','setBook','qrCard','teamCard','faqCard'].forEach(id=>$(id).hidden=staff);$('acctCard').hidden=D.role==='admin';if(!D.canEdit){$('tabInfo').hidden=true}
 if(all&&!firstShown){firstShown=true;if(!hadHash&&(D.settings.orders.on||D.orders.length))show('orders')}};
 const IC=${TOUR_ICONS};
 document.querySelectorAll('dialog').forEach(d=>{const shut=d.close.bind(d);d.close=()=>{if(!d.open||d.classList.contains('out'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){shut();return}d.classList.add('out');setTimeout(()=>{d.classList.remove('out');shut()},190)};d.addEventListener('cancel',e=>{e.preventDefault();d.close()});d.addEventListener('click',e=>{if(e.target===d)d.close()})});
@@ -939,11 +956,11 @@ const SOON={starter:S1,growth:S2,pro:S2.concat(['Sales reports from your POS','M
 const slides=()=>{const own=D.role!=='staff',c=D.cafe.name,first=(document.getElementById('hi').textContent.split(', ')[1]||'');const out=[
 {i:'store',h:'Welcome to hXe'+(first?', '+first:''),p:'This is where you run '+c+'’s website and AI assistant. Here’s a quick tour. It takes about a minute.'},
 {i:'spark',h:'Your AI assistant',p:'It answers customers on your website any time of day, using only '+c+'’s own info.',l:['Answers questions on hours, menu, halal, parking and more','Reminds customers to check allergens with your staff','Takes booking requests for you to confirm','Passes anything it can’t answer to your Inbox']},
-...(D.settings.orders.on?[{i:'bag',h:'Orders',p:'Customers order on your website. New orders pop up in the Orders tab with a sound.',l:['Accept and pick when it’ll be ready, then mark it ready and collected','Busy? Pause new orders, or mark items sold out in one tap','Keep the screen on at the counter, and turn on alerts']}]:[]),{i:'inbox',h:'Inbox',p:'Questions your assistant couldn’t answer land here, with the chat so you can see what was asked.',l:['Reply to the customer if they left a contact','Tap Mark done to clear it']},
+...(D.settings.orders.on?[{i:'bag',h:'Orders',p:'Customers order on your website. New orders pop up in the Orders tab with a sound.',l:['Accept and pick when it’ll be ready, then mark it ready and collected','Busy? Pause new orders, or mark items sold out in one tap','Keep the screen on at the counter, and turn on alerts']}]:[]),{i:'inbox',h:'Inbox',p:'Questions your assistant couldn’t answer land here, with the chat so you can see what was asked.',l:['Tap Answer and teach: your assistant knows the answer from then on','Reply to the customer if they left a contact, then tap Mark done']},
 {i:'cal',h:'Bookings',p:'Booking requests from your website. Nothing is confirmed until you say so.',l:['Confirm or decline each request','Tap Message on WhatsApp: the message is already written','After the visit, mark Came or No-show']}];
 if(own)out.push({i:'edit',h:'Your info',p:'Keep your website and assistant up to date yourself.',l:['Change opening hours or add a holiday notice','Edit prices and allergens, or mark items sold out','Your website and assistant update straight away']});
 if(own)out.push({i:'shield',h:'Settings',p:'Set up how your website works for customers.',l:['Turn online orders and table bookings on or off','Add PayNow and test it with your own bank app','Print QR codes for your counter and tables','Add your staff and change your password']});
-out.push({i:'chart',h:'Report',p:'See how customers use your assistant over 7, 30 or 90 days.',l:['What customers ask about most','Questions your assistant couldn’t answer, so you can add the answers']});
+out.push({i:'chart',h:'Report',p:'See how your café is doing over 7, 30 or 90 days.',l:['Orders, sales, best sellers and customer ratings','What customers ask about most, and questions to answer','Download your orders as a spreadsheet']});
 out.push({i:'shield',h:'What you get on '+(PLAN_N[D.cafe.plan]||'your')+' plan',plan:true});
 out.push(own&&!D.setup.live?{i:'eye',h:'Last step: your checklist',p:'Work through the checklist at the top of your dashboard. When it’s done, hXe switches your website on for customers.'}:{i:'eye',h:'You’re all set',p:'Need something changed? Message hXe on Instagram @hxeai.sg or email hxeai.sg@gmail.com.'});
 return out};
@@ -973,7 +990,7 @@ top.append(l,el('span',OS[o.status],'pill '+({new:'pilot',accepted:'active',read
 c.append(el('div',o.name+' · '+o.phone+' · '+ago(o.created_at)+(o.ready_at&&o.status==='accepted'?' · ready by '+t12(o.ready_at):''),'muted small'));
 const ul=el('ul',null,'oitems');o.items.forEach(it=>{const li=el('li');li.append(el('b',it.q+' ×'),document.createTextNode(' '+it.n));if(it.note)li.append(el('em',' · '+it.note));ul.append(li)});c.append(ul);
 if(o.note)c.append(el('p','Note: '+o.note,'onote'));
-const pv=payOf(o),ft=el('div',null,'ofoot');ft.append(el('b','$'+o.total.toFixed(2)),el('span',pv[0],'pill '+pv[1]));c.append(ft);
+const pv=payOf(o),ft=el('div',null,'ofoot');ft.append(el('b','$'+o.total.toFixed(2)),el('span',pv[0],'pill '+pv[1]));c.append(ft);if(o.rating){const rr=el('p',null,'onote');rr.append(el('span','★★★★★'.slice(0,o.rating)+'☆☆☆☆☆'.slice(0,5-o.rating),'rated'),document.createTextNode(o.feedback?' “'+o.feedback+'”':' Rated by the customer'));c.append(rr)}
 if(o.status==='new'){const pick=el('div',null,'rdy');pick.append(el('span','Accept · ready in','muted small'));[5,10,15,20,30,45].forEach(m=>{const x=el('button',m+' min','ch2'+(m===D.settings.orders.prep?' def':''));x.type='button';x.onclick=()=>oact(o,'accept',m);pick.append(x)});c.append(pick)}
 const row=el('div',null,'acts2');const b=(t,fn,cls)=>{const x=el('button',t,'btn xs '+(cls||'ghost'));x.type='button';x.onclick=fn;row.append(x)};
 if(o.status==='new')b('Decline',()=>oact(o,'decline'));
@@ -1046,6 +1063,26 @@ const renderAcct=()=>{$('acctWho').textContent='Logged in as '+(D.me.name?D.me.n
 $('pwSave').onclick=async()=>{const a=$('pwNew').value;if(a!==$('pwNew2').value){toast('The new passwords don’t match');return}busy($('pwSave'),true);const r=await post('/api/owner/password',{current:$('pwCur').value,next:a,cafe:CAFE||undefined});busy($('pwSave'),false);
 if(r.ok){['pwCur','pwNew','pwNew2'].forEach(id=>$(id).value='');toast('Password changed')}else toast(r.d.message||'Could not change it')};
 tabs.forEach(b=>{if(b.dataset.t==='settings')b.addEventListener('click',qrSite)});if(location.hash==='#settings')setTimeout(qrSite,800);
+/* teach the assistant */
+let teId=null;
+const teach=(q,id)=>{teId=id;$('teQ').value=q||'';$('teA').value='';$('teSub').textContent=id?'Answer once. Your assistant will use your answer next time, and this question leaves your Inbox.':'Answer once. Your assistant will use your answer whenever someone asks this.';$('dTe').showModal();setTimeout(()=>$(q?'teA':'teQ').focus(),50)};
+$('teSave').onclick=async()=>{busy($('teSave'),true);const r=await post('/api/owner/teach',{q:$('teQ').value,a:$('teA').value,id:teId||undefined,cafe:CAFE||undefined});busy($('teSave'),false);
+if(r.ok){$('dTe').close();D.info.faq=r.d.faq.map(x=>({q:x.q,a:x.a}));if(teId){D.inbox=D.inbox.filter(x=>x.id!==teId);renderInbox();counts()}renderFaq();toast('Saved. Your assistant knows this now.')}else toast(r.d.message||'Could not save')};
+$('faqAdd').onclick=()=>teach('',null);
+const renderFaq=()=>{const box=$('faqList');box.textContent='';const F=D.info.faq||[];
+if(!F.length){box.append(el('p','Nothing yet. When you answer a question from your Inbox, it shows up here.','muted small'));return}
+F.forEach((x,i)=>{const r=el('details',null,'faqi');r.append(el('summary',x.q));const a=el('p',x.a);const acts=el('div',null,'acts2');
+const ed=el('button','Edit','btn ghost xs');ed.type='button';ed.onclick=()=>{teach(x.q,null);$('teA').value=x.a};
+let arm=false;const rm=el('button','Remove','btn ghost xs');rm.type='button';rm.onclick=async()=>{if(!arm){arm=true;rm.textContent='Tap again to remove';setTimeout(()=>{arm=false;rm.textContent='Remove'},4000);return}
+const z=await post('/api/owner/faq-remove',{i,q:x.q,cafe:CAFE||undefined});if(z.ok){D.info.faq=z.d.faq.map(y=>({q:y.q,a:y.a}));renderFaq();toast('Removed')}else toast(z.d.message||'Could not remove')};
+acts.append(ed,rm);r.append(a,acts);box.append(r)})};
+/* put hXe on the home screen */
+let installEv=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;$('appBtn').hidden=false;$('appHow').textContent='Install hXe so it opens like an app, straight to your dashboard.'});
+$('appBtn').onclick=async()=>{if(!installEv)return;installEv.prompt();try{const c=await installEv.userChoice;if(c.outcome==='accepted'){$('appBtn').hidden=true;toast('hXe is on your home screen')}}catch(e){}installEv=null};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){$('appCard').hidden=true}
+else if(!/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/android/i.test(navigator.userAgent)){$('appHow').textContent='On your phone, open this page and add it to your home screen. On iPhone: Share, then Add to Home Screen. On Android: menu, then Install app.'}
+else if(/android/i.test(navigator.userAgent)){$('appHow').textContent='Tap your browser menu, then Install app or Add to Home screen. hXe then opens like an app, straight to your dashboard.'}
 const hadHash=!!location.hash;const start=(location.hash||'#inbox').slice(1);show(['orders','inbox','bookings','info','report','settings'].includes(start)?start:'inbox');
 load();`,
   });

@@ -56,6 +56,8 @@ export function buildProfile(cafe) {
   if (!orders.counter && !orders.paynow) orders.counter = true;
   const takesBookings = typeof sb.on === "boolean" ? sb.on : (f["Takes reservations"] || "").toLowerCase() === "yes";
   if (orders.on) ovLines.push("Online ordering: customers can order on this website for " + [orders.pickup && "pickup", orders.dinein && "dine-in at their table"].filter(Boolean).join(" or ") + ", and pay " + [orders.counter && "at the counter", orders.paynow && "by PayNow"].filter(Boolean).join(" or ") + ". Pickup orders are usually ready in about " + orders.prep + " minutes.");
+  const faq = (Array.isArray(ov.faq) ? ov.faq : []).filter((x) => x && x.q && x.a).slice(0, 80);
+  if (faq.length) ovLines.push("Answers from the owner (use these exactly):\n" + faq.map((x) => "Q: " + x.q + "\nA: " + x.a).join("\n"));
   if (ov.closures) ovLines.push("Closures and changes: " + ov.closures);
   if (ov.notice) ovLines.push("Notice to customers: " + ov.notice);
   return {
@@ -76,6 +78,7 @@ export function buildProfile(cafe) {
     bookings: takesBookings,
     book: { max: Math.min(30, Math.max(1, Number(sb.max) || 8)), days: Math.min(60, Math.max(1, Number(sb.days) || 14)) },
     orders,
+    faq: faq.map(({ q, a }) => ({ q, a })),
     bot: f["Assistant name"] || cafe.name,
     theme: THEMES[themeWord] ? themeWord : "pandan",
     good: [
@@ -227,6 +230,8 @@ section.s h2{font-size:clamp(30px,4vw,42px)}
 .item p{color:var(--mut);font-size:14.5px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft)}
+.pop{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font-size:12px;font-weight:650;padding:3px 9px 3px 7px;border-radius:999px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);margin-top:-2px}.pop svg{width:12px;height:12px}
+.faq{display:grid;gap:10px;margin-top:20px;max-width:760px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-weight:400;font-size:20px;line-height:1;color:var(--mut);transition:transform .25s}.faq details[open] summary::after{transform:rotate(45deg)}.faq p{margin:10px 0 0;color:var(--mut)}
 .warn{font-size:13px;color:var(--mut);margin-top:14px}
 .visit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
 .box{background:var(--card);border-radius:22px;padding:22px;box-shadow:inset 0 0 0 1px var(--line)}
@@ -313,7 +318,7 @@ $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent
     ? `<body class="embed">${chat}`
     : `<body>${preview ? `<div class="pv">Preview: only you and the hXe team can see this until the café goes live.</div>` : ""}${p.notice ? `<div class="notice">${esc(p.notice)}</div>` : ""}
 <header><div class="wrap"><span class="mk">${esc(initials(p.name))}</span><span class="nm">${esc(p.name)}</span>
-<nav><a href="#menu">Menu</a><a href="#visit">Visit</a>${p.good.length ? `<a href="#good">Good to know</a>` : ""}</nav></div></header>${trackerBar}
+<nav><a href="#menu">Menu</a><a href="#visit">Visit</a>${p.good.length ? `<a href="#good">Good to know</a>` : ""}${(p.faq || []).length ? `<a href="#faq">Questions</a>` : ""}</nav></div></header>${trackerBar}
 <main>
 <section class="hero"><div class="wrap"><span class="kick" id="now"><span class="dot"></span><span>Hours below</span></span>
 <h1>${esc(p.name)}</h1><p>${esc(p.type)}${p.address ? " · " + esc(p.address.split("\n")[0]) : ""}</p>
@@ -323,13 +328,14 @@ $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent
 <div class="fact"><small>Contact</small><b>${esc(p.phone || (ig ? "@" + ig : "Chat with us"))}</b></div></div></div></section>
 <section class="s" id="menu"><div class="wrap"><h2>Menu</h2><p class="sub">${p.menu.length ? (o.on ? "Tap + to add to your order. Tap an allergen to hide dishes that contain it." : "Tap an allergen to hide dishes that contain it.") : "Ask our assistant what's on today."}</p>
 ${allergens.length ? `<div class="filters" role="group" aria-label="Hide dishes containing">${allergens.map((a) => `<button type="button" class="chip" aria-pressed="false" data-a="${esc(a)}">No ${esc(a.toLowerCase())}</button>`).join("")}</div>` : ""}
-<div class="menu">${p.menu.map((m, i) => `<article class="item${m.sold ? " sold" : ""}${canBuy(m) ? " can" : ""}" data-i="${i}"${canBuy(m) ? ` tabindex="0" aria-label="${esc(m.n)}, ${money(Number(m.p))}. Open to add to your order"` : ""} data-a="${esc((m.a || []).join("|"))}"><div class="top"><h3>${esc(m.n)}</h3><span class="pr">${m.sold ? '<span class="sold-t">Sold out</span>' : money(m.p)}</span></div>${m.d ? `<p>${esc(m.d)}</p>` : ""}${(m.a || []).length ? `<div class="tags">${m.a.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div>` : ""}${canBuy(m) ? `<div class="buy"><button type="button" class="bminus" data-dec aria-label="One less ${esc(m.n)}">${IC.minus}</button><span class="qn">0</span><button type="button" class="bplus" data-inc aria-label="Add ${esc(m.n)}">${IC.plus}</button></div>` : ""}</article>`).join("")}</div>
+<div class="menu">${p.menu.map((m, i) => `<article class="item${m.sold ? " sold" : ""}${canBuy(m) ? " can" : ""}" data-i="${i}"${canBuy(m) ? ` tabindex="0" aria-label="${esc(m.n)}, ${money(Number(m.p))}. Open to add to your order"` : ""} data-a="${esc((m.a || []).join("|"))}"><div class="top"><h3>${esc(m.n)}</h3><span class="pr">${m.sold ? '<span class="sold-t">Sold out</span>' : money(m.p)}</span></div>${(p.popular || []).includes(m.n) && !m.sold ? `<span class="pop">${IC.star || ""}Popular</span>` : ""}${m.d ? `<p>${esc(m.d)}</p>` : ""}${(m.a || []).length ? `<div class="tags">${m.a.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div>` : ""}${canBuy(m) ? `<div class="buy"><button type="button" class="bminus" data-dec aria-label="One less ${esc(m.n)}">${IC.minus}</button><span class="qn">0</span><button type="button" class="bplus" data-inc aria-label="Add ${esc(m.n)}">${IC.plus}</button></div>` : ""}</article>`).join("")}</div>
 ${p.menu.length ? `<p class="warn">Allergen information is a guide. Please tell our staff about any allergy when you order.${p.milk ? " Milk alternatives: " + esc(p.milk) + "." : ""}</p>` : ""}</div></section>
 <section class="s" id="visit"><div class="wrap"><h2>Visit</h2><div class="visit">
 <div class="box"><h3>Opening hours</h3>${hoursRows ? `<table>${hoursRows}</table>` : `<p>Ask our assistant for today's hours.</p>`}${p.closures ? `<p>${esc(p.closures)}</p>` : ""}</div>
 <div class="box"><h3>Find us</h3><p>${esc(p.address || "Message us for our address.")}</p>${p.mrt ? `<p>Nearest MRT: ${esc(p.mrt)}</p>` : ""}${p.parking ? `<p>Parking: ${esc(p.parking)}</p>` : ""}
 <div class="cta">${mapsUrl ? `<a class="btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}${wa ? `<a class="btn o" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp us</a>` : ""}${ig ? `<a class="btn o" href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">Instagram</a>` : ""}${site ? `<a class="btn o" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : ""}</div></div></div></div></section>
 ${p.good.length ? `<section class="s" id="good"><div class="wrap"><h2>Good to know</h2><div class="good">${p.good.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : ""}
+${(p.faq || []).length ? `<section class="s" id="faq"><div class="wrap"><h2>Questions people ask</h2><div class="faq">${p.faq.slice(0, 12).map((x) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("")}</div></div></section>` : ""}
 </main>
 <footer><div class="wrap"><span>© ${new Date().getFullYear()} ${esc(p.name)}</span><span>Website and chat by <a href="/">hXe</a></span></div></footer>
 ${orderMarkup(p)}

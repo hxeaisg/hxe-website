@@ -10,6 +10,7 @@ export const IC = {
   minus: svg('<path d="M5 12h14"/>', 18),
   plus: svg('<path d="M12 5v14M5 12h14"/>', 18),
   clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  star: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
 };
 
 export const orderCss = `
@@ -117,6 +118,12 @@ textarea.inp{height:76px;padding:14px 16px;resize:none}
 .qrc ol{text-align:left;font-size:14px;color:var(--mut);padding-left:20px;display:grid;gap:3px}
 .row2{display:flex;gap:8px;flex-wrap:wrap}.row2 .big{flex:1;min-width:140px;height:50px;font-size:15px}
 .sum{display:grid;gap:6px;font-size:14.5px}.sum div{display:flex;justify-content:space-between;gap:10px}
+.fb{display:grid;gap:12px;padding:18px;border-radius:20px;background:var(--soft);text-align:center}.fb h4{margin:0;font-size:17px}.fb p{margin:-6px 0 0;color:var(--mut);font-size:14px}
+.stars{display:flex;justify-content:center;gap:6px}.stars button{width:46px;height:46px;border:0;border-radius:14px;background:var(--card);color:color-mix(in srgb,var(--ink) 22%,transparent);display:grid;place-items:center;cursor:pointer;transition:transform .15s,color .15s}.stars button svg{width:26px;height:26px}.stars button.on{color:#f0a020}.stars button:active{transform:scale(.9)}
+.fb textarea{width:100%;min-height:70px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;font:inherit;font-size:15px;resize:vertical}
+.rated{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:16px;background:var(--soft);font-size:14.5px}.rated .st{color:#f0a020;letter-spacing:2px}
+.btn2{border:0;border-radius:999px;padding:8px 14px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.ping{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--soft);font-size:14px;color:var(--mut)}.ping .btn2{margin-left:auto}
 .toast{position:fixed;inset:auto auto 96px 50%;margin:0;border:0;transform:translate(-50%,14px) scale(.97);opacity:0;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(420px,calc(100vw - 24px));padding:10px 18px 10px 10px;background:var(--ink);color:var(--bg);border-radius:18px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);font-size:14.5px;line-height:1.35;text-align:left;transition:opacity .25s,transform .4s var(--ease);z-index:90;pointer-events:none;overflow:visible}.toast .ti{flex:none;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:#1f9d62;color:#fff}.toast.err .ti{background:#e5484d}.toast.new .ti{background:#f0a020;color:#1a1200}.toast .tx{display:grid;gap:1px;min-width:0}.toast .tx b{font-weight:600}.toast .tx span{opacity:.72;font-size:13.5px}.toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 @media(prefers-reduced-motion:reduce){dialog.sheet[open],dialog.sheet.out,.dock,.dk.cart,.badge.fresh{animation:none!important}}
 `;
@@ -266,6 +273,16 @@ const ORDER_STEPS=o=>[['Order sent','The café has your order'],['Being prepared
 const OIDX={new:0,accepted:1,ready:2,collected:3};
 const icon=(cls,path)=>{const b=el('div','badge '+cls);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';return b};
 const CHECK='<path class="ck" d="M5 12.5l4.5 4.5L19 7.5"/>',CLOCK='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',CROSS='<path d="M7 7l10 10M17 7 7 17"/>';
+const IC_STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+let actx=null;document.addEventListener('pointerdown',()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}},{passive:true});
+const baseTitle=document.title;let flash=null;
+const readyAlert=d=>{try{navigator.vibrate&&navigator.vibrate([220,120,220])}catch(e){}
+try{if(actx){[0,.18,.36].forEach((w,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=[880,1175,1568][i];g.gain.setValueAtTime(.0001,actx.currentTime+w);g.gain.exponentialRampToValueAtTime(.25,actx.currentTime+w+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+w+.35);o.connect(g).connect(actx.destination);o.start(actx.currentTime+w);o.stop(actx.currentTime+w+.4)})}}catch(e){}
+const msg=d.mode==='dinein'?'Your order is on its way':'Your order is ready to collect';
+try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification(msg,{body:'Order #'+d.code+' · '+d.cafe.name,tag:'hxe-'+d.code})}catch(e){}
+toast(msg+'!');clearInterval(flash);let on=false;flash=setInterval(()=>{on=!on;document.title=on?'● Ready · #'+d.code:baseTitle},1000);setTimeout(()=>{clearInterval(flash);document.title=baseTitle},30000)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&flash){clearInterval(flash);document.title=baseTitle}});
+const seen={};
 const renderTrack=(d,fresh)=>{last=d;const B=$('tBody');B.textContent='';if(!d){B.append(el('p','info','Loading…'));return}
 const o=d.kind==='order';$('tH').textContent=o?'Order '+'#'+d.code:'Booking '+'#'+d.code;
 const bad=['declined','cancelled','no_show'].includes(d.status),done=o?['ready','collected'].includes(d.status):['confirmed','done'].includes(d.status);
@@ -284,6 +301,19 @@ const r2=el('div','row2');r2.append(btn('big o','Save QR',()=>saveQr(qq,d.code))
 else{const msg=d.pay_status==='paid'?'Paid · '+money(d.total)+'. Thank you!':d.pay_status==='claimed'?'Thanks! The café will check your PayNow payment of '+money(d.total)+'.':(d.mode==='dinein'?'Pay '+money(d.total)+' at the counter.':'Pay '+money(d.total)+' when you collect.');B.append(el('div','info',msg))}}
 if(o){const sm=el('div','sum');d.items.forEach(it=>{const r=el('div');r.append(el('span',null,it.q+' × '+it.n+(it.note?' ('+it.note+')':'')),el('span',null,money(it.q*it.p)));sm.append(r)});const tr=el('div');tr.style.fontWeight='650';tr.append(el('span',null,'Total'),el('span',null,money(d.total)));sm.append(tr);B.append(sm)}
 else if(!bad){const sm=el('div','sum');[['When',d.when],['People',String(d.party)],['Name',d.name]].concat(d.note?[['Note',d.note]]:[]).forEach(([k,v])=>{const r=el('div');r.append(el('span',null,k),el('b',null,v));sm.append(r)});B.append(sm)}
+/* tell me when it's ready */
+if(o&&['new','accepted'].includes(d.status)){const pg=el('div','ping');const NT='Notification' in window;
+if(NT&&Notification.permission==='granted'){pg.append(el('span',null,'Keep this page open. We’ll alert you when it’s ready.'))}
+else{pg.append(el('span',null,'Keep this page open. We’ll play a sound when it’s ready.'));if(NT&&Notification.permission!=='denied'){const nb=btn('btn2','Also notify me',async()=>{try{await Notification.requestPermission()}catch(e){}renderTrack(last,false)});pg.append(nb)}}
+B.append(pg)}
+/* rate the order */
+if(o&&d.status==='collected'){if(d.rating){const r=el('div','rated');r.append(el('span','st','★★★★★'.slice(0,d.rating)+'☆☆☆☆☆'.slice(0,5-d.rating)),el('span',null,'Thanks for your rating!'));B.append(r)}
+else{const f=el('div','fb');f.append(el('h4',null,'How was everything?'),el('p',null,'Your rating goes straight to '+d.cafe.name+'.'));let pick=0;const st=el('div','stars');const bs=[];
+const paint=()=>bs.forEach((x,i)=>{x.classList.toggle('on',i<pick);x.setAttribute('aria-pressed',String(i<pick))});
+for(let i=1;i<=5;i++){const x=btn('',null,()=>{pick=i;paint();send.disabled=false});x.innerHTML=IC_STAR;x.setAttribute('aria-label',i+(i===1?' star':' stars'));bs.push(x);st.append(x)}
+const ta=document.createElement('textarea');ta.maxLength=400;ta.placeholder='Anything you’d like the café to know? (optional)';
+const send=btn('big','Send rating',async e=>{const b=e.currentTarget;busy(b,true);const {r,d:x}=await post('/api/track/feedback',{t:cur,rating:pick,comment:ta.value});busy(b,false);if(r.ok){toast('Thanks for your rating!');renderTrack(x,false)}else toast(x.message||'Could not send')});send.disabled=true;
+f.append(st,ta,send);B.append(f)}}
 /* actions */
 const acts=el('div','row2');
 if(!o&&!bad&&d.day)acts.append(btn('big o','Add to calendar',()=>ics(d)));
@@ -298,12 +328,13 @@ const ics=d=>{const [y,mo,da]=d.day.split('-').map(Number),[H,Mi]=d.time.split('
 const f=t=>t.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//hXe//booking//EN','BEGIN:VEVENT','UID:'+d.code+'-'+SL+'@hxe','DTSTAMP:'+f(new Date()),'DTSTART:'+f(start),'DTEND:'+f(end),'SUMMARY:Table at '+d.cafe.name+' ('+d.party+')','LOCATION:'+(d.cafe.address||d.cafe.name).replace(/[,;]/g,' '),'DESCRIPTION:Booking #'+d.code+'. Waiting for the café to confirm on WhatsApp.','END:VEVENT','END:VCALENDAR'].join('\r\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='booking-'+d.code+'.ics';document.body.append(a);a.click();a.remove()};
 const refresh=async()=>{if(!cur)return;try{const r=await fetch('/api/track?t='+encodeURIComponent(cur));if(r.status===404){forget(cur);cur=null;banner();return}if(!r.ok)return;const d=await r.json();
-if(!last||last.status!==d.status||last.pay_status!==d.pay_status)renderTrack(d,false)}catch(e){}};
+if(d.kind==='order'&&d.status==='ready'&&last&&last.status!=='ready')readyAlert(d);seen[cur]=d.status;if(!last||last.status!==d.status||last.pay_status!==d.pay_status)renderTrack(d,false)}catch(e){}};
 const openTrack=(t,d,fresh)=>{cur=t;cancelArm=false;renderTrack(d||null,fresh);show($('sTrack'));if(!d)refresh();clearInterval(timer);timer=setInterval(()=>{if($('sTrack').open)refresh()},8000)};
 /* banner for things still in progress */
 let bannerItem=null;
 const banner=async()=>{const b=$('trk');if(!b)return;const a=tracks();if(!a.length){b.hidden=true;return}
 for(const x of a.slice(0,3)){try{const r=await fetch('/api/track?t='+encodeURIComponent(x.t));if(r.status===404){forget(x.t);continue}const d=await r.json();
+if(d.kind==='order'&&d.status==='ready'&&seen[x.t]&&seen[x.t]!=='ready')readyAlert(d);seen[x.t]=d.status;
 const live=d.kind==='order'?['new','accepted','ready'].includes(d.status):['new','confirmed'].includes(d.status)&&d.day>=new Date().toISOString().slice(0,10);
 if(live){bannerItem=x.t;$('trkT').textContent=(d.kind==='order'?'Order #':'Booking #')+d.code+' · '+(d.kind==='order'?{new:'Waiting for the café',accepted:'Being prepared',ready:d.mode==='dinein'?'On its way':'Ready to collect!'}[d.status]:{new:'Waiting for the café to confirm',confirmed:'Confirmed for '+d.when}[d.status]);b.hidden=false;return}}catch(e){}}
 b.hidden=true};

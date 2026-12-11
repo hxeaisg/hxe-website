@@ -300,7 +300,17 @@ async function cafeSite(req, env, slug) {
   if (!v) return html(messagePage(nonce, "Page not found", "This café page doesn't exist or isn't live yet."), nonce, 404);
   const h = headers(embed);
   if (embed) delete h["x-frame-options"];
-  return new Response(cafePage(nonce, buildProfile(v.cafe), { preview: v.preview, embed }), { headers: h });
+  const prof = buildProfile(v.cafe);
+  prof.popular = [];
+  if (prof.orders.on && !embed) {
+    try {
+      const sold = {};
+      const rows = (await env.DB.prepare("SELECT items FROM orders WHERE cafe_id = ? AND created_at > ? AND status NOT IN ('declined','cancelled') LIMIT 2000").bind(v.cafe.id, Date.now() - 30 * 864e5).all()).results;
+      for (const r of rows) for (const it of JSON.parse(r.items || "[]")) sold[it.n] = (sold[it.n] || 0) + it.q;
+      prof.popular = Object.entries(sold).filter(([, q]) => q >= 3).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n]) => n);
+    } catch {}
+  }
+  return new Response(cafePage(nonce, prof, { preview: v.preview, embed }), { headers: h });
 }
 
 // ---------- accounts ----------
@@ -421,7 +431,13 @@ async function adminApi(req, env, me, path) {
     const cafes = (await db.prepare("SELECT id, slug, name, status, plan, addons, info, created_at FROM cafes ORDER BY created_at DESC").all()).results;
     const users = (await db.prepare("SELECT id, email, name, role, cafe_id, pw_hash IS NULL AS pending, last_login_at FROM users WHERE role <> 'admin' ORDER BY created_at").all()).results;
     const signups = (await db.prepare("SELECT id, cafe_name, contact_name, email, phone, plan, plan_text, answers, created_at FROM signups WHERE status = 'new' ORDER BY created_at DESC LIMIT 50").all()).results;
-    return json({ cafes, users, signups });
+    const since = Date.now() - 7 * 864e5, by = (rows) => Object.fromEntries(rows.map((r) => [r.cafe_id, r]));
+    const ord = by((await db.prepare("SELECT cafe_id, COUNT(*) AS n, SUM(total_cents) AS c, AVG(rating) AS r, COUNT(rating) AS rn FROM orders WHERE created_at > ? AND status NOT IN ('declined','cancelled') GROUP BY cafe_id").bind(since).all()).results);
+    const ch = by((await db.prepare("SELECT cafe_id, COUNT(*) AS n FROM chats WHERE started_at > ? GROUP BY cafe_id").bind(since).all()).results);
+    const open = by((await db.prepare("SELECT cafe_id, COUNT(*) AS n FROM messages WHERE role = 'user' AND handoff = 1 AND resolved = 0 GROUP BY cafe_id").all()).results);
+    const bk = by((await db.prepare("SELECT cafe_id, COUNT(*) AS n FROM bookings WHERE status = 'new' GROUP BY cafe_id").all()).results);
+    const health = Object.fromEntries(cafes.map((c) => [c.id, { orders: ord[c.id]?.n || 0, sales: (ord[c.id]?.c || 0) / 100, rating: ord[c.id]?.rn ? Math.round(ord[c.id].r * 10) / 10 : null, chats: ch[c.id]?.n || 0, open: open[c.id]?.n || 0, bookings: bk[c.id]?.n || 0 }]));
+    return json({ cafes, users, signups, health });
   }
   if (path === "/api/admin/chats" && req.method === "GET") {
     const cafeId = new URL(req.url).searchParams.get("cafe") || "";
@@ -583,7 +599,7 @@ export default {
       try { return await cafeSite(req, env, cm[1]); } catch (e) { console.error("cafe page", String(e && e.stack || e)); return json({ error: true }, 500); }
     }
     if (pathname === "/embed.js") return new Response(embedJs(new URL(req.url).origin), { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" } });
-    if (/^\/api\/(order|book|track(\/(paid|cancel))?)$/.test(pathname)) {
+    if (/^\/api\/(order|book|track(\/(paid|cancel|feedback))?)$/.test(pathname)) {
       if (!env.DB) return json({ error: "not_configured" }, 503);
       try { return await customerApi(req, env, pathname, visibleCafe); } catch (e) { console.error("customer api", pathname, String(e && e.stack || e)); return json({ error: true, message: "Something went wrong on our side. Please try again." }, 500); }
     }

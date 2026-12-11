@@ -47,7 +47,7 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
     // Orders: everything still in progress, plus today's finished ones (Singapore day)
     const dayStart = Date.parse(sgNow().date + "T00:00:00+08:00");
     const orders = (await db
-      .prepare("SELECT id, code, items, total_cents, mode, table_no, pickup, name, phone, note, pay_method, pay_status, status, ready_at, created_at, updated_at FROM orders WHERE cafe_id = ? AND (status IN ('new','accepted','ready') OR created_at > ?) ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'accepted' THEN 1 WHEN 'ready' THEN 2 ELSE 3 END, created_at DESC LIMIT 80")
+      .prepare("SELECT id, code, items, total_cents, mode, table_no, pickup, name, phone, note, pay_method, pay_status, status, ready_at, created_at, updated_at, rating, feedback FROM orders WHERE cafe_id = ? AND (status IN ('new','accepted','ready') OR created_at > ?) ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'accepted' THEN 1 WHEN 'ready' THEN 2 ELSE 3 END, created_at DESC LIMIT 80")
       .bind(cafe.id, dayStart).all()).results.map((o) => ({ ...o, items: JSON.parse(o.items || "[]"), total: o.total_cents / 100 }));
     const today = await db
       .prepare("SELECT COUNT(*) AS n, SUM(total_cents) AS c FROM orders WHERE cafe_id = ? AND created_at > ? AND status NOT IN ('declined','cancelled')")
@@ -80,6 +80,8 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
       for (const it of JSON.parse(o.items || "[]")) { const k = it.n; sold[k] = sold[k] || { n: k, q: 0, sales: 0 }; sold[k].q += it.q; sold[k].sales += it.q * it.p; }
     }
     const topItems = Object.values(sold).sort((a, b) => b.q - a.q).slice(0, 8);
+    const rate = await db.prepare("SELECT AVG(rating) AS r, COUNT(rating) AS n FROM orders WHERE cafe_id = ? AND rated_at > ?").bind(cafe.id, since).first();
+    const reviews = (await db.prepare("SELECT code, name, rating, feedback, rated_at FROM orders WHERE cafe_id = ? AND rated_at > ? AND feedback IS NOT NULL ORDER BY rated_at DESC LIMIT 8").bind(cafe.id, since).all()).results;
     const team = me.role === "staff" ? [] : (await db
       .prepare("SELECT id, name, email, role, pw_hash IS NULL AS pending, last_login_at FROM users WHERE cafe_id = ? ORDER BY role, created_at")
       .bind(cafe.id).all()).results;
@@ -101,7 +103,7 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
       cafe: { id: cafe.id, name: cafe.name, slug: cafe.slug, status: cafe.status, plan: cafe.plan },
       role: me.role,
       canEdit: me.role !== "staff",
-      info: { hours: p.hours, menu: p.menu, closures: p.closures, notice: p.notice, bookings: p.bookings, days: ALL_DAYS },
+      info: { hours: p.hours, menu: p.menu, closures: p.closures, notice: p.notice, bookings: p.bookings, days: ALL_DAYS, faq: p.faq },
       settings: { orders: p.orders, bookings: { on: p.bookings, max: p.book.max, days: p.book.days } },
       me: { id: me.id, name: me.name, email: me.email, role: me.role },
       team,
@@ -120,6 +122,7 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
         bookings: { total: bk?.total || 0, ok: bk?.ok || 0, people: bk?.people || 0 },
         orders: { total: ord?.n || 0, sales: (ord?.c || 0) / 100 },
         topItems,
+        rating: { avg: rate?.n ? Math.round(rate.r * 10) / 10 : null, n: rate?.n || 0, reviews: reviews.map((x) => ({ code: x.code, name: String(x.name || "").split(" ")[0], rating: x.rating, text: x.feedback, at: x.rated_at })) },
       },
     });
   }
@@ -137,6 +140,19 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
     const pn = cleanPaynow({ type: url.searchParams.get("type"), id: url.searchParams.get("id"), name: url.searchParams.get("name") });
     if (pn.error) return fail(pn.error);
     return json({ svg: paynowQr(pn, null, null) });
+  }
+
+  // Orders as a spreadsheet (CSV) for the owner's accounts
+  if (path === "/api/owner/export" && req.method === "GET") {
+    if (me.role === "staff") return fail("Only the owner can download orders.", 403);
+    const d = Math.min(366, Math.max(1, Math.floor(Number(url.searchParams.get("days")) || 30)));
+    const rows = (await db.prepare("SELECT * FROM orders WHERE cafe_id = ? AND created_at > ? ORDER BY created_at DESC LIMIT 5000").bind(cafe.id, now() - d * 86400000).all()).results;
+    const cell = (v) => { let x = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+    const sg = (t) => new Date(t + 8 * 3600000).toISOString().replace("T", " ").slice(0, 16);
+    const head = ["Date and time", "Order", "Status", "Type", "Table", "Name", "Phone", "Items", "Total (SGD)", "Payment", "Paid", "Rating", "Feedback"];
+    const lines = [head.join(",")].concat(rows.map((o) => [sg(o.created_at), "#" + o.code, o.status, o.mode === "dinein" ? "Table" : "Pickup", o.table_no || "", o.name, o.phone, JSON.parse(o.items || "[]").map((i) => i.q + " x " + i.n + (i.note ? " (" + i.note + ")" : "")).join("; "), (o.total_cents / 100).toFixed(2), o.pay_method === "paynow" ? "PayNow" : "Counter", o.pay_status === "paid" ? "Yes" : "No", o.rating || "", o.feedback || ""].map(cell).join(",")));
+    await audit(db, me, "orders_exported", String(d), cafe.id);
+    return new Response("\ufeff" + lines.join("\r\n"), { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${cafe.slug}-orders-${sgNow().date}.csv"`, "cache-control": "no-store" } });
   }
 
   // QR codes to print: the café's website, and one per table for ordering at the table
@@ -239,6 +255,34 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
     return json({ ok: true });
   }
 
+  // Teach the assistant: the owner answers a question once, and the assistant uses it from then on
+  if (path === "/api/owner/teach" || path === "/api/owner/faq-remove") {
+    if (me.role === "staff") return fail("Only the owner can change what the assistant says.", 403);
+    let info = {};
+    try { info = JSON.parse(cafe.info || "{}"); } catch {}
+    info.overrides = info.overrides || {};
+    const faq = Array.isArray(info.overrides.faq) ? info.overrides.faq : [];
+    if (path === "/api/owner/faq-remove") {
+      const i = Number(body.i);
+      if (!faq[i] || faq[i].q !== body.q) return fail("That answer changed. Refresh and try again.", 409);
+      faq.splice(i, 1);
+    } else {
+      const q = String(body.q || "").replace(/\s+/g, " ").trim().slice(0, 200), a = String(body.a || "").trim().slice(0, 600);
+      const q2 = q.charAt(0).toUpperCase() + q.slice(1);
+      if (q.length < 3) return fail("Add the question.");
+      if (a.length < 2) return fail("Add your answer.");
+      const k = q.toLowerCase(), at = faq.findIndex((x) => x.q.toLowerCase() === k);
+      if (at >= 0) faq.splice(at, 1);
+      faq.unshift({ q: q2, a, at: now() });
+      if (faq.length > 80) faq.length = 80;
+      if (body.id) await db.prepare("UPDATE messages SET resolved = 1 WHERE id = ? AND cafe_id = ? AND role = 'user'").bind(Number(body.id) || 0, cafe.id).run();
+    }
+    info.overrides.faq = faq;
+    await db.prepare("UPDATE cafes SET info = ? WHERE id = ?").bind(JSON.stringify(info), cafe.id).run();
+    await audit(db, me, path === "/api/owner/teach" ? "assistant_taught" : "answer_removed", "", cafe.id);
+    return json({ ok: true, faq });
+  }
+
   // Change your own password (signs out your other devices)
   if (path === "/api/owner/password") {
     const row = await db.prepare("SELECT pw_hash FROM users WHERE id = ?").bind(me.id).first();
@@ -318,7 +362,7 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
     })).filter((m) => m.n);
     let info = {};
     try { info = JSON.parse(cafe.info || "{}"); } catch {}
-    info.overrides = { hours, menu, closures: str(body.closures, 500), notice: str(body.notice, 200) };
+    info.overrides = { ...(info.overrides || {}), hours, menu, closures: str(body.closures, 500), notice: str(body.notice, 200) };
     info.setup = info.setup || {};
     if (!info.setup.info_at) info.setup.info_at = now();
     await db.prepare("UPDATE cafes SET info = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify(info), now(), cafe.id).run();

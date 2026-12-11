@@ -78,6 +78,7 @@ const orderView = (o, p, withQr) => {
   const v = {
     kind: "order", code: o.code, status: o.status, mode: o.mode, table: o.table_no, pickup: o.pickup, ready_at: o.ready_at,
     pay_method: o.pay_method, pay_status: o.pay_status, total: o.total_cents / 100, items, name: o.name, note: o.note, created_at: o.created_at,
+    rating: o.rating || null,
     cafe: { name: p.name, slug: p.slug, phone: p.phone },
   };
   if (withQr && o.pay_method === "paynow" && o.pay_status !== "paid" && !["declined", "cancelled"].includes(o.status) && p.orders.paynow)
@@ -190,7 +191,7 @@ export async function customerApi(req, env, path, visibleCafe) {
     return json({ token, ...bookingView(row, p) });
   }
 
-  if (path === "/api/track" || path === "/api/track/paid" || path === "/api/track/cancel") {
+  if (path === "/api/track" || path === "/api/track/paid" || path === "/api/track/cancel" || path === "/api/track/feedback") {
     const token = String(req.method === "GET" ? new URL(req.url).searchParams.get("t") || "" : b.t || "");
     if (!/^[A-Za-z0-9_-]{20,64}$/.test(token)) return fail("Not found.", 404);
     const h = await sha256(token);
@@ -204,6 +205,14 @@ export async function customerApi(req, env, path, visibleCafe) {
     if (path === "/api/track/paid" && req.method === "POST") {
       if (!order || order.pay_method !== "paynow") return fail("Not found.", 404);
       if (order.pay_status === "unpaid") await db.prepare("UPDATE orders SET pay_status = 'claimed', updated_at = ? WHERE id = ?").bind(t, order.id).run();
+    }
+    if (path === "/api/track/feedback" && req.method === "POST") {
+      if (!order || order.status !== "collected") return fail("You can rate an order once you have it.", 409);
+      if (order.rating) return fail("Thanks, you've already rated this order.", 409);
+      const rating = Math.floor(Number(b.rating));
+      if (!(rating >= 1 && rating <= 5)) return fail("Pick 1 to 5 stars.");
+      const comment = String(b.comment || "").replace(/\s+/g, " ").trim().slice(0, 400);
+      await db.prepare("UPDATE orders SET rating = ?, feedback = ?, rated_at = ? WHERE id = ?").bind(rating, comment || null, t, order.id).run();
     }
     if (path === "/api/track/cancel" && req.method === "POST") {
       if (order) {
