@@ -9,6 +9,29 @@ const SKIP_FOR_AI = new Set(["Choose your plan", "Reports and consent"]);
 const PRIVATE_FIELDS = new Set(["Contact person", "Role", "Email", "Channels", "Websites they like", "Logo and photos", "Brand colours", "Photo mood", "Home page leads with"]);
 
 export const ALL_DAYS = DAYS;
+// The vibe answers pick a starting look when the owner left the theme or font to us.
+// Keep in step with VIBE_LOOK in site/index.html, which suggests the same look during sign-up.
+const VIBE_THEME = { "Cosy and warm": "kopi", "Minimal and clean": "ocean", "Industrial": "midnight", "Green and tropical": "pandan", "Old-school heritage": "kopi", "Playful and colourful": "blossom", "Luxe and elegant": "midnight", "Rustic and wooden": "terracotta", "Japanese-inspired": "matcha", "Korean-inspired": "lavender" };
+const KNOWN_THEME = { "Coffee": "kopi", "Specialty tea": "matcha", "Cakes and bakes": "blossom", "Desserts": "blossom", "Healthy bowls": "pandan", "Local favourites (kaya toast, kopi)": "kopi", "Dinner and drinks": "midnight", "Brunch": "terracotta" };
+const VIBE_FONT = { "Cosy and warm": "classic", "Old-school heritage": "classic", "Rustic and wooden": "classic", "Minimal and clean": "modern", "Industrial": "modern", "Japanese-inspired": "modern", "Korean-inspired": "modern", "Green and tropical": "friendly", "Playful and colourful": "friendly", "Luxe and elegant": "elegant" };
+export function vibeLook(feel, known, mood) {
+  const has = (list, v) => (list || "").includes(v);
+  const score = {};
+  const add = (t, n) => { if (t) score[t] = (score[t] || 0) + n; };
+  Object.keys(VIBE_THEME).forEach((k, i) => { if (has(feel, k)) add(VIBE_THEME[k], 3 - i * 0.01); });
+  Object.keys(KNOWN_THEME).forEach((k) => { if (has(known, k)) add(KNOWN_THEME[k], 1); });
+  if (/dark and moody/i.test(mood || "")) add("midnight", 2);
+  const theme = Object.keys(score).sort((a, b) => score[b] - score[a])[0] || "";
+  const font = (Object.keys(VIBE_FONT).find((k) => has(feel, k)) && VIBE_FONT[Object.keys(VIBE_FONT).find((k) => has(feel, k))]) || "";
+  return { theme, font };
+}
+const FONTS = {
+  classic: { face: ["Fraunces", "Fraunces-Variable.woff2"], head: "Fraunces,Georgia,serif", body: "", w: 600, ls: "-.02em" },
+  modern: { face: null, head: "", body: "", w: 650, ls: "-.035em" },
+  friendly: { face: ["Nunito", "Nunito-Variable.woff2"], head: "Nunito,ui-rounded,system-ui,sans-serif", body: "Nunito,ui-rounded,system-ui,sans-serif", w: 800, ls: "-.02em" },
+  elegant: { face: ["Playfair Display", "PlayfairDisplay-Variable.woff2"], head: '"Playfair Display",Georgia,serif', body: "", w: 700, ls: "-.015em" },
+};
+
 export function buildProfile(cafe) {
   let info = {};
   try { info = JSON.parse(cafe.info || "{}"); } catch {}
@@ -37,6 +60,8 @@ export function buildProfile(cafe) {
     }
   }
   const themeWord = String(f["Theme"] || "").split(" ")[0].toLowerCase();
+  const fontWord = String(f["Font style"] || "").split(" ")[0].toLowerCase();
+  const look = vibeLook(f["Ambience"], f["Known for"], f["Photo mood"]);
   // the owner's own edits from the dashboard win over the original answers
   const ov = info.overrides || {};
   const finalHours = ov.hours && typeof ov.hours === "object" ? ov.hours : hours;
@@ -83,7 +108,8 @@ export function buildProfile(cafe) {
     orders,
     faq: faq.map(({ q, a }) => ({ q, a })),
     bot: f["Assistant name"] || cafe.name,
-    theme: THEMES[themeWord] ? themeWord : "pandan",
+    theme: THEMES[themeWord] ? themeWord : look.theme || "pandan",
+    font: FONTS[fontWord] ? fontWord : look.font || "modern",
     good: [
       ["Pets", f["Pets"]], ["Wi-Fi", f["Wi-Fi"]], ["Laptops", f["Laptops"]], ["Halal", f["Halal status"]],
       ["Payment", [f["Payment methods"], f["Other payment methods"]].filter(Boolean).join(", ")], ["Service charge and GST", f["Service charge / GST"]],
@@ -167,6 +193,7 @@ const ALLERGEN_ORDER = ["Gluten", "Dairy", "Egg", "Nuts", "Peanuts", "Soy", "Ses
 
 export function cafePage(nonce, p, { preview = false, embed = false } = {}) {
   const t = THEMES[p.theme] || THEMES.pandan;
+  const fo = FONTS[p.font] || FONTS.modern;
   const allergens = ALLERGEN_ORDER.filter((a) => p.menu.some((m) => (m.a || []).includes(a))).concat(
     [...new Set(p.menu.flatMap((m) => m.a || []))].filter((a) => !ALLERGEN_ORDER.includes(a))
   );
@@ -191,11 +218,13 @@ export function cafePage(nonce, p, { preview = false, embed = false } = {}) {
 
   const css = `
 @font-face{font-family:Geist;src:url(/fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+${fo.face ? `@font-face{font-family:"${fo.face[0]}";src:url(/fonts/${fo.face[1]}) format("woff2");font-weight:200 900;font-display:swap}` : ""}
 *{box-sizing:border-box;margin:0;min-width:0}
 :root{--g:${t.g};--on:${onColor(t.g)};--bg:${t.bg};--ink:${t.ink};--card:${t.card};--ac:${t.ac};--soft:${t.soft};--mut:color-mix(in srgb,var(--ink) 58%,var(--bg));--line:color-mix(in srgb,var(--ink) 12%,var(--bg));--ease:cubic-bezier(.16,1,.3,1)}
 body{font:16px/1.55 Geist,ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;color:inherit}
-h1,h2,h3{letter-spacing:-.035em;line-height:1.05;font-weight:650;text-wrap:balance}
+h1,h2,h3{letter-spacing:${fo.ls};line-height:1.05;font-weight:${fo.w};text-wrap:balance${fo.head ? ";font-family:" + fo.head : ""}}${fo.body ? `
+body{font-family:${fo.body}}` : ""}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
 .pv{background:#0a0a0a;color:#fff;text-align:center;font-size:13.5px;padding:9px 16px}
 .notice{background:var(--g);color:var(--on);text-align:center;font-size:14.5px;font-weight:500;padding:10px 16px}

@@ -959,7 +959,7 @@ nav.hide{transform:translateY(-100%)}
 .obyo{margin-top:4px}
 .oplan.byoc ul{border-top-style:dashed}
 @media(max-width:700px){.byo{padding:20px}.byo-tot .btn{width:100%}}
-</style>
+.thpick .sug{position:absolute;top:-8px;right:-4px;font-style:normal;font-size:10.5px;font-weight:600;background:#0a0a0a;color:#fff;padding:2px 7px;border-radius:999px}</style>
 </head>
 <body>
 <nav class="dark">
@@ -1352,31 +1352,6 @@ nav.hide{transform:translateY(-100%)}
       <div class="f"><span>Where should customers chat with your assistant?</span><div class="chk"><label><input type="checkbox" name="Channels" value="Website">Website</label><label><input type="checkbox" name="Channels" value="Table QR code">Table QR code</label><label data-need="whatsapp"><input type="checkbox" name="Channels" value="WhatsApp (when it launches)">WhatsApp (coming soon)</label><label><input type="checkbox" name="Channels" value="Instagram">Instagram</label></div></div>
       <p class="err" id="err1" hidden>Please enter your business name.</p>
     </fieldset>
-    <fieldset data-s="Website and branding" hidden>
-      <legend>Website and branding</legend>
-      <div class="f"><span>What do you need?</span>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="Website" value="Build me a new website with the chat built in"><b>A new website</b><span>We design and build it in your style, with the AI chat built in. S$490 one-time, or S$45 a month for 12 months.</span></label>
-          <label class="opt"><input type="radio" name="Website" value="Add the chat to my existing website"><b>Add chat to my website</b><span>Keep your current site. We add the chat button to it, at no extra cost.</span></label>
-          <label class="opt"><input type="radio" name="Website" value="No website: QR code only"><b>No website for now</b><span>Customers chat and order through a table QR code.</span></label>
-        </div>
-      </div>
-      <div class="f"><span>Pick a starting look (we'll tailor it to your brand)</span><div class="thpick">
-        <label><input type="radio" name="Theme" value="Pandan (green and cream)"><i style="--a:#2f5e46;--b:#f7f1e6"></i>Pandan</label>
-        <label><input type="radio" name="Theme" value="Kopi (brown and latte)"><i style="--a:#6b4226;--b:#f6efe8"></i>Kopi</label>
-        <label><input type="radio" name="Theme" value="Ocean (blue and white)"><i style="--a:#1f5f8b;--b:#f2f6f9"></i>Ocean</label>
-        <label><input type="radio" name="Theme" value="Blossom (pink and blush)"><i style="--a:#c2547a;--b:#fbf3f5"></i>Blossom</label>
-        <label><input type="radio" name="Theme" value="Midnight (dark and gold)"><i style="--a:#e9c46a;--b:#15161a"></i>Midnight</label>
-        <label><input type="radio" name="Theme" value="Match my own brand colours"><i style="background:conic-gradient(#e4572e,#f2b632,#2fbf71,#1f5f8b,#c2547a,#e4572e)"></i>My brand</label>
-      </div></div>
-      <div class="g2">
-        <div class="f"><label for="o_font">Font style</label><select id="o_font" name="Font style"><option value="">Choose…</option><option>Classic (elegant serif headings)</option><option>Modern (clean and bold)</option><option>Friendly (soft and rounded)</option><option>Elegant (fine serif)</option><option>Not sure, you decide</option></select></div>
-        <div class="f"><label for="o_brand">Brand colours (if you have them)</label><input type="text" id="o_brand" name="Brand colours" placeholder="e.g. dark green and cream"></div>
-        <div class="f"><label for="o_bot">Name for your chat assistant</label><input type="text" id="o_bot" name="Assistant name" placeholder="e.g. Pandan &amp; Co. or a fun name"></div>
-        <div class="f"><label for="o_logo">Logo and photos</label><select id="o_logo" name="Logo and photos"><option value="">Choose…</option><option>I'll send them by email</option><option>I'll send them on Instagram</option><option>Ask me for them later</option><option>I don't have a logo yet</option><option value="__other">Other…</option></select><input type="text" class="oth" name="Logo and photos" placeholder="Paste a link, e.g. Google Drive" hidden></div>
-      </div>
-      <div class="f"><label for="o_like">Websites you like the look of (optional)</label><textarea id="o_like" name="Websites they like"></textarea></div>
-    </fieldset>
     <fieldset data-s="Your café's vibe" hidden>
       <legend>Your café's vibe</legend>
       <p class="hint" style="margin:0">Tap what fits. We use it to design a site that feels like your café, and to give your assistant the right voice.</p>
@@ -1387,6 +1362,34 @@ nav.hide{transform:translateY(-100%)}
       <div class="f"><span>Your story</span><div class="chk"><label><input type="checkbox" name="Our story" value="Family-run">Family-run</label><label><input type="checkbox" name="Our story" value="Started by friends">Started by friends</label><label><input type="checkbox" name="Our story" value="Home baker that grew">Home baker that grew</label><label><input type="checkbox" name="Our story" value="Second-generation business">Second-generation business</label><label><input type="checkbox" name="Our story" value="Run by a café group">Run by a café group</label><label><input type="checkbox" name="Our story" value="Brand new this year">Brand new this year</label><label><input type="checkbox" name="Our story" value="__other" class="othc">Other</label></div><input type="text" class="oth" name="Our story" placeholder="e.g. started as a market stall" hidden></div>
       <div class="f"><span>Photo style for your site</span><div class="chk"><label><input type="radio" name="Photo mood" value="Bright and airy" style="accent-color:#0a0a0a;width:18px;height:18px">Bright and airy</label><label><input type="radio" name="Photo mood" value="Warm and cosy" style="accent-color:#0a0a0a;width:18px;height:18px">Warm and cosy</label><label><input type="radio" name="Photo mood" value="Dark and moody" style="accent-color:#0a0a0a;width:18px;height:18px">Dark and moody</label><label><input type="radio" name="Photo mood" value="Film and vintage" style="accent-color:#0a0a0a;width:18px;height:18px">Film and vintage</label><label><input type="radio" name="Photo mood" value="Not sure, you decide" style="accent-color:#0a0a0a;width:18px;height:18px">Not sure, you decide</label><label><input type="radio" name="Photo mood" value="__other" class="othc" style="accent-color:#0a0a0a;width:18px;height:18px">Other</label></div><input type="text" class="oth" name="Photo mood" placeholder="Describe it" hidden></div>
       <div class="f"><span>What should your home page show first?</span><div class="chk"><label><input type="radio" name="Home page leads with" value="Our menu" style="accent-color:#0a0a0a;width:18px;height:18px">Our menu</label><label><input type="radio" name="Home page leads with" value="Order online" style="accent-color:#0a0a0a;width:18px;height:18px">Order online</label><label><input type="radio" name="Home page leads with" value="Our story and space" style="accent-color:#0a0a0a;width:18px;height:18px">Our story and space</label><label><input type="radio" name="Home page leads with" value="Photos of our food" style="accent-color:#0a0a0a;width:18px;height:18px">Photos of our food</label><label><input type="radio" name="Home page leads with" value="Not sure, you decide" style="accent-color:#0a0a0a;width:18px;height:18px">Not sure, you decide</label><label><input type="radio" name="Home page leads with" value="__other" class="othc" style="accent-color:#0a0a0a;width:18px;height:18px">Other</label></div><input type="text" class="oth" name="Home page leads with" placeholder="Describe it" hidden></div>
+    </fieldset>
+    <fieldset data-s="Website and branding" hidden>
+      <legend>Website and branding</legend>
+      <div class="f"><span>What do you need?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Website" value="Build me a new website with the chat built in"><b>A new website</b><span>We design and build it in your style, with the AI chat built in. S$490 one-time, or S$45 a month for 12 months.</span></label>
+          <label class="opt"><input type="radio" name="Website" value="Add the chat to my existing website"><b>Add chat to my website</b><span>Keep your current site. We add the chat button to it, at no extra cost.</span></label>
+          <label class="opt"><input type="radio" name="Website" value="No website: QR code only"><b>No website for now</b><span>Customers chat and order through a table QR code.</span></label>
+        </div>
+      </div>
+      <div class="f"><span>Pick a starting look (we'll tailor it to your brand)</span><p class="hint2" id="lookHint" hidden>We picked a look and font to match your café's vibe. Change them if you like.</p><div class="thpick">
+        <label><input type="radio" name="Theme" value="Pandan (green and cream)"><i style="--a:#2f5e46;--b:#f7f1e6"></i>Pandan</label>
+        <label><input type="radio" name="Theme" value="Kopi (brown and latte)"><i style="--a:#6b4226;--b:#f6efe8"></i>Kopi</label>
+        <label><input type="radio" name="Theme" value="Ocean (blue and white)"><i style="--a:#1f5f8b;--b:#f2f6f9"></i>Ocean</label>
+        <label><input type="radio" name="Theme" value="Blossom (pink and blush)"><i style="--a:#c2547a;--b:#fbf3f5"></i>Blossom</label>
+        <label><input type="radio" name="Theme" value="Midnight (dark and gold)"><i style="--a:#e9c46a;--b:#15161a"></i>Midnight</label>
+        <label><input type="radio" name="Theme" value="Matcha (green tea and cream)"><i style="--a:#5f7f45;--b:#f4f5ec"></i>Matcha</label>
+        <label><input type="radio" name="Theme" value="Terracotta (clay and cream)"><i style="--a:#b5532f;--b:#fbf3ec"></i>Terracotta</label>
+        <label><input type="radio" name="Theme" value="Lavender (purple and soft white)"><i style="--a:#6c5ba7;--b:#f6f4fb"></i>Lavender</label>
+        <label><input type="radio" name="Theme" value="Match my own brand colours"><i style="background:conic-gradient(#e4572e,#f2b632,#2fbf71,#1f5f8b,#c2547a,#e4572e)"></i>My brand</label>
+      </div></div>
+      <div class="g2">
+        <div class="f"><label for="o_font">Font style</label><select id="o_font" name="Font style"><option value="">Choose…</option><option>Classic (elegant serif headings)</option><option>Modern (clean and bold)</option><option>Friendly (soft and rounded)</option><option>Elegant (fine serif)</option><option>Not sure, you decide</option></select></div>
+        <div class="f"><label for="o_brand">Brand colours (if you have them)</label><input type="text" id="o_brand" name="Brand colours" placeholder="e.g. dark green and cream"></div>
+        <div class="f"><label for="o_bot">Name for your chat assistant</label><input type="text" id="o_bot" name="Assistant name" placeholder="e.g. Pandan &amp; Co. or a fun name"></div>
+        <div class="f"><label for="o_logo">Logo and photos</label><select id="o_logo" name="Logo and photos"><option value="">Choose…</option><option>I'll send them by email</option><option>I'll send them on Instagram</option><option>Ask me for them later</option><option>I don't have a logo yet</option><option value="__other">Other…</option></select><input type="text" class="oth" name="Logo and photos" placeholder="Paste a link, e.g. Google Drive" hidden></div>
+      </div>
+      <div class="f"><label for="o_like">Websites you like the look of (optional)</label><textarea id="o_like" name="Websites they like"></textarea></div>
     </fieldset>
     <fieldset data-s="Opening hours and location" hidden>
       <legend>Opening hours and location</legend>
@@ -1724,6 +1727,20 @@ const load=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}c
  if(o){oform.querySelectorAll('[name]').forEach((el,i)=>{if(!(i in o.f))return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!o.f[i];else el.value=o.f[i]});
   oform.querySelectorAll('[data-h]').forEach(el=>{const v=o.h[el.dataset.h];if(v===undefined)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v})}
  itemsBox.textContent='';((o&&o.items&&o.items.length)?o.items:[{}]).forEach(addItem)};
+/* the vibe suggests a starting look; keep in step with VIBE_THEME etc. in worker/cafe.js */
+const VIBE_THEME={'Cosy and warm':'kopi','Minimal and clean':'ocean','Industrial':'midnight','Green and tropical':'pandan','Old-school heritage':'kopi','Playful and colourful':'blossom','Luxe and elegant':'midnight','Rustic and wooden':'terracotta','Japanese-inspired':'matcha','Korean-inspired':'lavender'};
+const KNOWN_THEME={'Coffee':'kopi','Specialty tea':'matcha','Cakes and bakes':'blossom','Desserts':'blossom','Healthy bowls':'pandan','Local favourites (kaya toast, kopi)':'kopi','Dinner and drinks':'midnight','Brunch':'terracotta'};
+const VIBE_FONT={'Cosy and warm':'classic','Old-school heritage':'classic','Rustic and wooden':'classic','Minimal and clean':'modern','Industrial':'modern','Japanese-inspired':'modern','Korean-inspired':'modern','Green and tropical':'friendly','Playful and colourful':'friendly','Luxe and elegant':'elegant'};
+const FONT_OPT={classic:'Classic (elegant serif headings)',modern:'Modern (clean and bold)',friendly:'Friendly (soft and rounded)',elegant:'Elegant (fine serif)'};
+const vals=n=>[...oform.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value);
+const vibeLook=()=>{const feel=vals('Ambience'),known=vals('Known for'),mood=vals('Photo mood'),sc={};const add=(t,n)=>{if(t)sc[t]=(sc[t]||0)+n};
+ Object.keys(VIBE_THEME).forEach((k,i)=>{if(feel.includes(k))add(VIBE_THEME[k],3-i*.01)});Object.keys(KNOWN_THEME).forEach(k=>{if(known.includes(k))add(KNOWN_THEME[k],1)});if(mood.includes('Dark and moody'))add('midnight',2);
+ const fk=Object.keys(VIBE_FONT).find(k=>feel.includes(k));return{theme:Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0]||'',font:fk?VIBE_FONT[fk]:''}};
+const suggestLook=()=>{const L=vibeLook();oform.querySelectorAll('.thpick .sug').forEach(x=>x.remove());let did=false;
+ if(L.theme){const r=[...oform.querySelectorAll('input[name="Theme"]')].find(x=>x.value.toLowerCase().startsWith(L.theme+' '));if(r){r.closest('label').insertAdjacentHTML('beforeend','<em class="sug">Suggested</em>');const c=oform.querySelector('input[name="Theme"]:checked');if(!c||c.dataset.auto==='1'){if(c)delete c.dataset.auto;r.checked=true;r.dataset.auto='1';did=true}}}
+ if(L.font){const fs=$('o_font');if(!fs.value||fs.dataset.auto==='1'){fs.value=FONT_OPT[L.font];fs.dataset.auto='1';did=true}}
+ $('lookHint').hidden=!did&&!oform.querySelector('input[name="Theme"][data-auto="1"]');if(did)save()};
+oform.addEventListener('change',e=>{if(e.target.name==='Theme')oform.querySelectorAll('input[name="Theme"]').forEach(x=>delete x.dataset.auto);if(e.target.id==='o_font')delete e.target.dataset.auto});
 const othOn=f=>{const sl=f.querySelector('select');if(sl&&sl.value==='__other')return true;const c=f.querySelector('.othc');return !!(c&&c.checked)};
 const othSync=()=>oform.querySelectorAll('.oth').forEach(t=>{const on=othOn(t.closest('.f'));if(t.hidden===on){t.hidden=!on}});
 oform.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('.f');if(f&&f.querySelector('.oth')){const t=f.querySelector('.oth'),was=t.hidden;othSync();if(was&&!t.hidden)t.focus()}
@@ -1806,7 +1823,7 @@ const obIco=d=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stro
 steps.forEach(fs=>{const t=OBTH[fs.dataset.s],lg=fs.querySelector('legend');if(!t||!lg)return;fs.style.setProperty('--ac',t[0]);fs.style.setProperty('--tint',t[1]);
  lg.classList.add('obhero');lg.innerHTML='<span class="obic">'+obIco(t[2])+'</span><span class="obey" aria-hidden="true"></span><span class="obtt">'+lg.textContent+'</span><span class="obsb">'+t[3]+'</span>'});
 let obPrev=-1;
-const show=i=>{revBack();const A=act();i=Math.max(0,Math.min(A.length-1,i));cur=i;setC2();const fsNow=A[i];steps.forEach(s=>s.hidden=s!==fsNow);const last=A.length-1;
+const show=i=>{revBack();const A=act();i=Math.max(0,Math.min(A.length-1,i));cur=i;setC2();const fsNow=A[i];if(fsNow.dataset.s==='Website and branding')suggestLook();steps.forEach(s=>s.hidden=s!==fsNow);const last=A.length-1;
  $('stepTxt').textContent=i<last?'Step '+(i+1)+' of '+last:'Review';$('progBar').style.width=((i+1)/A.length*100)+'%';
  {const th=OBTH[fsNow.dataset.s];if(th){onb.style.setProperty('--ac',th[0]);const ey=fsNow.querySelector('.obey');if(ey)ey.textContent=(i<last?'Step '+(i+1)+' of '+last:'Last step')+(th[4]?' · about '+th[4]+' min':'')}
   if(obPrev!==i&&obPrev>=0&&!reduce){fsNow.classList.remove('obin-r','obin-l');void fsNow.offsetWidth;fsNow.classList.add(i>obPrev?'obin-r':'obin-l');clearTimeout(fsNow._obT);fsNow._obT=setTimeout(()=>fsNow.classList.remove('obin-r','obin-l'),900)}obPrev=i}
