@@ -115,6 +115,7 @@ export function buildProfile(cafe) {
       ["Payment", [f["Payment methods"], f["Other payment methods"]].filter(Boolean).join(", ")], ["Service charge and GST", f["Service charge / GST"]],
     ].filter(([, v]) => v),
     tone: f["Tone"] || "",
+    intro: f["Site intro"] || "",
     vibe: { feel: f["Ambience"] || "", known: f["Known for"] || "", sig: f["Signature item"] || "", crowd: f["Crowd"] || "", story: f["Our story"] || "", lead: f["Home page leads with"] || "" },
     languages: f["Languages"] || "",
     handover: f["Handover contact"] || f["Phone / WhatsApp"] || "",
@@ -191,7 +192,34 @@ const money = (p) => (p == null || isNaN(p) ? "" : "$" + p.toFixed(2).replace(/\
 const nice12 = (v) => String(v).replace(/(\d{1,2}):(\d{2})/g, (_, h, m) => { h = +h; const ap = h >= 12 ? "pm" : "am", h12 = ((h + 11) % 12) + 1; return h12 + (m !== "00" ? ":" + m : "") + ap; }).replace(/ to /g, " – ");
 const ALLERGEN_ORDER = ["Gluten", "Dairy", "Egg", "Nuts", "Peanuts", "Soy", "Sesame", "Shellfish", "Fish"];
 
-export function cafePage(nonce, p, { preview = false, embed = false } = {}) {
+// In a sign-up draft nothing reaches the server: chat, orders and bookings answer with a note instead.
+const DRAFT_STUB = `window.fetch=async(u)=>{const j=(s,b)=>new Response(JSON.stringify(b),{status:s,headers:{'content-type':'application/json'}});u=String(u);
+if(u.includes('/api/chat'))return j(200,{reply:'This is a draft. On your live site, your assistant answers here from your menu, hours and policies.'});
+if(u.includes('/api/track'))return j(404,{});
+return j(400,{message:'This is a draft, so nothing is sent. On your live site, this goes straight to your dashboard.'})};
+`;
+// The hXe website's sample café (/demo): chat goes to the sample assistant, orders and bookings answer with a note,
+// and the design studio on the hXe site can restyle it live (postMessage) or by link (?theme=…&font=…).
+const DEMO_STUB = `{const F=window.fetch.bind(window);const j=(s,b)=>new Response(JSON.stringify(b),{status:s,headers:{'content-type':'application/json'}});
+const canned=t=>{t=t.toLowerCase();const A=[[/book|reserv|table/,'You can book with the Book a table button. The café confirms each booking.','book'],[/order|takeaway|pickup/,'Tap Order now to order for pickup or to your table.','none'],[/open|hour|time|close/,'We\\'re open Tuesday to Sunday, 8am to 6pm, and closed on Mondays.','visit'],[/halal|pork|lard/,'We\\'re not halal-certified, but we don\\'t use pork or lard.','none'],[/oat|milk|soy/,'Any coffee can be made with oat milk for +$0.80.','menu'],[/dog|pet/,'Pets are welcome at our outdoor tables.','none'],[/where|address|mrt|park/,'We\\'re at 12 Sample Street, about 2 minutes from the MRT.','visit'],[/menu|eat|food|drink/,'Our favourites are the Pandan latte and the Kaya toast set.','menu']];const m=A.find(a=>a[0].test(t));return m?{reply:m[1],link:m[2]}:{reply:'Good question! On a real café\\'s site I\\'d answer from its own info, or pass it to the team.',link:'none'}};
+window.fetch=async(u,o)=>{u=String(u);if(u.includes('/api/chat')){let b={};try{b=JSON.parse(o.body)}catch(e){}const msgs=b.messages||[];
+ try{const r=await F('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs})});if(r.ok)return r}catch(e){}
+ return j(200,canned((msgs[msgs.length-1]||{}).content||''))}
+ if(u.includes('/api/track'))return j(404,{});
+ return j(400,{message:'This is a sample café, so nothing is sent. On your own site, orders and bookings arrive in your dashboard straight away.'})};}
+`;
+const DEMO_JS = `{const R=document.documentElement.style,hx=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]},on=h=>{const c=hx(h);return .299*c[0]+.587*c[1]+.114*c[2]>150?'#141414':'#ffffff'};
+const TH=${JSON.stringify(THEMES)};const FN={classic:['Fraunces,Georgia,serif',600,'-.02em',''],modern:['Geist,ui-sans-serif,system-ui,sans-serif',650,'-.035em',''],friendly:['Nunito,ui-rounded,system-ui,sans-serif',800,'-.02em','Nunito,ui-rounded,system-ui,sans-serif'],elegant:['"Playfair Display",Georgia,serif',700,'-.015em','']};
+const st=document.createElement('style');document.head.append(st);
+const CO={sharp:'.btn,.kick,.chip,.tag,.pop,.fab,.sugg button,form.in input,.dock,.dk,.buy,.big,.seg,.seg button,.code,.btn2,header nav a{border-radius:8px!important}.fact,.item,.box,.good div,.faq details,.panel,.m,.inp,.pay,.qrc,.fb,.toast,.ch,.info,.err,.ping,.rated,.mk{border-radius:6px!important}',round:'.fact,.item,.box,.good div,.faq details,.pay,.qrc,.fb{border-radius:30px!important}.panel{border-radius:34px}',soft:''};
+const apply=o=>{let t=TH[o.theme];if(o.theme==='custom'&&o.colors){const c=o.colors;t={g:c.p,ac:c.s,bg:c.bg,ink:c.tx,card:c.cd,soft:c.cd}}
+ if(t){R.setProperty('--g',t.g);R.setProperty('--on',on(t.g));R.setProperty('--bg',t.bg);R.setProperty('--ink',t.ink);R.setProperty('--card',t.card);R.setProperty('--ac',t.ac);R.setProperty('--soft',t.soft)}
+ const f=FN[o.font]||FN.modern;st.textContent='h1,h2,h3{font-family:'+f[0]+'!important;font-weight:'+f[1]+'!important;letter-spacing:'+f[2]+'!important}'+(f[3]?'body{font-family:'+f[3]+'!important}':'')+(CO[o.corners]||'');
+ if(o.bot){D.bot=o.bot;const b=document.querySelector('.ph b');if(b)b.textContent=o.bot}D.greet=o.greet||''};
+addEventListener('message',e=>{const o=e.data;if(o&&o.type==='hxe-theme')apply(o)});
+const q=new URLSearchParams(location.search);if([...q.keys()].length){const o={theme:q.get('theme')||'pandan',font:q.get('font')||'classic',corners:q.get('corners')||'soft',bot:q.get('bot')||'',greet:q.get('greet')||''};if(o.theme==='custom')o.colors={p:'#'+q.get('p'),s:'#'+q.get('s'),bg:'#'+q.get('bg'),tx:'#'+q.get('tx'),cd:'#'+q.get('cd')};apply(o)}}
+`;
+export function cafePage(nonce, p, { preview = false, embed = false, draft = false, demo = false } = {}) {
   const t = THEMES[p.theme] || THEMES.pandan;
   const fo = FONTS[p.font] || FONTS.modern;
   const allergens = ALLERGEN_ORDER.filter((a) => p.menu.some((m) => (m.a || []).includes(a))).concat(
@@ -218,7 +246,7 @@ export function cafePage(nonce, p, { preview = false, embed = false } = {}) {
 
   const css = `
 @font-face{font-family:Geist;src:url(/fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-${fo.face ? `@font-face{font-family:"${fo.face[0]}";src:url(/fonts/${fo.face[1]}) format("woff2");font-weight:200 900;font-display:swap}` : ""}
+${(demo ? Object.values(FONTS).filter((x) => x.face) : fo.face ? [fo] : []).map((x) => `@font-face{font-family:"${x.face[0]}";src:url(/fonts/${x.face[1]}) format("woff2");font-weight:200 900;font-display:swap}`).join("")}
 *{box-sizing:border-box;margin:0;min-width:0}
 :root{--g:${t.g};--on:${onColor(t.g)};--bg:${t.bg};--ink:${t.ink};--card:${t.card};--ac:${t.ac};--soft:${t.soft};--mut:color-mix(in srgb,var(--ink) 58%,var(--bg));--line:color-mix(in srgb,var(--ink) 12%,var(--bg));--ease:cubic-bezier(.16,1,.3,1)}
 body{font:16px/1.55 Geist,ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -243,6 +271,7 @@ header nav a:hover{background:var(--soft);color:var(--ink)}
 .dot{width:8px;height:8px;border-radius:50%;background:#2f9e5b}.dot.shut{background:#c4321c}
 .hero h1{font-size:clamp(44px,8vw,88px);margin-top:18px;max-width:14ch}
 .hero p{color:var(--mut);font-size:18px;margin-top:14px;max-width:46ch}
+.intro{font-size:18px;line-height:1.55;max-width:60ch;margin-top:14px}
 .hero p.vibe{font-size:15px;margin-top:8px;font-weight:500;color:var(--ink,inherit);opacity:.8}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
@@ -333,7 +362,7 @@ const panel=$('panel'),msgs=$('msgs'),q=$('q');let hist=[],busy=false,started=fa
 const cid=(()=>{try{let v=sessionStorage.getItem('hxe-chat-'+D.slug);if(!v){v=crypto.randomUUID();sessionStorage.setItem('hxe-chat-'+D.slug,v)}return v}catch(e){return crypto.randomUUID()}})();
 const add=(t,who)=>{const m=document.createElement('div');m.className='m '+who;m.textContent=t;msgs.append(m);msgs.scrollTop=msgs.scrollHeight;return m};
 const addLink=(label,href,fn)=>{const m=document.createElement('div');m.className='m bot';const a=document.createElement('a');a.href=D.embed?'/c/'+D.slug+href:href;a.textContent=label;if(!D.embed)a.onclick=e=>{close();if(fn){e.preventDefault();fn()}};else a.target='_top';m.append(a);msgs.append(m);msgs.scrollTop=msgs.scrollHeight};
-const greet=()=>{if(started)return;started=true;add('Hi! I\\'m the '+D.bot+' assistant. Ask me about the menu, allergens, hours'+(D.bookings?' or bookings':'')+'.','bot')};
+const greet=()=>{if(started)return;started=true;add(D.greet||'Hi! I\\'m the '+D.bot+' assistant. Ask me about the menu, allergens, hours'+(D.bookings?' or bookings':'')+'.','bot')};
 const open=()=>{panel.classList.add('on');greet();setTimeout(()=>q.focus(),300)};const close=()=>panel.classList.remove('on');
 if(D.embed)greet();
 document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=open);if($('x'))$('x').onclick=close;
@@ -351,11 +380,11 @@ $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent
   const vb = p.vibe || {};
   const vibeLine = [vb.feel, vb.known && "Known for " + vb.known.toLowerCase()].filter(Boolean).join(" · ");
   const aboutRows = [["The feel", vb.feel], ["Known for", vb.known], ["Our signature", vb.sig], ["Great for", vb.crowd], ["Our story", vb.story]].filter(([, v]) => v);
-  const aboutSec = aboutRows.length ? `<section class="s" id="about"><div class="wrap"><h2>About us</h2><div class="good">${aboutRows.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : "";
+  const aboutSec = aboutRows.length || p.intro ? `<section class="s" id="about"><div class="wrap"><h2>About us</h2>${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ""}<div class="good">${aboutRows.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : "";
   const storyFirst = /story/i.test(vb.lead || "");
   const body = embed
     ? `<body class="embed">${chat}`
-    : `<body>${preview ? `<div class="pv">Preview: only you and the hXe team can see this until the café goes live.</div>` : ""}${p.notice ? `<div class="notice">${esc(p.notice)}</div>` : ""}
+    : `<body>${preview ? `<div class="pv">Preview: only you and the hXe team can see this until the café goes live.</div>` : ""}${demo ? `<div class="pv">A sample café, built the way we build yours. Nothing you do here is sent.</div>` : ""}${draft ? `<div class="pv">Draft made from your answers so far. We'll polish it with you before launch.</div>` : ""}${p.notice ? `<div class="notice">${esc(p.notice)}</div>` : ""}
 <header><div class="wrap"><span class="mk">${esc(initials(p.name))}</span><span class="nm">${esc(p.name)}</span>
 <nav>${storyFirst && aboutSec ? `<a href="#about">About</a>` : ""}<a href="#menu">Menu</a><a href="#visit">Visit</a>${!storyFirst && aboutSec ? `<a href="#about">About</a>` : ""}${p.good.length ? `<a href="#good">Good to know</a>` : ""}${(p.faq || []).length ? `<a href="#faq">Questions</a>` : ""}</nav></div></header>${trackerBar}
 <main>
@@ -384,7 +413,7 @@ ${chat}`;
 <title>${esc(p.name)}</title><meta name="description" content="${esc(p.name)}: menu, opening hours, directions${o.on ? ", online ordering" : ""}${p.bookings ? ", table bookings" : ""} and a 24/7 assistant.">
 <meta name="theme-color" content="${t.bg}">${preview ? '<meta name="robots" content="noindex">' : ""}
 <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><style>${css}</style></head>
-${body}<script nonce="${nonce}">${script}${embed ? "" : "\n" + orderScript}</script></body></html>`;
+${body}<script nonce="${nonce}">${draft ? DRAFT_STUB : ""}${demo ? DEMO_STUB : ""}${script}${embed ? "" : "\n" + orderScript}${demo ? "\n" + DEMO_JS : ""}</script></body></html>`;
 }
 
 // ---------- chat button for a café's existing website ----------

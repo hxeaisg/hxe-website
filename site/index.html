@@ -956,10 +956,27 @@ nav.hide{transform:translateY(-100%)}
 .byo-list small{color:#737373;font-variant-numeric:tabular-nums}
 .byo-tot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:18px}
 .byo-tot .price b{font-size:40px}
-.obyo{margin-top:4px}
-.oplan.byoc ul{border-top-style:dashed}
+#oPlans .byoc{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px 28px;align-items:start;background:linear-gradient(135deg,#fafafa,#f3f1ec);border-style:dashed}
+#oPlans .byoc .eyebrow{display:block;margin:0 0 4px;font-size:12px}
+#oPlans .byoc h3{font-size:19px}#oPlans .byoc .d{margin-top:4px}
+#oPlans .byoc .byo-b{display:grid;gap:14px;align-content:start}
+#oPlans .byoc .byo-list{gap:8px}
+#oPlans .byoc .byo-list label{min-height:40px;font-size:14px;padding:0 12px;background:#fff}
+#oPlans .byoc .byo-list input{pointer-events:none}
+#oPlans .byoc[aria-checked=true]{border-style:solid}
+@media(max-width:700px){#oPlans .byoc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.byo{padding:20px}.byo-tot .btn{width:100%}}
-.thpick .sug{position:absolute;top:-8px;right:-4px;font-style:normal;font-size:10.5px;font-weight:600;background:#0a0a0a;color:#fff;padding:2px 7px;border-radius:999px}</style>
+.thpick .sug{position:absolute;top:-8px;right:-4px;font-style:normal;font-size:10.5px;font-weight:600;background:#0a0a0a;color:#fff;padding:2px 7px;border-radius:999px}.drafty{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 6px}.drafty .btn{gap:8px}.drafty svg,.introw svg{width:18px;height:18px}.drafty span{font-size:13.5px;color:#737373}
+.introw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}.introw .btn{gap:8px;min-height:40px;font-size:14px}
+.draftd{width:min(1100px,96vw);height:min(860px,92vh);max-width:none;max-height:none;border-radius:22px;overflow:hidden;display:none;flex-direction:column}
+.draftd[open]{display:flex}
+.draftd .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #ececec}
+.draftd .dh small{display:block;color:#737373;font-size:13px;margin-top:2px}
+.draftd .dbody{flex:1;position:relative;background:#f5f5f5}
+.draftd iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.draftd .dload{position:absolute;inset:0;display:grid;place-items:center;color:#737373;font-size:15px;text-align:center;padding:20px}
+@media(max-width:700px){.draftd{width:100vw;height:100dvh;border-radius:0}}
+.svibe{display:flex;flex-wrap:wrap;gap:6px}.svibe button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}.svibe button[aria-pressed=true]{background:#fff;color:#0a0a0a;border-color:#fff}</style>
 </head>
 <body>
 <nav class="dark">
@@ -1135,10 +1152,11 @@ nav.hide{transform:translateY(-100%)}
   <div class="wrap">
     <p class="eyebrow">Design studio</p>
     <h2>Step inside a sample website, then make it yours</h2>
-    <p class="lead">Every website we build is designed around your brand, with the AI chat built in. Change the colours, fonts and chat assistant below and the sample site updates live. Everything inside it works too.</p>
+    <p class="lead">Every website we build is designed around your brand, with the AI chat built in. It's the same website every café gets: online orders, table bookings, the AI chat, and an About us section from your vibe. Pick a vibe or change the colours and fonts, and the sample site updates live.</p>
     <div class="studio">
       <div class="sctl" aria-label="Customise the sample website">
-        <div class="sg"><span class="sl" id="lTheme">Colour theme</span><div class="ssw" id="stTheme" role="group" aria-labelledby="lTheme"></div></div>
+        <div class="sg"><span class="sl" id="lVibe">Start from your café's vibe</span><div class="svibe" id="stVibe" role="group" aria-labelledby="lVibe"></div><p class="snote" id="stVibeN" hidden></p></div>
+          <div class="sg"><span class="sl" id="lTheme">Colour theme</span><div class="ssw" id="stTheme" role="group" aria-labelledby="lTheme"></div></div>
         <div class="sg"><div class="slrow"><span class="sl" id="lCol">Your colours</span><button type="button" class="sshuf" id="stShuf"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Surprise me</button></div>
           <div class="cols" id="stCols" role="group" aria-labelledby="lCol"></div>
           <p class="cwarn" id="stWarn" hidden></p></div>
@@ -1146,7 +1164,7 @@ nav.hide{transform:translateY(-100%)}
         <div class="sg"><span class="sl" id="lCorner">Corners</span><div class="sseg" id="stCorner" role="group" aria-labelledby="lCorner"></div></div>
         <div class="sg"><label class="sl" for="stBot">Chat assistant name</label><input type="text" id="stBot" maxlength="40" value="Pandan &amp; Co."></div>
         <div class="sg"><label class="sl" for="stGreet">Greeting message</label><input type="text" id="stGreet" maxlength="200" placeholder="Hi! Ask me about our menu or bookings."></div>
-        <div class="sg"><span class="sl" id="lPos">Chat button</span><div class="sseg" id="stPos" role="group" aria-labelledby="lPos"></div></div>
+        <div class="sg" id="stPosG"><span class="sl" id="lPos">Chat button</span><div class="sseg" id="stPos" role="group" aria-labelledby="lPos"></div></div>
         <p class="snote">Start from a preset, then fine-tune any colour. Your real site uses your own logo, photos, colours and menu.</p>
         <div class="sbtns"><button type="button" class="btn" data-onb>Get a website like this</button><button type="button" class="btn ghost" id="stReset">Reset</button></div>
       </div>
@@ -1318,6 +1336,7 @@ nav.hide{transform:translateY(-100%)}
   <form class="hxsend" id="hxSend"><label for="hxQ" class="sr">Message</label><input id="hxQ" autocomplete="off" placeholder="Ask anything about hXe…"><button aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 20 21 12 3 4v6l12 2-12 2z" fill="currentColor"/></svg></button></form>
   <p class="hxft">Instant answers. For anything else: <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a></p>
 </div>
+<dialog class="draftd" id="draftD" aria-labelledby="draftT"><div class="dh"><div><b id="draftT">A draft of your site</b><small>Made from your answers so far. Tap around: nothing is sent.</small></div><button type="button" class="btn ghost" id="draftX" aria-label="Close the draft">Close</button></div><div class="dbody"><div class="dload" id="draftL">Building your draft…</div><iframe id="draftF" title="Draft of your café's website" sandbox="allow-scripts" hidden></iframe></div></dialog>
 <dialog class="onb" id="onb" aria-labelledby="onbT">
   <div class="oh"><span class="logo">h<i>X</i>e</span><small id="onbT">Onboarding · <span id="stepTxt">Step 1 of 6</span></small><button type="button" class="ohelp" id="obHelpBtn" aria-expanded="false" aria-controls="obHelp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 2-2.2 3.2M12 16.3h.01"/></svg><span>Need help?</span></button><button type="button" class="x" data-close aria-label="Close onboarding">×</button></div>
   <div class="prog"><i id="progBar" style="width:16.6%"></i></div>
@@ -1332,7 +1351,6 @@ nav.hide{transform:translateY(-100%)}
       </div>
       <p class="hint2" id="oModeTxt"></p>
       <div class="plans oplans" id="oPlans" role="radiogroup" aria-label="Plan"></div>
-      <div class="byo-list obyo" id="oByo" role="group" aria-label="Add-ons" hidden></div>
       <p class="hint2" id="oNote"></p>
       <input type="hidden" name="Plan" id="oPlanV"><input type="hidden" name="Setup option" id="oSetupV"><input type="hidden" name="Billing" id="oBillV"><input type="hidden" name="Outlets" id="oOutV"><input type="hidden" name="Price" id="oPriceV">
       <p class="err" id="err0" hidden>Please choose a plan to continue.</p>
@@ -1362,6 +1380,7 @@ nav.hide{transform:translateY(-100%)}
       <div class="f"><span>Your story</span><div class="chk"><label><input type="checkbox" name="Our story" value="Family-run">Family-run</label><label><input type="checkbox" name="Our story" value="Started by friends">Started by friends</label><label><input type="checkbox" name="Our story" value="Home baker that grew">Home baker that grew</label><label><input type="checkbox" name="Our story" value="Second-generation business">Second-generation business</label><label><input type="checkbox" name="Our story" value="Run by a café group">Run by a café group</label><label><input type="checkbox" name="Our story" value="Brand new this year">Brand new this year</label><label><input type="checkbox" name="Our story" value="__other" class="othc">Other</label></div><input type="text" class="oth" name="Our story" placeholder="e.g. started as a market stall" hidden></div>
       <div class="f"><span>Photo style for your site</span><div class="chk"><label><input type="radio" name="Photo mood" value="Bright and airy" style="accent-color:#0a0a0a;width:18px;height:18px">Bright and airy</label><label><input type="radio" name="Photo mood" value="Warm and cosy" style="accent-color:#0a0a0a;width:18px;height:18px">Warm and cosy</label><label><input type="radio" name="Photo mood" value="Dark and moody" style="accent-color:#0a0a0a;width:18px;height:18px">Dark and moody</label><label><input type="radio" name="Photo mood" value="Film and vintage" style="accent-color:#0a0a0a;width:18px;height:18px">Film and vintage</label><label><input type="radio" name="Photo mood" value="Not sure, you decide" style="accent-color:#0a0a0a;width:18px;height:18px">Not sure, you decide</label><label><input type="radio" name="Photo mood" value="__other" class="othc" style="accent-color:#0a0a0a;width:18px;height:18px">Other</label></div><input type="text" class="oth" name="Photo mood" placeholder="Describe it" hidden></div>
       <div class="f"><span>What should your home page show first?</span><div class="chk"><label><input type="radio" name="Home page leads with" value="Our menu" style="accent-color:#0a0a0a;width:18px;height:18px">Our menu</label><label><input type="radio" name="Home page leads with" value="Order online" style="accent-color:#0a0a0a;width:18px;height:18px">Order online</label><label><input type="radio" name="Home page leads with" value="Our story and space" style="accent-color:#0a0a0a;width:18px;height:18px">Our story and space</label><label><input type="radio" name="Home page leads with" value="Photos of our food" style="accent-color:#0a0a0a;width:18px;height:18px">Photos of our food</label><label><input type="radio" name="Home page leads with" value="Not sure, you decide" style="accent-color:#0a0a0a;width:18px;height:18px">Not sure, you decide</label><label><input type="radio" name="Home page leads with" value="__other" class="othc" style="accent-color:#0a0a0a;width:18px;height:18px">Other</label></div><input type="text" class="oth" name="Home page leads with" placeholder="Describe it" hidden></div>
+      <div class="f"><label for="o_intro">A short intro for your site (optional)</label><textarea id="o_intro" name="Site intro" rows="3" maxlength="600" placeholder="2 or 3 sentences about your café"></textarea><div class="introw"><button type="button" class="btn ghost" id="introAI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 16l-1.8-4.8L5.5 9.4l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Write it for me</button><span class="hint2" id="introMsg" role="status"></span></div></div>
     </fieldset>
     <fieldset data-s="Website and branding" hidden>
       <legend>Website and branding</legend>
@@ -1383,6 +1402,7 @@ nav.hide{transform:translateY(-100%)}
         <label><input type="radio" name="Theme" value="Lavender (purple and soft white)"><i style="--a:#6c5ba7;--b:#f6f4fb"></i>Lavender</label>
         <label><input type="radio" name="Theme" value="Match my own brand colours"><i style="background:conic-gradient(#e4572e,#f2b632,#2fbf71,#1f5f8b,#c2547a,#e4572e)"></i>My brand</label>
       </div></div>
+      <div class="drafty"><button type="button" class="btn ghost" data-draft><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>See a draft of my site</button><span>Built from your answers so far, in your look.</span></div>
       <div class="g2">
         <div class="f"><label for="o_font">Font style</label><select id="o_font" name="Font style"><option value="">Choose…</option><option>Classic (elegant serif headings)</option><option>Modern (clean and bold)</option><option>Friendly (soft and rounded)</option><option>Elegant (fine serif)</option><option>Not sure, you decide</option></select></div>
         <div class="f"><label for="o_brand">Brand colours (if you have them)</label><input type="text" id="o_brand" name="Brand colours" placeholder="e.g. dark green and cream"></div>
@@ -1482,6 +1502,7 @@ nav.hide{transform:translateY(-100%)}
     <fieldset data-s="Review" hidden>
       <legend>Review and send</legend>
       <p class="hint">Check your answers. Tap <b>Change</b> on any section to edit it right here, then send them to us. We'll reply within one working day.</p>
+      <div class="drafty"><button type="button" class="btn ghost" data-draft><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>See a draft of my site</button><span>Built from your answers so far, in your look.</span></div>
       <div class="revl" id="revList"></div>
       <details class="rawsum"><summary>See the text we'll send</summary><div class="sum" id="sum"></div></details>
       <div class="sentok" id="sentOk" hidden role="status"><b>Sent! Thank you.</b><p>We've got your answers and will reply within one working day. If you have item photos, send them to us on Instagram (@hxeai.sg) or by email.</p></div>
@@ -1741,6 +1762,17 @@ const suggestLook=()=>{const L=vibeLook();oform.querySelectorAll('.thpick .sug')
  if(L.font){const fs=$('o_font');if(!fs.value||fs.dataset.auto==='1'){fs.value=FONT_OPT[L.font];fs.dataset.auto='1';did=true}}
  $('lookHint').hidden=!did&&!oform.querySelector('input[name="Theme"][data-auto="1"]');if(did)save()};
 oform.addEventListener('change',e=>{if(e.target.name==='Theme')oform.querySelectorAll('input[name="Theme"]').forEach(x=>delete x.dataset.auto);if(e.target.id==='o_font')delete e.target.dataset.auto});
+/* draft of the owner's own site, from their answers so far (live site only) */
+const draftBody=want=>JSON.stringify({want,cafe_name:$('o_name').value.trim(),sections:sections().map(sc=>({title:sc.title,lines:sc.lines}))});
+const openDraft=async()=>{const d=$('draftD'),f=$('draftF'),L=$('draftL');f.hidden=true;f.removeAttribute('srcdoc');L.hidden=false;L.textContent='Building your draft…';d.showModal();
+ if(!onOwnSite){L.textContent='The draft preview works on the live hXe website.';return}
+ try{const r=await fetch('/api/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:draftBody('page')});if(!r.ok)throw await r.json().catch(()=>({}));
+  f.srcdoc=await r.text();f.hidden=false;L.hidden=true}catch(e){L.textContent=(e&&e.message)||'Couldn\'t build the draft just now. Try again in a minute.'}};
+document.addEventListener('click',e=>{if(e.target.closest('[data-draft]'))openDraft()});
+$('draftX').addEventListener('click',()=>$('draftD').close());
+$('introAI').addEventListener('click',async()=>{const b=$('introAI'),m=$('introMsg');if(!onOwnSite){m.textContent='This works on the live hXe website.';return}
+ b.disabled=true;m.textContent='Writing…';try{const r=await fetch('/api/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:draftBody('intro')});const d=await r.json();if(!r.ok||!d.intro)throw d;
+  $('o_intro').value=d.intro;save();m.textContent=d.ai?'Written by AI from your answers. Change anything you like.':'A starting point from your answers. Change anything you like.'}catch(e){m.textContent=(e&&e.message)||'Couldn\'t write it just now. Try again.'}b.disabled=false});
 const othOn=f=>{const sl=f.querySelector('select');if(sl&&sl.value==='__other')return true;const c=f.querySelector('.othc');return !!(c&&c.checked)};
 const othSync=()=>oform.querySelectorAll('.oth').forEach(t=>{const on=othOn(t.closest('.f'));if(t.hidden===on){t.hidden=!on}});
 oform.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('.f');if(f&&f.querySelector('.oth')){const t=f.querySelector('.oth'),was=t.hidden;othSync();if(was&&!t.hidden)t.focus()}
@@ -1770,9 +1802,9 @@ const renderO=()=>{if(op.mode==='A'&&op.i===3)op.i=-1;const A=op.mode==='A',k=1+
   else if(op.bill==='y'){big=sgd(p.p*k*10/12);unit='/ month';sub='Billed '+sgd(p.p*k*10)+' yearly · setup '+sgd(p.s+100*(op.out-1))}
   else{big=sgd(p.p*k);unit='/ month';sub='One-time setup '+sgd(p.s+100*(op.out-1))}
   const on=i===op.i;
-  return '<div class="plan oplan'+(p.pop?' pop':'')+(p.byo?' byoc':'')+'" role="radio" tabindex="'+((on||(op.i<0&&i===0))?0:-1)+'" aria-checked="'+on+'" data-i="'+i+'">'+(p.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul><span class="opick">'+(on?'✓ Selected':'Choose this plan')+'</span></div>'}).join('');
+  if(p.byo)return '<div class="plan oplan byoc" role="radio" tabindex="'+(on?0:-1)+'" aria-checked="'+on+'" data-i="'+i+'"><div class="byo-a"><span class="eyebrow">Build your own</span><h3>Pick only what you need</h3><p class="d">Starts with Starter: your website, online orders, the AI chat and a monthly report. Tap add-ons to add them.</p><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+(p.list.length?' · '+p.list.filter(x=>!x.soon).length+' add-on'+(p.list.filter(x=>!x.soon).length===1?'':'s'):'')+'</p></div><div class="byo-b"><div class="byo-list">'+addHtml(op.add)+'</div><span class="opick">'+(on?'✓ Selected':'Choose this plan')+'</span></div></div>';
+  return '<div class="plan oplan'+(p.pop?' pop':'')+'" role="radio" tabindex="'+((on||(op.i<0&&i===0))?0:-1)+'" aria-checked="'+on+'" data-i="'+i+'">'+(p.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul><span class="opick">'+(on?'✓ Selected':'Choose this plan')+'</span></div>'}).join('');
  $('oNote').textContent=A?'Each extra outlet adds 50% to the price. Optional care plan: S$39 a month for updates and fixes.':'Each extra outlet adds 50% to the monthly price and S$100 to setup. AI costs are included up to each plan\'s limit.';
- $('oByo').hidden=op.i!==3;if(op.i===3&&!$('oByo').children.length)$('oByo').innerHTML=addHtml(op.add);
  const p=op.i===3?byo(op.add):op.i>=0?PL[op.mode][op.i]:null;
  $('oPlanV').value=p?(p.list?'Build your own: Starter'+p.list.map(x=>' + '+x.n+(x.soon?' (when it launches)':'')).join(''):p.n):'';$('oSetupV').value=A?'Option A: You own it':'Option B: We run it for you';$('oBillV').value=A?'One-time':(op.bill==='y'?'Yearly':'Monthly');$('oOutV').value=String(op.out);$('oPriceV').value=p?opPrice(p):'';
  if(p)$('err0').hidden=true;applyFeat()};
@@ -1780,8 +1812,8 @@ $('oMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b&
 $('oBill').addEventListener('click',e=>{const b=e.target.closest('button');if(b){op.bill=b.dataset.v;opSave();renderO();save()}});
 $('oOut').addEventListener('input',e=>{op.out=+e.target.value;opSave();renderO();save()});
 const pickPlan=i=>{op.i=i;opSave();renderO();save();const c=$('oPlans').querySelector('[data-i="'+i+'"]');if(c)c.focus({preventScroll:true})};
-$('oPlans').addEventListener('click',e=>{const c=e.target.closest('.oplan');if(c)pickPlan(+c.dataset.i)});
-$('oByo').addEventListener('change',e=>{const k=e.target.dataset.add;if(!k)return;op.add=e.target.checked?[...new Set(op.add.concat(k))]:op.add.filter(x=>x!==k);opSave();renderO();save()});
+$('oPlans').addEventListener('click',e=>{const lab=e.target.closest('.byo-list label');if(lab){e.preventDefault();const k=lab.querySelector('[data-add]').dataset.add;op.add=op.add.includes(k)?op.add.filter(x=>x!==k):op.add.concat(k);op.i=3;opSave();renderO();save();const c=$('oPlans').querySelector('.byoc [data-add="'+k+'"]');if(c)c.closest('label').focus?.();return}const c=e.target.closest('.oplan');if(c)pickPlan(+c.dataset.i)});
+
 $('oPlans').addEventListener('keydown',e=>{const c=e.target.closest('.oplan');if(!c)return;const i=+c.dataset.i;
  if(e.key==='Enter'||e.key===' '){e.preventDefault();pickPlan(i)}else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();const n=$('oPlans').children.length;pickPlan((i+1)%n)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();const n=$('oPlans').children.length;pickPlan((i+n-1)%n)}});
 /* which steps apply to this plan */
@@ -1854,7 +1886,7 @@ $('sendHxe').addEventListener('click',async()=>{const b=$('sendHxe'),err=$('send
 $('copySum').addEventListener('click',async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into an email to hxeai.sg@gmail.com or an Instagram message to @hxeai.sg.'}catch(e){$('copyMsg').textContent='Copy didn\'t work here. Select the text above and copy it.'}});
 let loaded=false;
 document.addEventListener('click',e=>{const ob=e.target.closest('[data-onb]');if(!ob)return;if(!loaded){load();loaded=true;pmChips();preSync();opLoad();othSync()}
- if(ob.dataset.plan!=null){op.mode=pr.mode;op.bill=pr.bill;op.out=pr.out;op.i=+ob.dataset.plan;if(op.i===3){op.add=pr.add.slice();$('oByo').innerHTML=''}opSave()}
+ if(ob.dataset.plan!=null){op.mode=pr.mode;op.bill=pr.bill;op.out=pr.out;op.i=+ob.dataset.plan;if(op.i===3)op.add=pr.add.slice();opSave()}
  renderO();show(0);openD(onb)});
 const REV=[['Rachel T.',5,'g','2 days ago','Best pandan latte in the east. Staff remembered my oat milk order!'],
  ['Marcus L.',5,'w','3 days ago','Ordered the whole ondeh-ondeh cake for my mum\'s birthday. Booking through the chat took a minute.'],
@@ -2240,6 +2272,12 @@ const PO=[['left','Left'],['right','Right']];
 const DEF={theme:'pandan',font:'classic',corners:'soft',pos:'right',bot:'Pandan & Co.',greet:'',colors:palOf('pandan')};
 let ST={...DEF};
 const fr=$('stFrame');
+/* on hXe's own site the studio shows the real café page (/demo); the claude.ai preview keeps the older sample */
+const SAMPLE=onOwnSite?'/demo':'cafe.html';if(onOwnSite){fr.src='/demo';$('stOpen').href='/demo';$('stPosG').hidden=true}
+fr.addEventListener('load',()=>setTimeout(push,50));
+$('stVibe').innerHTML=Object.keys(VIBE_THEME).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="false">'+k+'</button>').join('');
+$('stVibe').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=b.dataset.v;$('stVibe').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ ST.theme=VIBE_THEME[k];ST.colors=palOf(ST.theme);ST.font=VIBE_FONT[k]||'modern';ui();push();const n=$('stVibeN');n.hidden=false;n.textContent=k+': we\'d start you on '+TH.find(t=>t[0]===ST.theme)[1]+' with '+(FO.find(f=>f[0]===ST.font)||['',''])[1]+' fonts. Fine-tune anything below.'});
 $('stTheme').innerHTML=TH.map(t=>'<button type="button" data-v="'+t[0]+'" aria-pressed="false"><i style="--a:'+t[2]+';--b:'+t[4]+'"></i>'+t[1]+'</button>').join('');
 $('stCols').innerHTML=CK.map(c=>'<div class="crow"><span class="cpick"><input type="color" id="sc_'+c[0]+'" data-k="'+c[0]+'" aria-label="'+c[1]+' colour"></span><label for="sc_'+c[0]+'">'+c[1]+'<small>'+c[2]+'</small></label><input class="chex" id="sh_'+c[0]+'" data-k="'+c[0]+'" maxlength="7" spellcheck="false" autocomplete="off" aria-label="'+c[1]+' hex code"></div>').join('');
 const hx2=h=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]};
@@ -2251,7 +2289,7 @@ const segs=[['stFont',FO,'font'],['stCorner',CO,'corners'],['stPos',PO,'pos']];
 segs.forEach(([id,L])=>{$(id).innerHTML=L.map(x=>'<button type="button" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>').join('')});
 const ui=()=>{$('stTheme').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST.theme));CK.forEach(([k])=>{$('sc_'+k).value=ST.colors[k];$('sc_'+k).parentNode.style.setProperty('--c',ST.colors[k]);const h=$('sh_'+k);if(document.activeElement!==h){h.value=ST.colors[k].toUpperCase();h.classList.remove('bad')}});warn();segs.forEach(([id,,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ST[k])));$('stBot').value=ST.bot;$('stGreet').value=ST.greet};
 const push=()=>{try{fr.contentWindow.postMessage({type:'hxe-theme',...ST},'*')}catch(e){}
- const q=new URLSearchParams();for(const k in ST)if(k!=='colors'&&ST[k]!==DEF[k])q.set(k,ST[k]);if(ST.theme==='custom')for(const k in ST.colors)q.set(k,ST.colors[k].slice(1));$('stOpen').href='cafe.html'+(q.toString()?'?'+q:'')};
+ const q=new URLSearchParams();for(const k in ST)if(k!=='colors'&&ST[k]!==DEF[k])q.set(k,ST[k]);if(ST.theme==='custom')for(const k in ST.colors)q.set(k,ST.colors[k].slice(1));$('stOpen').href=SAMPLE+(q.toString()?'?'+q:'')};
 $('stTheme').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ST.theme=b.dataset.v;ST.colors=palOf(ST.theme);ui();push()});
 let cT=0;const setCol=(k,v)=>{ST.colors={...ST.colors,[k]:v.toLowerCase()};ST.theme='custom';ui();clearTimeout(cT);cT=setTimeout(push,60)};
 $('stCols').addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;

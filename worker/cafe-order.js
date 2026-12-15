@@ -153,7 +153,7 @@ ${p.bookings ? `<button type="button" class="dk${o.on ? "" : " pri"}" data-book>
 export const orderScript = String.raw`{
 const O=D.orders,BK=D.book,M=D.menu,SL=D.slug,IC=D.ic;
 const store=(s,k,v)=>{try{if(v===undefined)return JSON.parse(s.getItem(k)||'null');s.setItem(k,JSON.stringify(v))}catch(e){return null}};
-const LS=(k,v)=>store(localStorage,k,v),SS=(k,v)=>store(sessionStorage,k,v);
+const LS=(k,v)=>{try{return store(localStorage,k,v)}catch(e){return null}},SS=(k,v)=>{try{return store(sessionStorage,k,v)}catch(e){return null}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(c,x,fn)=>{const b=el('button',c,x);b.type='button';if(fn)b.onclick=fn;return b};
 const money=v=>'$'+(Math.round(v*100)/100).toFixed(2).replace(/\.00$/,'');
