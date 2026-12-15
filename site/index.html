@@ -2273,7 +2273,7 @@ const DEF={theme:'pandan',font:'classic',corners:'soft',pos:'right',bot:'Pandan 
 let ST={...DEF};
 const fr=$('stFrame');
 /* on hXe's own site the studio shows the real café page (/demo); the claude.ai preview keeps the older sample */
-const SAMPLE=onOwnSite?'/demo':'cafe.html';if(onOwnSite){fr.src='/demo';$('stOpen').href='/demo';$('stPosG').hidden=true}
+const SAMPLE=onOwnSite?'/demo':'cafe.html';$('stPosG').hidden=true;if(onOwnSite){fr.src='/demo';$('stOpen').href='/demo'}
 fr.addEventListener('load',()=>setTimeout(push,50));
 $('stVibe').innerHTML=Object.keys(VIBE_THEME).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="false">'+k+'</button>').join('');
 $('stVibe').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=b.dataset.v;$('stVibe').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
