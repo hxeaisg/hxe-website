@@ -568,7 +568,7 @@ export const adminPage = (nonce, user) =>
 <input type="radio" name="es" id="es2" value="pilot"><label for="es2">Pilot</label>
 <input type="radio" name="es" id="es3" value="active"><label for="es3">Active</label>
 <input type="radio" name="es" id="es4" value="paused"><label for="es4">Paused</label></div></div>
-<div class="field"><label for="ep">Plan</label><select id="ep"><option value="starter">Starter · S$79/mo</option><option value="growth">Growth · S$129/mo</option><option value="pro">Pro · S$179/mo</option><option value="custom">Custom (build your own)</option></select></div>
+<div class="field"><label for="ep">Plan</label><select id="ep"><option value="starter">Starter · S$69/mo</option><option value="growth">Growth · S$109/mo</option><option value="pro">Pro · S$169/mo</option><option value="custom">Custom (build your own)</option></select></div>
 ${BTN("ge", "Save changes")}${ERR("ee")}
 <div class="danger"><div><b>Delete this café</b><p>Removes its website, chats, orders, bookings and logins for good.</p></div><button type="button" class="btn ghost sm red" id="delOpen"><span class="lbl">Delete</span></button></div></form></dialog>
 <dialog id="dD" aria-labelledby="dDt"><div class="dh"><h2 id="dDt">Delete café?</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
@@ -590,7 +590,7 @@ ${BTN("gd", "Delete forever", "full red")}${ERR("ed")}</form></dialog>
 <input type="radio" name="cs" id="cs2" value="pilot"><label for="cs2">Pilot</label>
 <input type="radio" name="cs" id="cs3" value="active"><label for="cs3">Active</label>
 <input type="radio" name="cs" id="cs4" value="paused"><label for="cs4">Paused</label></div></div>
-<div class="field"><label for="cp">Plan</label><select id="cp"><option value="starter">Starter · S$79/mo</option><option value="growth">Growth · S$129/mo</option><option value="pro">Pro · S$179/mo</option><option value="custom">Custom (build your own)</option></select></div>
+<div class="field"><label for="cp">Plan</label><select id="cp"><option value="starter">Starter · S$69/mo</option><option value="growth">Growth · S$109/mo</option><option value="pro">Pro · S$169/mo</option><option value="custom">Custom (build your own)</option></select></div>
 ${BTN("gc", "Add café")}${ERR("ec")}</form></dialog>
 
 <dialog id="dU" aria-labelledby="dUt"><div class="dh"><h2 id="dUt">Invite someone</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
@@ -610,7 +610,7 @@ ${BTN("gu", "Create invite link")}${ERR("eu")}
 $('hi').textContent=g+', '+${JSON.stringify((user.name || "").split(" ")[0] || "there").replace(/</g, "\\u003c")};
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 const STATUS={setup:'Setting up',pilot:'Pilot',active:'Active',paused:'Paused'};
-const PLAN={starter:'Starter plan',growth:'Growth plan',pro:'Pro plan',custom:'Custom plan'};
+const PLAN={starter:'Starter plan',growth:'Growth plan',pro:'Pro plan',custom:'Build your own'};
 const dC=$('dC'),dU=$('dU'),dA=$('dA'),dR=$('dR'),dE=$('dE'),dD=$('dD'),dK=$('dK'),dV=$('dV');
 document.querySelectorAll('dialog').forEach(d=>{const shut=d.close.bind(d);d.close=()=>{if(!d.open||d.classList.contains('out'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){shut();return}d.classList.add('out');setTimeout(()=>{d.classList.remove('out');shut()},190)};d.addEventListener('cancel',e=>{e.preventDefault();d.close()})});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -897,7 +897,7 @@ const counts=()=>{const nOr=D.orders.filter(o=>o.status==='new').length;$('kOr')
 const nIn=D.inbox.length,nBk=D.bookings.filter(b=>b.status==='new').length;$('kIn').textContent=nIn;$('kBk').textContent=nBk;sub('kIn',nIn?'To answer':'All caught up');sub('kBk',nBk?'To confirm':'None waiting');$('kIn').classList.toggle('z',!nIn);$('kBk').classList.toggle('z',!nBk);$('bIn').textContent=nIn;$('bIn').hidden=!nIn;$('bBk').textContent=nBk;$('bBk').hidden=!nBk};
 const load=async(all=true)=>{const r=await fetch('/api/owner/data?days='+days+Q,{credentials:'same-origin'});if(r.status===401){location.href='/login';return}
 if(!r.ok){toast('Could not load your dashboard');return}D=await r.json();const c=D.cafe;
-$('cn').textContent=c.name;const S={setup:'Being set up',pilot:'Free pilot',active:'Live',paused:'Paused'},P={starter:'Starter',growth:'Growth',pro:'Pro',custom:'Custom'};
+$('cn').textContent=c.name;const S={setup:'Being set up',pilot:'Free pilot',active:'Live',paused:'Paused'},P={starter:'Starter',growth:'Growth',pro:'Pro',custom:'Build your own'};
 $('st').textContent=(S[c.status]||c.status)+' · '+(P[c.plan]||c.plan);$('st').className='pill '+c.status;$('site').href='/c/'+c.slug;$('site').hidden=false;
 const step={setup:1,pilot:2,active:3,paused:2}[c.status]||1;['t1','t2','t3'].forEach((id,i)=>$(id).classList.toggle('on',i<step));
 const H={setup:["We're setting up your assistant","Check your website and info below. We'll switch it on for customers when you're happy."],paused:["Your assistant is paused","Message hXe when you'd like to turn it back on."]}[c.status];
@@ -954,9 +954,9 @@ const nx=st.findIndex(x=>!x.done&&x.f);const ol=$('steps');ol.textContent='';
 st.forEach((x,i)=>{const li=el('li',null,'stp'+(x.done?' done':'')+(i===nx?' next':''));li.append(el('span',x.done?'✓':String(i+1),'ck'));const tx=el('div');tx.append(el('b',x.t),el('p',x.d));li.append(tx);
 if(!x.done&&x.f&&!(x.own&&D.role!=='owner')){const bt=el('button',x.b,'btn xs'+(i===nx?'':' ghost'));bt.type='button';bt.onclick=x.f;li.append(bt)}ol.append(li)})};
 /* first-time tour */
-const PLAN_N={starter:'Starter',growth:'Growth',pro:'Pro',custom:'Custom'};
+const PLAN_N={starter:'Starter',growth:'Growth',pro:'Pro',custom:'Build your own'};
 const READY=['Your café website with the AI chat built in','Menu with allergen filter and sold-out tags','Online orders for pickup or at the table, paid by PayNow or at the counter','Table bookings with a day and time picker','QR codes for your counter and tables','Inbox for questions handed to you','Report on questions, orders and best sellers','Change hours, menu and notices yourself','Staff logins you manage yourself'];
-const S1=['Email alerts for new orders, bookings and questions'],S2=S1.concat(['WhatsApp auto-replies','Booking reminders','Reviews in your report']);
+const S1=['Email alerts for new orders, bookings and questions'],S2=S1.concat(['WhatsApp auto-replies','WhatsApp booking reminders','Google reviews in your report']);
 const SOON={starter:S1,growth:S2,pro:S2.concat(['Sales reports from your POS','Monthly check-in with hXe']),custom:S1};
 const slides=()=>{const own=D.role!=='staff',c=D.cafe.name,first=(document.getElementById('hi').textContent.split(', ')[1]||'');const out=[
 {i:'store',h:'Welcome to hXe'+(first?', '+first:''),p:'This is where you run '+c+'’s website and AI assistant. Here’s a quick tour. It takes about a minute.'},

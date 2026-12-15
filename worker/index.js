@@ -51,13 +51,14 @@ ${CAFE_INFO}`;
 
 const HXE_INFO = `
 hXe is a small Singapore studio that builds custom websites with an AI chat assistant built in, for small businesses, starting with cafés and restaurants. Founder: Mikerson. Contact: hxeai.sg@gmail.com or Instagram @hxeai.sg.
-What the assistant does: answers customer questions 24/7 (menu, prices, allergens, hours, halal, pets, delivery) on the website and a table QR code; WhatsApp auto-replies on the business's usual number (Growth and Pro); bookings in the chat with WhatsApp reminders (Growth and Pro); a customer report of what people asked for, including missed demand; on Pro, sales reports from the POS. It only answers from information the owner approves, and hands the chat to staff when it isn't sure. Staff can take over any chat.
-Monthly plans (hXe runs everything, including hosting, updates and AI and WhatsApp costs up to each plan's limit):
-- Starter S$79/month + S$199 setup: website and table QR chatbot, menu page with allergen icons, up to 500 chats a month, monthly customer report, email support.
-- Growth S$129/month + S$249 setup: everything in Starter, WhatsApp auto-replies, bookings and reminders, weekly report with reviews, up to 2,000 chats and messages a month.
-- Pro S$179/month + S$299 setup: everything in Growth, sales reports by day/week/month, items sold and sales mix from the POS, monthly tuning check-in, up to 5,000 chats and messages a month.
+What hXe does: a café website and table QR menu with an AI chat assistant that answers customer questions 24/7 (menu, prices, allergens, hours, halal, pets); online orders for pickup or at the table, paid by PayNow or at the counter; table bookings the café confirms with one tap; and an owner report on what customers asked, ordered and rated. Every plan includes the owner report. WhatsApp auto-replies and booking reminders are coming soon (not available yet).
+Monthly plans (hXe runs everything, including hosting, updates and AI costs up to each plan's limit):
+- Starter S$69/month + S$199 setup: website and table QR menu with allergen icons, online orders with PayNow, AI chat assistant (up to 500 chats a month), monthly owner report, email support.
+- Growth S$109/month + S$249 setup: everything in Starter, table bookings, weekly report with customer reviews, up to 2,000 chats a month; WhatsApp replies and reminders included when they launch.
+- Pro S$169/month + S$299 setup: everything in Growth, sales reports by day/week/month, items sold and sales mix from the POS, monthly tuning check-in, up to 5,000 chats a month.
+- Build your own: Starter (S$69) plus only the add-ons the café wants: table bookings +S$25, weekly report with reviews +S$15, up to 2,000 chats +S$20, sales reports from the POS +S$45, monthly tuning check-in +S$15, WhatsApp replies and reminders +S$29 (coming soon). Setup S$199 plus S$25 per add-on (max S$299).
 Paying yearly: 12 months for the price of 10. Extra outlets: +50% of the monthly price and +S$100 setup each.
-One-time option, set up in the owner's own accounts: Chat S$690, Chat + WhatsApp S$990, Full suite S$1,290 (fixes included for 30 or 60 days).
+One-time option, set up in the owner's own accounts: Chat S$690, Chat + Bookings S$890, Full suite S$1,290 (fixes included for 30 or 60 days; each includes an owner report in a Google Sheet).
 Website: a custom café website (Home, Menu with allergen icons, Book, Visit) is S$490 one-time or S$45 a month for 12 months, on top of a plan. Adding the chat to an existing website is free. The first 3 founding cafés pay S$290 for the website and get 50% off the first 3 months.
 Free pilot: we're offering 1 to 2 cafés a free pilot: 1 setup week plus 4 weeks live, no cost and no obligation to continue.
 Contract: month to month, cancel with 30 days' notice. Setup and website fees can't be refunded once work starts.
@@ -400,7 +401,7 @@ async function onboard(req, env) {
     lines: (Array.isArray(sc?.lines) ? sc.lines : []).slice(0, 120).map((l) => str(l, 600)),
   }));
   const planText = str(b.plan_text, 200);
-  const plan = PLAN_KEYS.find((k) => planText.toLowerCase().includes(k)) || "starter";
+  const plan = /^build your own/i.test(planText) ? "custom" : PLAN_KEYS.find((k) => planText.toLowerCase().includes(k)) || "starter";
   const id = newId();
   await db
     .prepare("INSERT INTO signups (id, cafe_name, contact_name, email, phone, plan, plan_text, answers, ip, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")

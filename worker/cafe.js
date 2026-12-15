@@ -6,7 +6,7 @@ import { IC, orderCss, orderMarkup, orderScript, trackerBar } from "./cafe-order
 // ---------- turning onboarding answers into a café profile ----------
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const SKIP_FOR_AI = new Set(["Choose your plan", "Reports and consent"]);
-const PRIVATE_FIELDS = new Set(["Contact person", "Email", "Channels", "Websites they like", "Logo and photos", "Brand colours"]);
+const PRIVATE_FIELDS = new Set(["Contact person", "Role", "Email", "Channels", "Websites they like", "Logo and photos", "Brand colours", "Photo mood", "Home page leads with"]);
 
 export const ALL_DAYS = DAYS;
 export function buildProfile(cafe) {
@@ -89,6 +89,7 @@ export function buildProfile(cafe) {
       ["Payment", [f["Payment methods"], f["Other payment methods"]].filter(Boolean).join(", ")], ["Service charge and GST", f["Service charge / GST"]],
     ].filter(([, v]) => v),
     tone: f["Tone"] || "",
+    vibe: { feel: f["Ambience"] || "", known: f["Known for"] || "", sig: f["Signature item"] || "", crowd: f["Crowd"] || "", story: f["Our story"] || "", lead: f["Home page leads with"] || "" },
     languages: f["Languages"] || "",
     handover: f["Handover contact"] || f["Phone / WhatsApp"] || "",
     avoid: f["Do not answer"] || "",
@@ -213,6 +214,7 @@ header nav a:hover{background:var(--soft);color:var(--ink)}
 .dot{width:8px;height:8px;border-radius:50%;background:#2f9e5b}.dot.shut{background:#c4321c}
 .hero h1{font-size:clamp(44px,8vw,88px);margin-top:18px;max-width:14ch}
 .hero p{color:var(--mut);font-size:18px;margin-top:14px;max-width:46ch}
+.hero p.vibe{font-size:15px;margin-top:8px;font-weight:500;color:var(--ink,inherit);opacity:.8}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
 .fact{background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:inset 0 0 0 1px var(--line)}
@@ -317,19 +319,24 @@ busy=false};
 $('f').onsubmit=e=>{e.preventDefault();const t=q.value;q.value='';send(t)};
 $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent));`;
 
+  const vb = p.vibe || {};
+  const vibeLine = [vb.feel, vb.known && "Known for " + vb.known.toLowerCase()].filter(Boolean).join(" · ");
+  const aboutRows = [["The feel", vb.feel], ["Known for", vb.known], ["Our signature", vb.sig], ["Great for", vb.crowd], ["Our story", vb.story]].filter(([, v]) => v);
+  const aboutSec = aboutRows.length ? `<section class="s" id="about"><div class="wrap"><h2>About us</h2><div class="good">${aboutRows.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : "";
+  const storyFirst = /story/i.test(vb.lead || "");
   const body = embed
     ? `<body class="embed">${chat}`
     : `<body>${preview ? `<div class="pv">Preview: only you and the hXe team can see this until the café goes live.</div>` : ""}${p.notice ? `<div class="notice">${esc(p.notice)}</div>` : ""}
 <header><div class="wrap"><span class="mk">${esc(initials(p.name))}</span><span class="nm">${esc(p.name)}</span>
-<nav><a href="#menu">Menu</a><a href="#visit">Visit</a>${p.good.length ? `<a href="#good">Good to know</a>` : ""}${(p.faq || []).length ? `<a href="#faq">Questions</a>` : ""}</nav></div></header>${trackerBar}
+<nav>${storyFirst && aboutSec ? `<a href="#about">About</a>` : ""}<a href="#menu">Menu</a><a href="#visit">Visit</a>${!storyFirst && aboutSec ? `<a href="#about">About</a>` : ""}${p.good.length ? `<a href="#good">Good to know</a>` : ""}${(p.faq || []).length ? `<a href="#faq">Questions</a>` : ""}</nav></div></header>${trackerBar}
 <main>
 <section class="hero"><div class="wrap"><span class="kick" id="now"><span class="dot"></span><span>Hours below</span></span>
-<h1>${esc(p.name)}</h1><p>${esc(p.type)}${p.address ? " · " + esc(p.address.split("\n")[0]) : ""}</p>
+<h1>${esc(p.name)}</h1><p>${esc(p.type)}${p.address ? " · " + esc(p.address.split("\n")[0]) : ""}</p>${vibeLine ? `<p class="vibe">${esc(vibeLine)}</p>` : ""}
 <div class="cta">${o.on ? `<button type="button" class="btn" data-order>Order now</button>` : `<a class="btn" href="#menu">See the menu</a>`}${p.bookings ? `<button type="button" class="btn ${o.on ? "o" : ""}" data-book>Book a table</button>` : ""}<button type="button" class="btn o" data-chat>Ask a question</button></div>
 <div class="facts"><div class="fact"><small>Today</small><b id="todayH">See our hours</b></div>
 <div class="fact"><small>Find us</small><b>${esc(p.address.split("\n")[0] || "Message us for directions")}</b></div>
 <div class="fact"><small>Contact</small><b>${esc(p.phone || (ig ? "@" + ig : "Chat with us"))}</b></div></div></div></section>
-<section class="s" id="menu"><div class="wrap"><h2>Menu</h2><p class="sub">${p.menu.length ? (o.on ? "Tap + to add to your order. Tap an allergen to hide dishes that contain it." : "Tap an allergen to hide dishes that contain it.") : "Ask our assistant what's on today."}</p>
+${storyFirst ? aboutSec : ""}<section class="s" id="menu"><div class="wrap"><h2>Menu</h2><p class="sub">${p.menu.length ? (o.on ? "Tap + to add to your order. Tap an allergen to hide dishes that contain it." : "Tap an allergen to hide dishes that contain it.") : "Ask our assistant what's on today."}</p>
 ${allergens.length ? `<div class="filters" role="group" aria-label="Hide dishes containing">${allergens.map((a) => `<button type="button" class="chip" aria-pressed="false" data-a="${esc(a)}">No ${esc(a.toLowerCase())}</button>`).join("")}</div>` : ""}
 <div class="menu">${p.menu.map((m, i) => `<article class="item${m.sold ? " sold" : ""}${canBuy(m) ? " can" : ""}" data-i="${i}"${canBuy(m) ? ` tabindex="0" aria-label="${esc(m.n)}, ${money(Number(m.p))}. Open to add to your order"` : ""} data-a="${esc((m.a || []).join("|"))}"><div class="top"><h3>${esc(m.n)}</h3><span class="pr">${m.sold ? '<span class="sold-t">Sold out</span>' : money(m.p)}</span></div>${(p.popular || []).includes(m.n) && !m.sold ? `<span class="pop">${IC.star || ""}Popular</span>` : ""}${m.d ? `<p>${esc(m.d)}</p>` : ""}${(m.a || []).length ? `<div class="tags">${m.a.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div>` : ""}${canBuy(m) ? `<div class="buy"><button type="button" class="bminus" data-dec aria-label="One less ${esc(m.n)}">${IC.minus}</button><span class="qn">0</span><button type="button" class="bplus" data-inc aria-label="Add ${esc(m.n)}">${IC.plus}</button></div>` : ""}</article>`).join("")}</div>
 ${p.menu.length ? `<p class="warn">Allergen information is a guide. Please tell our staff about any allergy when you order.${p.milk ? " Milk alternatives: " + esc(p.milk) + "." : ""}</p>` : ""}</div></section>
@@ -337,7 +344,7 @@ ${p.menu.length ? `<p class="warn">Allergen information is a guide. Please tell 
 <div class="box"><h3>Opening hours</h3>${hoursRows ? `<table>${hoursRows}</table>` : `<p>Ask our assistant for today's hours.</p>`}${p.closures ? `<p>${esc(p.closures)}</p>` : ""}</div>
 <div class="box"><h3>Find us</h3><p>${esc(p.address || "Message us for our address.")}</p>${p.mrt ? `<p>Nearest MRT: ${esc(p.mrt)}</p>` : ""}${p.parking ? `<p>Parking: ${esc(p.parking)}</p>` : ""}
 <div class="cta">${mapsUrl ? `<a class="btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}${wa ? `<a class="btn o" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp us</a>` : ""}${ig ? `<a class="btn o" href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">Instagram</a>` : ""}${site ? `<a class="btn o" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : ""}</div></div></div></div></section>
-${p.good.length ? `<section class="s" id="good"><div class="wrap"><h2>Good to know</h2><div class="good">${p.good.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : ""}
+${storyFirst ? "" : aboutSec}${p.good.length ? `<section class="s" id="good"><div class="wrap"><h2>Good to know</h2><div class="good">${p.good.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : ""}
 ${(p.faq || []).length ? `<section class="s" id="faq"><div class="wrap"><h2>Questions people ask</h2><div class="faq">${p.faq.slice(0, 12).map((x) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("")}</div></div></section>` : ""}
 </main>
 <footer><div class="wrap"><span>© ${new Date().getFullYear()} ${esc(p.name)}</span><span>Website and chat by <a href="/">hXe</a></span></div></footer>

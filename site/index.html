@@ -947,7 +947,19 @@ nav.hide{transform:translateY(-100%)}
 .ap small{color:var(--muted);font-size:14px}
 .ap em{font-style:normal;margin-top:8px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#0a0a0a;color:#fff}
 @media(max-width:700px){.addon{grid-template-columns:minmax(0,1fr);padding:20px}.ap{justify-items:start;text-align:left}}
-.soon{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fff3d6;color:#8a5a00;font-size:11px;font-weight:600;vertical-align:1px;white-space:nowrap}</style>
+.soon{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fff3d6;color:#8a5a00;font-size:11px;font-weight:600;vertical-align:1px;white-space:nowrap}.f .oth{margin-top:8px}.maxh{display:block;color:#b42318;font-size:13px;margin:2px 0 6px}.maxh[hidden]{display:none}.byo{margin-top:28px;padding:26px 28px;border:1px solid var(--line);border-radius:22px;display:grid;gap:20px}
+.byo h3{font-size:22px}.byo-h p{color:var(--muted);font-size:15px;margin-top:6px}
+.byo-list{display:flex;flex-wrap:wrap;gap:10px}
+.byo-list label{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid #d4d4d4;border-radius:999px;font-size:15px;cursor:pointer;background:#fff;color:#0a0a0a}
+.byo-list label:has(input:checked){border-color:#0a0a0a;box-shadow:0 0 0 1px #0a0a0a}
+.byo-list input{accent-color:#0a0a0a;width:18px;height:18px}
+.byo-list small{color:#737373;font-variant-numeric:tabular-nums}
+.byo-tot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:18px}
+.byo-tot .price b{font-size:40px}
+.obyo{margin-top:4px}
+.oplan.byoc ul{border-top-style:dashed}
+@media(max-width:700px){.byo{padding:20px}.byo-tot .btn{width:100%}}
+</style>
 </head>
 <body>
 <nav class="dark">
@@ -1163,6 +1175,11 @@ nav.hide{transform:translateY(-100%)}
     <div class="plans" id="plans"></div>
     <p class="note" id="pNote"></p>
     <p class="note" id="pLic"></p>
+    <div class="byo" id="byo">
+      <div class="byo-h"><span class="eyebrow" style="margin:0 0 8px;display:block">Build your own</span><h3>Start with Starter, add only what you need</h3><p>Every plan includes your website, online orders, the AI chat and an owner report.</p></div>
+      <div class="byo-list" id="byoList" role="group" aria-label="Add-ons"></div>
+      <div class="byo-tot"><div><div class="price"><b id="byoP">S$69</b><span>/ month</span></div><p class="sub" id="byoS"></p></div><button type="button" class="btn" data-onb data-plan="3" id="byoGo">Get started with this</button></div>
+    </div>
     <div class="addon">
       <div><span class="eyebrow" style="margin:0 0 8px;display:block">Add-on</span><h3>Need a website?</h3><p>A café website made in your style: Home, Menu with allergen icons, Book and Visit pages, with the AI chat built in. One round of changes included. Already have a website? We add the chat to it for free.</p><a class="mlink" href="#mockup">See a sample website →</a></div>
       <div class="ap"><b>S$490</b><span>one-time</span><small>or S$45 a month for 12 months</small><em>Founding cafés: S$290</em></div>
@@ -1182,7 +1199,7 @@ nav.hide{transform:translateY(-100%)}
     <details><summary>Can I choose how my website and chatbot look?</summary><p>Yes. Your colours, fonts, logo, photos, and your chat assistant's name and greeting. Try a few looks in the <a href="#mockup">design studio</a>.</p></details>
     <details><summary>Can my staff still reply on WhatsApp themselves?</summary><p>Yes. WhatsApp replies are coming soon. When they launch, your number keeps working on the WhatsApp Business app, so staff can jump into any chat.</p></details>
     <details><summary>What about my customers' data?</summary><p>Chats are used only to answer customers and build your report. We follow Singapore's PDPA.</p></details>
-    <details><summary>How much does it cost?</summary><p>Plans start from S$79 a month, or a one-time fee if you'd rather own it. See the <a href="#pricing">pricing page</a> for details.</p></details>
+    <details><summary>How much does it cost?</summary><p>Plans start from S$69 a month, and every plan includes an owner report. You can also build your own plan from add-ons, or pay a one-time fee if you'd rather own it. See the <a href="#pricing">pricing page</a> for details.</p></details>
     <details><summary>How much is a website?</summary><p>S$490 one-time, or S$45 a month for 12 months, on top of your plan. That covers a café website in your style with Home, Menu, Book and Visit pages and the chat built in. If you already have a website, we add the chat to it for free.</p></details>
   </div>
 </section>
@@ -1315,6 +1332,7 @@ nav.hide{transform:translateY(-100%)}
       </div>
       <p class="hint2" id="oModeTxt"></p>
       <div class="plans oplans" id="oPlans" role="radiogroup" aria-label="Plan"></div>
+      <div class="byo-list obyo" id="oByo" role="group" aria-label="Add-ons" hidden></div>
       <p class="hint2" id="oNote"></p>
       <input type="hidden" name="Plan" id="oPlanV"><input type="hidden" name="Setup option" id="oSetupV"><input type="hidden" name="Billing" id="oBillV"><input type="hidden" name="Outlets" id="oOutV"><input type="hidden" name="Price" id="oPriceV">
       <p class="err" id="err0" hidden>Please choose a plan to continue.</p>
@@ -1324,8 +1342,8 @@ nav.hide{transform:translateY(-100%)}
       <p class="hint">All steps take about 15 minutes in total. Your answers are saved on this device as you go.</p>
       <div class="g2">
         <div class="f"><label for="o_name">Business name *</label><input type="text" id="o_name" name="Business name" required></div>
-        <div class="f"><label for="o_type">Type of business</label><select id="o_type" name="Type"><option>Café</option><option>Restaurant</option><option>Bakery / cake shop</option><option>Home baker</option><option>Hawker stall</option><option>Other</option></select></div>
-        <div class="f"><label for="o_person">Contact person and role</label><input type="text" id="o_person" name="Contact person"></div>
+        <div class="f"><label for="o_type">Type of business</label><select id="o_type" name="Type"><option>Café</option><option>Restaurant</option><option>Bakery / cake shop</option><option>Home baker</option><option>Hawker stall</option><option value="__other">Other…</option></select><input type="text" class="oth" name="Type" placeholder="e.g. Bubble tea shop" hidden></div>
+        <div class="f"><label for="o_person">Contact person</label><input type="text" id="o_person" name="Contact person" placeholder="Your name"></div><div class="f"><label for="o_role">Your role</label><select id="o_role" name="Role"><option value="">Choose…</option><option>Owner</option><option>Co-owner</option><option>Manager</option><option>Staff</option><option value="__other">Other…</option></select><input type="text" class="oth" name="Role" placeholder="Your role" hidden></div>
         <div class="f"><label for="o_phone">Phone / WhatsApp</label><input type="tel" id="o_phone" name="Phone / WhatsApp"></div>
         <div class="f"><label for="o_email">Email</label><input type="email" id="o_email" name="Email"></div>
         <div class="f"><label for="o_web">Website or Instagram</label><input type="text" id="o_web" name="Website / Instagram"></div>
@@ -1355,9 +1373,20 @@ nav.hide{transform:translateY(-100%)}
         <div class="f"><label for="o_font">Font style</label><select id="o_font" name="Font style"><option value="">Choose…</option><option>Classic (elegant serif headings)</option><option>Modern (clean and bold)</option><option>Friendly (soft and rounded)</option><option>Elegant (fine serif)</option><option>Not sure, you decide</option></select></div>
         <div class="f"><label for="o_brand">Brand colours (if you have them)</label><input type="text" id="o_brand" name="Brand colours" placeholder="e.g. dark green and cream"></div>
         <div class="f"><label for="o_bot">Name for your chat assistant</label><input type="text" id="o_bot" name="Assistant name" placeholder="e.g. Pandan &amp; Co. or a fun name"></div>
-        <div class="f"><label for="o_logo">Logo and photos</label><input type="text" id="o_logo" name="Logo and photos" placeholder="Google Drive link, or we'll ask later"></div>
+        <div class="f"><label for="o_logo">Logo and photos</label><select id="o_logo" name="Logo and photos"><option value="">Choose…</option><option>I'll send them by email</option><option>I'll send them on Instagram</option><option>Ask me for them later</option><option>I don't have a logo yet</option><option value="__other">Other…</option></select><input type="text" class="oth" name="Logo and photos" placeholder="Paste a link, e.g. Google Drive" hidden></div>
       </div>
       <div class="f"><label for="o_like">Websites you like the look of (optional)</label><textarea id="o_like" name="Websites they like"></textarea></div>
+    </fieldset>
+    <fieldset data-s="Your café's vibe" hidden>
+      <legend>Your café's vibe</legend>
+      <p class="hint" style="margin:0">Tap what fits. We use it to design a site that feels like your café, and to give your assistant the right voice.</p>
+      <div class="f"><span>What does your café feel like? (pick up to 3)</span><small class="maxh" hidden>You can pick up to 3. Untick one to choose another.</small><div class="chk"><label><input type="checkbox" name="Ambience" value="Cosy and warm">Cosy and warm</label><label><input type="checkbox" name="Ambience" value="Minimal and clean">Minimal and clean</label><label><input type="checkbox" name="Ambience" value="Industrial">Industrial</label><label><input type="checkbox" name="Ambience" value="Green and tropical">Green and tropical</label><label><input type="checkbox" name="Ambience" value="Old-school heritage">Old-school heritage</label><label><input type="checkbox" name="Ambience" value="Playful and colourful">Playful and colourful</label><label><input type="checkbox" name="Ambience" value="Luxe and elegant">Luxe and elegant</label><label><input type="checkbox" name="Ambience" value="Rustic and wooden">Rustic and wooden</label><label><input type="checkbox" name="Ambience" value="Japanese-inspired">Japanese-inspired</label><label><input type="checkbox" name="Ambience" value="Korean-inspired">Korean-inspired</label><label><input type="checkbox" name="Ambience" value="__other" class="othc">Other</label></div><input type="text" class="oth" name="Ambience" placeholder="e.g. beachy, retro diner" hidden></div>
+      <div class="f"><span>Who comes most?</span><div class="chk"><label><input type="checkbox" name="Crowd" value="Students">Students</label><label><input type="checkbox" name="Crowd" value="Office crowd">Office crowd</label><label><input type="checkbox" name="Crowd" value="Families with kids">Families with kids</label><label><input type="checkbox" name="Crowd" value="Couples and dates">Couples and dates</label><label><input type="checkbox" name="Crowd" value="People working on laptops">People working on laptops</label><label><input type="checkbox" name="Crowd" value="Tourists">Tourists</label><label><input type="checkbox" name="Crowd" value="Neighbourhood regulars">Neighbourhood regulars</label><label><input type="checkbox" name="Crowd" value="__other" class="othc">Other</label></div><input type="text" class="oth" name="Crowd" placeholder="e.g. gym-goers" hidden></div>
+      <div class="f"><span>What are you known for?</span><div class="chk"><label><input type="checkbox" name="Known for" value="Coffee">Coffee</label><label><input type="checkbox" name="Known for" value="Specialty tea">Specialty tea</label><label><input type="checkbox" name="Known for" value="Brunch">Brunch</label><label><input type="checkbox" name="Known for" value="Cakes and bakes">Cakes and bakes</label><label><input type="checkbox" name="Known for" value="Local favourites (kaya toast, kopi)">Local favourites (kaya toast, kopi)</label><label><input type="checkbox" name="Known for" value="Desserts">Desserts</label><label><input type="checkbox" name="Known for" value="Healthy bowls">Healthy bowls</label><label><input type="checkbox" name="Known for" value="Dinner and drinks">Dinner and drinks</label><label><input type="checkbox" name="Known for" value="__other" class="othc">Other</label></div><input type="text" class="oth" name="Known for" placeholder="e.g. croffles" hidden></div>
+      <div class="f"><label for="o_sig">Your signature item (optional)</label><input type="text" id="o_sig" name="Signature item" placeholder="e.g. Pandan chiffon"></div>
+      <div class="f"><span>Your story</span><div class="chk"><label><input type="checkbox" name="Our story" value="Family-run">Family-run</label><label><input type="checkbox" name="Our story" value="Started by friends">Started by friends</label><label><input type="checkbox" name="Our story" value="Home baker that grew">Home baker that grew</label><label><input type="checkbox" name="Our story" value="Second-generation business">Second-generation business</label><label><input type="checkbox" name="Our story" value="Run by a café group">Run by a café group</label><label><input type="checkbox" name="Our story" value="Brand new this year">Brand new this year</label><label><input type="checkbox" name="Our story" value="__other" class="othc">Other</label></div><input type="text" class="oth" name="Our story" placeholder="e.g. started as a market stall" hidden></div>
+      <div class="f"><span>Photo style for your site</span><div class="chk"><label><input type="radio" name="Photo mood" value="Bright and airy" style="accent-color:#0a0a0a;width:18px;height:18px">Bright and airy</label><label><input type="radio" name="Photo mood" value="Warm and cosy" style="accent-color:#0a0a0a;width:18px;height:18px">Warm and cosy</label><label><input type="radio" name="Photo mood" value="Dark and moody" style="accent-color:#0a0a0a;width:18px;height:18px">Dark and moody</label><label><input type="radio" name="Photo mood" value="Film and vintage" style="accent-color:#0a0a0a;width:18px;height:18px">Film and vintage</label><label><input type="radio" name="Photo mood" value="Not sure, you decide" style="accent-color:#0a0a0a;width:18px;height:18px">Not sure, you decide</label><label><input type="radio" name="Photo mood" value="__other" class="othc" style="accent-color:#0a0a0a;width:18px;height:18px">Other</label></div><input type="text" class="oth" name="Photo mood" placeholder="Describe it" hidden></div>
+      <div class="f"><span>What should your home page show first?</span><div class="chk"><label><input type="radio" name="Home page leads with" value="Our menu" style="accent-color:#0a0a0a;width:18px;height:18px">Our menu</label><label><input type="radio" name="Home page leads with" value="Order online" style="accent-color:#0a0a0a;width:18px;height:18px">Order online</label><label><input type="radio" name="Home page leads with" value="Our story and space" style="accent-color:#0a0a0a;width:18px;height:18px">Our story and space</label><label><input type="radio" name="Home page leads with" value="Photos of our food" style="accent-color:#0a0a0a;width:18px;height:18px">Photos of our food</label><label><input type="radio" name="Home page leads with" value="Not sure, you decide" style="accent-color:#0a0a0a;width:18px;height:18px">Not sure, you decide</label><label><input type="radio" name="Home page leads with" value="__other" class="othc" style="accent-color:#0a0a0a;width:18px;height:18px">Other</label></div><input type="text" class="oth" name="Home page leads with" placeholder="Describe it" hidden></div>
     </fieldset>
     <fieldset data-s="Opening hours and location" hidden>
       <legend>Opening hours and location</legend>
@@ -1376,13 +1405,13 @@ nav.hide{transform:translateY(-100%)}
       <div class="f"><label for="o_photos">Or attach menu photos (send them to us when we contact you)</label><input type="file" id="o_photos" accept="image/*,.pdf" multiple></div>
       <div class="g2">
         <div class="f"><label for="o_halal">Halal status</label><select id="o_halal" name="Halal status"><option value="">Choose…</option><option>Not halal</option><option>No pork, no lard</option><option>Halal-certified</option></select></div>
-        <div class="f"><label for="o_milkc">Extra charge for other milk</label><input type="text" id="o_milkc" name="Milk alternative charge" placeholder="e.g. +$0.80, or free"></div>
+        <div class="f"><label for="o_milkc">Extra charge for other milk</label><select id="o_milkc" name="Milk alternative charge"><option value="">Choose…</option><option>Free</option><option>+$0.50</option><option>+$0.80</option><option>+$1.00</option><option value="__other">Other…</option></select><input type="text" class="oth" name="Milk alternative charge" placeholder="e.g. +$0.60" hidden></div>
       </div>
       <div class="f"><span>Milk options you offer</span><div class="chk"><label><input type="checkbox" name="Milk alternatives" value="Oat">Oat</label><label><input type="checkbox" name="Milk alternatives" value="Soy">Soy</label><label><input type="checkbox" name="Milk alternatives" value="Almond">Almond</label><label><input type="checkbox" name="Milk alternatives" value="Lactose-free">Lactose-free</label><label><input type="checkbox" name="Milk alternatives" value="None">None</label></div></div>
       <div class="f"><span>How can customers order?</span><div class="chk"><label><input type="checkbox" name="Ordering" value="Dine-in">Dine-in</label><label><input type="checkbox" name="Ordering" value="Takeaway">Takeaway</label><label><input type="checkbox" name="Ordering" value="Delivery apps">Delivery apps</label><label><input type="checkbox" name="Ordering" value="Pre-orders">Pre-orders</label><label><input type="checkbox" name="Ordering" value="Catering">Catering</label></div></div>
       <div class="sub" id="preBox" hidden>
         <b>Pre-orders</b>
-        <div class="f"><label for="o_pre">What can customers pre-order?</label><input type="text" id="o_pre" name="Pre-order items" placeholder="e.g. whole cakes, party trays, bulk coffee"></div>
+        <div class="f"><span>What can customers pre-order?</span><div class="chk"><label><input type="checkbox" name="Pre-order items" value="Whole cakes">Whole cakes</label><label><input type="checkbox" name="Pre-order items" value="Pastry boxes">Pastry boxes</label><label><input type="checkbox" name="Pre-order items" value="Party trays">Party trays</label><label><input type="checkbox" name="Pre-order items" value="Bulk coffee">Bulk coffee</label><label><input type="checkbox" name="Pre-order items" value="Catering">Catering</label><label><input type="checkbox" name="Pre-order items" value="__other" class="othc">Other</label></div><input type="text" class="oth" name="Pre-order items" placeholder="e.g. mooncakes" hidden></div>
         <div class="g2"><div class="f"><label for="o_pren">How much notice do you need?</label><select id="o_pren" name="Pre-order notice"><option value="">Choose…</option><option>Same day</option><option>1 day</option><option>2 days</option><option>3 days</option><option>1 week</option><option>Depends on the order</option></select></div><div class="f"><label for="o_prep">How do customers pay for pre-orders?</label><select id="o_prep" name="Pre-order payment"><option value="">Choose…</option><option>Pay in full when ordering</option><option>Deposit first, rest on collection</option><option>Pay on collection</option></select></div></div>
       </div>
     </fieldset>
@@ -1390,12 +1419,12 @@ nav.hide{transform:translateY(-100%)}
       <legend>Reservations</legend>
       <div class="f"><span>Do you take reservations?</span><div class="chk"><label><input type="radio" name="Takes reservations" value="Yes" style="accent-color:#0a0a0a;width:18px;height:18px">Yes</label><label><input type="radio" name="Takes reservations" value="No" style="accent-color:#0a0a0a;width:18px;height:18px">No</label></div></div>
       <div class="g2">
-        <div class="f"><label for="o_group">Largest group you take</label><input type="text" id="o_group" name="Largest group" placeholder="e.g. 12 people"></div>
+        <div class="f"><label for="o_group">Largest group you take</label><select id="o_group" name="Largest group"><option value="">Choose…</option><option>4 people</option><option>6 people</option><option>8 people</option><option>10 people</option><option>12 people</option><option>20 people</option><option>No limit</option><option value="__other">Other…</option></select><input type="text" class="oth" name="Largest group" placeholder="e.g. 15 people" hidden></div>
         <div class="f"><label for="o_ahead">How far ahead can customers book?</label><select id="o_ahead" name="Book ahead"><option value="">Choose…</option><option>Up to 1 week</option><option>Up to 2 weeks</option><option>Up to 1 month</option><option>Up to 3 months</option></select></div>
         <div class="f"><label for="o_hold">How long do you hold a table for late guests?</label><select id="o_hold" name="Late hold"><option value="">Choose…</option><option>10 minutes</option><option>15 minutes</option><option>20 minutes</option><option>30 minutes</option></select></div>
-        <div class="f"><label for="o_dep">Deposit for bookings</label><select id="o_dep" name="Deposit"><option value="">Choose…</option><option>No deposit</option><option>Only for big groups</option><option>For all bookings</option></select></div><div class="f"><label for="o_depa">Deposit amount (if any)</label><input type="text" id="o_depa" name="Deposit amount" placeholder="e.g. $20 per table"></div>
+        <div class="f"><label for="o_dep">Deposit for bookings</label><select id="o_dep" name="Deposit"><option value="">Choose…</option><option>No deposit</option><option>Only for big groups</option><option>For all bookings</option></select></div><div class="f"><label for="o_depa">Deposit amount (if any)</label><select id="o_depa" name="Deposit amount"><option value="">Choose…</option><option>$10 per table</option><option>$20 per table</option><option>$50 per table</option><option>$10 per person</option><option>$20 per person</option><option value="__other">Other…</option></select><input type="text" class="oth" name="Deposit amount" placeholder="e.g. $30 for 8 or more" hidden></div>
       </div>
-      <div class="f"><label for="o_cancel">Cancellation policy</label><textarea id="o_cancel" name="Cancellation policy"></textarea></div>
+      <div class="f"><label for="o_cancel">Cancellation policy</label><select id="o_cancel" name="Cancellation policy"><option value="">Choose…</option><option>Free to cancel anytime</option><option>Free until 24 hours before</option><option>Free until 3 hours before</option><option>Deposit kept if cancelled within 24 hours</option><option>Deposit kept for no-shows</option><option value="__other">Other…</option></select><input type="text" class="oth" name="Cancellation policy" placeholder="Your own policy" hidden></div>
       <div class="f"><span>WhatsApp reminders (coming soon)</span><div class="chk"><label><input type="checkbox" name="Reminders" value="24 hours before">24 hours before</label><label><input type="checkbox" name="Reminders" value="3 hours before">3 hours before</label></div></div>
     </fieldset>
     <fieldset data-s="Policies, tone and handover" hidden>
@@ -1408,12 +1437,12 @@ nav.hide{transform:translateY(-100%)}
       </div>
       <div class="f"><span>Payment methods you accept</span><div class="chk"><label><input type="checkbox" name="Payment methods" value="Cash">Cash</label><label><input type="checkbox" name="Payment methods" value="PayNow">PayNow</label><label><input type="checkbox" name="Payment methods" value="NETS">NETS</label><label><input type="checkbox" name="Payment methods" value="Visa / Mastercard">Visa / Mastercard</label><label><input type="checkbox" name="Payment methods" value="Apple Pay / Google Pay">Apple Pay / Google Pay</label><label><input type="checkbox" name="Payment methods" value="GrabPay">GrabPay</label><label><input type="checkbox" name="Payment methods" value="CDC vouchers">CDC vouchers</label></div><div class="pmadd"><input type="text" id="pmNew" placeholder="Add another, e.g. Amex, ShopeePay" aria-label="Add another payment method"><button type="button" class="btn ghost" id="pmBtn">Add</button></div><input type="hidden" name="Other payment methods" id="pmOther"></div>
       <div class="f"><label for="o_faq">Other questions customers often ask, with answers</label><textarea id="o_faq" name="Other FAQs"></textarea></div>
-      <div class="f"><span>How should your assistant sound?</span><div class="chk"><label><input type="radio" name="Tone" value="Friendly and casual" style="accent-color:#0a0a0a;width:18px;height:18px">Friendly and casual</label><label><input type="radio" name="Tone" value="Polite and professional" style="accent-color:#0a0a0a;width:18px;height:18px">Polite and professional</label><label><input type="radio" name="Tone" value="A bit of Singlish" style="accent-color:#0a0a0a;width:18px;height:18px">A bit of Singlish</label></div></div>
+      <div class="f"><span>How should your assistant sound?</span><div class="chk"><label><input type="radio" name="Tone" value="Friendly and casual" style="accent-color:#0a0a0a;width:18px;height:18px">Friendly and casual</label><label><input type="radio" name="Tone" value="Polite and professional" style="accent-color:#0a0a0a;width:18px;height:18px">Polite and professional</label><label><input type="radio" name="Tone" value="A bit of Singlish" style="accent-color:#0a0a0a;width:18px;height:18px">A bit of Singlish</label><label><input type="radio" name="Tone" value="Playful and fun" style="accent-color:#0a0a0a;width:18px;height:18px">Playful and fun</label><label><input type="radio" name="Tone" value="__other" class="othc" style="accent-color:#0a0a0a;width:18px;height:18px">Other</label></div><input type="text" class="oth" name="Tone" placeholder="Describe it, e.g. warm, like a neighbour" hidden></div>
       <div class="g2">
-        <div class="f"><label for="o_lang">Reply languages</label><input type="text" id="o_lang" name="Languages"></div>
+        <div class="f"><span>Reply languages</span><div class="chk"><label><input type="checkbox" name="Languages" value="English">English</label><label><input type="checkbox" name="Languages" value="Chinese">Chinese</label><label><input type="checkbox" name="Languages" value="Malay">Malay</label><label><input type="checkbox" name="Languages" value="Tamil">Tamil</label><label><input type="checkbox" name="Languages" value="Korean">Korean</label><label><input type="checkbox" name="Languages" value="Japanese">Japanese</label><label><input type="checkbox" name="Languages" value="__other" class="othc">Other</label></div><input type="text" class="oth" name="Languages" placeholder="e.g. Thai" hidden></div>
         <div class="f"><label for="o_staff">Who takes over chats (name, WhatsApp)</label><input type="text" id="o_staff" name="Handover contact"></div>
       </div>
-      <div class="f"><label for="o_not">Topics the assistant must not answer</label><textarea id="o_not" name="Do not answer"></textarea></div>
+      <div class="f"><span>Topics the assistant must not answer (it passes these to you)</span><div class="chk"><label><input type="checkbox" name="Do not answer" value="Complaints and refunds">Complaints and refunds</label><label><input type="checkbox" name="Do not answer" value="Catering and big orders">Catering and big orders</label><label><input type="checkbox" name="Do not answer" value="Job applications">Job applications</label><label><input type="checkbox" name="Do not answer" value="Supplier and sales pitches">Supplier and sales pitches</label><label><input type="checkbox" name="Do not answer" value="Health or medical questions">Health or medical questions</label><label><input type="checkbox" name="Do not answer" value="Media and collaborations">Media and collaborations</label><label><input type="checkbox" name="Do not answer" value="__other" class="othc">Other</label></div><input type="text" class="oth" name="Do not answer" placeholder="e.g. franchise enquiries" hidden></div>
     </fieldset>
     <fieldset data-s="Reports and consent" hidden>
       <legend>Reports and consent</legend>
@@ -1686,7 +1715,7 @@ itemsBox.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 $('addItem').addEventListener('click',()=>{addItem();itemsBox.lastChild.querySelector('input').focus()});
 const items=()=>[...itemsBox.children].map(w=>({n:w.querySelector('[data-f="n"]').value.trim(),p:w.querySelector('[data-f="p"]').value.trim(),d:w.querySelector('[data-f="d"]').value.trim(),a:[...w.querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.a),img:w.dataset.img||''}));
 itemsBox.addEventListener('change',e=>{const f=e.target.closest('[data-f="img"]');if(!f||!f.files[0])return;const w=f.closest('.item'),file=f.files[0];w.dataset.img=file.name;const r=new FileReader();r.onload=()=>{w.querySelector('.phv').style.backgroundImage='url('+r.result+')';w.classList.add('hasimg');w.querySelector('.pht').textContent=file.name+' · tap to change'};r.readAsDataURL(file);save()});
-const KEY='hxe-onboarding-v3';
+const KEY='hxe-onboarding-v4';
 const save=()=>{const o={f:{},h:{},items:items()};
  oform.querySelectorAll('[name]').forEach((el,i)=>{if(el.type==='file')return;o.f[i]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value});
  oform.querySelectorAll('[data-h]').forEach(el=>{o.h[el.dataset.h]=el.type==='checkbox'?el.checked:el.value});
@@ -1695,6 +1724,10 @@ const load=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}c
  if(o){oform.querySelectorAll('[name]').forEach((el,i)=>{if(!(i in o.f))return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!o.f[i];else el.value=o.f[i]});
   oform.querySelectorAll('[data-h]').forEach(el=>{const v=o.h[el.dataset.h];if(v===undefined)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v})}
  itemsBox.textContent='';((o&&o.items&&o.items.length)?o.items:[{}]).forEach(addItem)};
+const othOn=f=>{const sl=f.querySelector('select');if(sl&&sl.value==='__other')return true;const c=f.querySelector('.othc');return !!(c&&c.checked)};
+const othSync=()=>oform.querySelectorAll('.oth').forEach(t=>{const on=othOn(t.closest('.f'));if(t.hidden===on){t.hidden=!on}});
+oform.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('.f');if(f&&f.querySelector('.oth')){const t=f.querySelector('.oth'),was=t.hidden;othSync();if(was&&!t.hidden)t.focus()}
+ if(e.target.name==='Ambience'&&e.target.checked){const on=[...oform.querySelectorAll('input[name="Ambience"]:checked')];if(on.length>3){e.target.checked=false;const h=f.querySelector('.maxh');h.hidden=false;clearTimeout(h._t);h._t=setTimeout(()=>h.hidden=true,2500)}}});
 oform.addEventListener('input',save);oform.addEventListener('change',save);
 /* extra payment methods: chips that the owner adds */
 const pmChips=()=>{const box=$('pmBtn').closest('.f').querySelector('.chk');box.querySelectorAll('.pmx').forEach(x=>x.remove());($('pmOther').value?$('pmOther').value.split(', '):[]).forEach(v=>box.insertAdjacentHTML('beforeend','<label class="pmx"><input type="checkbox" checked disabled>'+v.replace(/[<>&"]/g,'')+'<button type="button" class="pmrm" data-v="'+v.replace(/"/g,'')+'" aria-label="Remove '+v.replace(/"/g,'')+'">×</button></label>'))};
@@ -1705,40 +1738,42 @@ $('pmBtn').closest('.f').addEventListener('click',e=>{const b=e.target.closest('
 const preSync=()=>{$('preBox').hidden=!oform.querySelector('[name="Ordering"][value="Pre-orders"]').checked};
 oform.addEventListener('change',e=>{if(e.target.name==='Ordering')preSync()});
 /* plan step: same plans as the pricing page, and features that decide which questions to ask */
-const PFEAT={B:[{bookings:0,whatsapp:0,reports:1,sales:0},{bookings:1,whatsapp:1,reports:1,sales:0},{bookings:1,whatsapp:1,reports:1,sales:1}],A:[{bookings:0,whatsapp:0,reports:0,sales:0},{bookings:1,whatsapp:1,reports:1,sales:0},{bookings:1,whatsapp:1,reports:1,sales:1}]};
-const op={mode:'B',bill:'m',out:1,i:-1};
+const PFEAT={B:[{bookings:0,whatsapp:0,reports:1,sales:0},{bookings:1,whatsapp:1,reports:1,sales:0},{bookings:1,whatsapp:1,reports:1,sales:1}],A:[{bookings:0,whatsapp:0,reports:1,sales:0},{bookings:1,whatsapp:1,reports:1,sales:0},{bookings:1,whatsapp:1,reports:1,sales:1}]};
+const op={mode:'B',bill:'m',out:1,i:-1,add:[]};
 const opSave=()=>{try{localStorage.setItem(KEY+'-plan',JSON.stringify(op))}catch(e){}};
 const opLoad=()=>{try{Object.assign(op,JSON.parse(localStorage.getItem(KEY+'-plan')||'{}'))}catch(e){}};
 const opPrice=p=>{const k=1+0.5*(op.out-1);if(op.mode==='A')return sgd(p.p*k)+' one-time';if(op.bill==='y')return sgd(p.p*k*10/12)+'/month, billed '+sgd(p.p*k*10)+' yearly + '+sgd(p.s+100*(op.out-1))+' setup';return sgd(p.p*k)+'/month + '+sgd(p.s+100*(op.out-1))+' setup'};
-const feat=()=>op.i<0?{bookings:1,whatsapp:1,reports:1,sales:1}:PFEAT[op.mode][op.i];
+const feat=()=>op.i<0?{bookings:1,whatsapp:1,reports:1,sales:1}:op.i===3?{bookings:op.add.includes('bk')?1:0,whatsapp:op.add.includes('wa')?1:0,reports:1,sales:op.add.includes('sales')?1:0}:PFEAT[op.mode][op.i];
 const applyFeat=()=>{const f=feat();oform.querySelectorAll('[data-need]').forEach(el=>{const on=!!f[el.dataset.need];if(el.tagName==='FIELDSET')el.dataset.off=on?'':'1';else el.hidden=!on})};
-const renderO=()=>{const A=op.mode==='A',k=1+0.5*(op.out-1);
+const renderO=()=>{if(op.mode==='A'&&op.i===3)op.i=-1;const A=op.mode==='A',k=1+0.5*(op.out-1);
  swSet($('oMode'),op.mode);swSet($('oBill'),op.bill);$('oBill').hidden=A;$('oOutN').textContent=op.out;$('oOut').value=op.out;
  $('oModeTxt').textContent=A?'You own it: we build it into your own website and accounts. Customer data stays with you, and you pay your own AI costs.':'We run it: we host and manage everything for you, including updates and reports.';
- $('oPlans').innerHTML=PL[op.mode].map((p,i)=>{let big,unit,sub;
+ $('oPlans').innerHTML=(A?PL.A:PL.B.concat([Object.assign(byo(op.add),{d:'Starter plus the add-ons you pick',f:['Everything in Starter'].concat(byo(op.add).list.map(x=>x.n+(x.soon?' '+SOONH:''))),byo:1})])).map((p,i)=>{let big,unit,sub;
   if(A){big=sgd(p.p*k);unit='one-time';sub=op.out>1?'For '+op.out+' outlets':'Pay once, own it'}
   else if(op.bill==='y'){big=sgd(p.p*k*10/12);unit='/ month';sub='Billed '+sgd(p.p*k*10)+' yearly · setup '+sgd(p.s+100*(op.out-1))}
   else{big=sgd(p.p*k);unit='/ month';sub='One-time setup '+sgd(p.s+100*(op.out-1))}
   const on=i===op.i;
-  return '<div class="plan oplan'+(p.pop?' pop':'')+'" role="radio" tabindex="'+((on||(op.i<0&&i===0))?0:-1)+'" aria-checked="'+on+'" data-i="'+i+'">'+(p.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul><span class="opick">'+(on?'✓ Selected':'Choose this plan')+'</span></div>'}).join('');
+  return '<div class="plan oplan'+(p.pop?' pop':'')+(p.byo?' byoc':'')+'" role="radio" tabindex="'+((on||(op.i<0&&i===0))?0:-1)+'" aria-checked="'+on+'" data-i="'+i+'">'+(p.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul><span class="opick">'+(on?'✓ Selected':'Choose this plan')+'</span></div>'}).join('');
  $('oNote').textContent=A?'Each extra outlet adds 50% to the price. Optional care plan: S$39 a month for updates and fixes.':'Each extra outlet adds 50% to the monthly price and S$100 to setup. AI costs are included up to each plan\'s limit.';
- const p=op.i>=0?PL[op.mode][op.i]:null;
- $('oPlanV').value=p?p.n:'';$('oSetupV').value=A?'Option A: You own it':'Option B: We run it for you';$('oBillV').value=A?'One-time':(op.bill==='y'?'Yearly':'Monthly');$('oOutV').value=String(op.out);$('oPriceV').value=p?opPrice(p):'';
+ $('oByo').hidden=op.i!==3;if(op.i===3&&!$('oByo').children.length)$('oByo').innerHTML=addHtml(op.add);
+ const p=op.i===3?byo(op.add):op.i>=0?PL[op.mode][op.i]:null;
+ $('oPlanV').value=p?(p.list?'Build your own: Starter'+p.list.map(x=>' + '+x.n+(x.soon?' (when it launches)':'')).join(''):p.n):'';$('oSetupV').value=A?'Option A: You own it':'Option B: We run it for you';$('oBillV').value=A?'One-time':(op.bill==='y'?'Yearly':'Monthly');$('oOutV').value=String(op.out);$('oPriceV').value=p?opPrice(p):'';
  if(p)$('err0').hidden=true;applyFeat()};
 $('oMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==op.mode){op.mode=b.dataset.v;opSave();renderO();save()}});
 $('oBill').addEventListener('click',e=>{const b=e.target.closest('button');if(b){op.bill=b.dataset.v;opSave();renderO();save()}});
 $('oOut').addEventListener('input',e=>{op.out=+e.target.value;opSave();renderO();save()});
 const pickPlan=i=>{op.i=i;opSave();renderO();save();const c=$('oPlans').querySelector('[data-i="'+i+'"]');if(c)c.focus({preventScroll:true})};
 $('oPlans').addEventListener('click',e=>{const c=e.target.closest('.oplan');if(c)pickPlan(+c.dataset.i)});
+$('oByo').addEventListener('change',e=>{const k=e.target.dataset.add;if(!k)return;op.add=e.target.checked?[...new Set(op.add.concat(k))]:op.add.filter(x=>x!==k);opSave();renderO();save()});
 $('oPlans').addEventListener('keydown',e=>{const c=e.target.closest('.oplan');if(!c)return;const i=+c.dataset.i;
- if(e.key==='Enter'||e.key===' '){e.preventDefault();pickPlan(i)}else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();pickPlan((i+1)%3)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();pickPlan((i+2)%3)}});
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();pickPlan(i)}else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();const n=$('oPlans').children.length;pickPlan((i+1)%n)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();const n=$('oPlans').children.length;pickPlan((i+n-1)%n)}});
 /* which steps apply to this plan */
 const act=()=>steps.filter(f=>f.dataset.off!=='1');
 const isOff=el=>!!el.closest('[data-need][hidden]:not(fieldset)')||!!el.closest('fieldset[data-off="1"]');
 const sections=()=>act().filter(fs=>fs.dataset.s!=='Review').map(fs=>{const lines=[];
  if(fs.dataset.s==='Opening hours and location'){DAYS.forEach((d,i)=>{const x=oform.querySelector('[data-h="'+i+'x"]').checked,o=oform.querySelector('[data-h="'+i+'o"]').value,c=oform.querySelector('[data-h="'+i+'c"]').value;if(x)lines.push(d+': closed');else if(o||c)lines.push(d+': '+(o||'?')+' to '+(c||'?'))})}
  if(fs.dataset.s==='Menu and allergens'){items().filter(it=>it.n).forEach(it=>lines.push('- '+it.n+(it.p?' ($'+it.p+')':'')+(it.d?': '+it.d:'')+' | Allergens: '+(it.a.length?it.a.map(a=>ALG[a][0]).join(', '):'none')+(it.img?' | Photo: '+it.img:'')))}
- const g={};fs.querySelectorAll('[name]').forEach(el=>{if(el.type==='file'||isOff(el))return;const v=(el.type==='checkbox'||el.type==='radio')?(el.checked?el.value:''):el.value.trim();if(!v)return;(g[el.name]=g[el.name]||[]).push(v)});
+ const g={};fs.querySelectorAll('[name]').forEach(el=>{if(el.type==='file'||isOff(el)||(el.classList.contains('oth')&&el.hidden))return;const v=(el.type==='checkbox'||el.type==='radio')?(el.checked?el.value:''):el.value.trim();if(!v||v==='__other')return;(g[el.name]=g[el.name]||[]).push(v)});
  Object.entries(g).forEach(([k,v])=>lines.push(k+': '+v.join(', ')));
  return {fs,title:fs.dataset.s,lines}});
 const summary=()=>{const out=['hXe onboarding'];sections().forEach(sc=>{out.push('','== '+sc.title+' ==');sc.lines.forEach(l=>out.push(l))});return out.join('\n')};
@@ -1760,6 +1795,7 @@ $('revList').addEventListener('click',e=>{const b=e.target.closest('.rchg');if(!
 const OBTH={'Choose your plan':['#2b2b2b','#f1f1ef','<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>','Choose what hXe sets up and runs for you.',1],
  'Business details':['#2f5e46','#e8f1ea','<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6"/><path d="M9 20v-6h6v6"/>','Who you are and where customers find you.',2],
  'Website and branding':['#b24a6b','#fbedf2','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>','How your website and chat should look.',3],
+ 'Your café\'s vibe':['#a0632b','#fbf1e6','<path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/>','The feel of your café, so your site and assistant match it.',3],
  'Opening hours and location':['#1f5f8b','#e8f1f8','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','When you\'re open and how to find you.',1],
  'Menu and allergens':['#a5671b','#fbf2e3','<path d="M5 8h12v5a6 6 0 0 1-12 0Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M11 3v2M14 3v2"/>','Your dishes, prices and allergens.',5],
  'Reservations':['#5b4bb7','#efecfb','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','How table bookings should work.',2],
@@ -1800,8 +1836,8 @@ $('sendHxe').addEventListener('click',async()=>{const b=$('sendHxe'),err=$('send
  }catch(e){err.textContent=(e.message||'We couldn\'t send it just now.')+' You can send it by email or Instagram below instead.';err.hidden=false;b.disabled=false;b.textContent='Send to hXe'}});
 $('copySum').addEventListener('click',async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into an email to hxeai.sg@gmail.com or an Instagram message to @hxeai.sg.'}catch(e){$('copyMsg').textContent='Copy didn\'t work here. Select the text above and copy it.'}});
 let loaded=false;
-document.addEventListener('click',e=>{const ob=e.target.closest('[data-onb]');if(!ob)return;if(!loaded){load();loaded=true;pmChips();preSync();opLoad()}
- if(ob.dataset.plan!=null){op.mode=pr.mode;op.bill=pr.bill;op.out=pr.out;op.i=+ob.dataset.plan;opSave()}
+document.addEventListener('click',e=>{const ob=e.target.closest('[data-onb]');if(!ob)return;if(!loaded){load();loaded=true;pmChips();preSync();opLoad();othSync()}
+ if(ob.dataset.plan!=null){op.mode=pr.mode;op.bill=pr.bill;op.out=pr.out;op.i=+ob.dataset.plan;if(op.i===3){op.add=pr.add.slice();$('oByo').innerHTML=''}opSave()}
  renderO();show(0);openD(onb)});
 const REV=[['Rachel T.',5,'g','2 days ago','Best pandan latte in the east. Staff remembered my oat milk order!'],
  ['Marcus L.',5,'w','3 days ago','Ordered the whole ondeh-ondeh cake for my mum\'s birthday. Booking through the chat took a minute.'],
@@ -1855,18 +1891,23 @@ if(!reduce)setTimeout(ownerTour,800);
 /* pricing page */
 const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const PL={
- B:[{n:'Starter',p:79,s:199,d:'Get customers answered',f:['Website and table QR chatbot','Menu page with allergen icons','Up to 500 chats a month','Monthly customer report','Email support']},
-    {n:'Growth',p:129,s:249,pop:1,d:'Table bookings and more',f:['Everything in Starter','Table bookings','WhatsApp auto-replies <span class="soon">Coming soon</span>','WhatsApp booking reminders <span class="soon">Coming soon</span>','Weekly customer report with reviews','Up to 2,000 chats and messages a month']},
-    {n:'Pro',p:179,s:299,d:'The full owner dashboard',f:['Everything in Growth','Sales reports by day, week and month','Items sold and sales mix from your POS','Monthly tuning check-in','Up to 5,000 chats and messages a month']}],
- A:[{n:'Chat',p:690,d:'Your own chatbot',f:['Website and table QR chatbot','Menu page with allergen icons','Set up in your own accounts','Handover guide','30 days of fixes']},
-    {n:'Chat + WhatsApp',p:990,pop:1,d:'Table bookings and more',f:['Everything in Chat','Table bookings','WhatsApp auto-replies <span class="soon">Coming soon</span>','WhatsApp booking reminders <span class="soon">Coming soon</span>','Customer report in your Google Sheet','30 days of fixes']},
-    {n:'Full suite',p:1290,d:'Everything, owned by you',f:['Everything in Chat + WhatsApp','Sales reports from your POS exports','Reviews summary','Staff walkthrough session','60 days of fixes']}]
+ B:[{n:'Starter',p:69,s:199,d:'Everything a café needs to start',f:['Website and table QR menu with allergen icons','Online orders, paid by PayNow or at the counter','AI chat assistant, up to 500 chats a month','Monthly owner report: questions, orders, ratings, best sellers','Email support']},
+    {n:'Growth',p:109,s:249,pop:1,d:'Bookings and a weekly report',f:['Everything in Starter','Table bookings','Weekly report with customer reviews','Up to 2,000 chats a month','WhatsApp replies and reminders, included when it launches '+'<span class="soon">Coming soon</span>']},
+    {n:'Pro',p:169,s:299,d:'The full owner dashboard',f:['Everything in Growth','Sales reports by day, week and month','Items sold and sales mix from your POS','Monthly tuning check-in','Up to 5,000 chats a month']}],
+ A:[{n:'Chat',p:690,d:'Your own chatbot',f:['Website and table QR chatbot','Menu page with allergen icons','Monthly report in your Google Sheet','Set up in your own accounts','30 days of fixes']},
+    {n:'Chat + Bookings',p:890,pop:1,d:'Bookings and a weekly report',f:['Everything in Chat','Table bookings','Weekly report in your Google Sheet','WhatsApp replies and reminders when it launches '+'<span class="soon">Coming soon</span>','30 days of fixes']},
+    {n:'Full suite',p:1290,d:'Everything, owned by you',f:['Everything in Chat + Bookings','Sales reports from your POS exports','Reviews summary','Staff walkthrough session','60 days of fixes']}]
 };
+/* build your own: Starter as the base, plus add-ons (monthly, "We run it" only) */
+const ADD=[{k:'bk',n:'Table bookings',p:25},{k:'wk',n:'Weekly report with reviews',p:15},{k:'ch',n:'Up to 2,000 chats a month',p:20},{k:'sales',n:'Sales reports from your POS',p:45},{k:'tune',n:'Monthly tuning check-in',p:15},{k:'wa',n:'WhatsApp replies and reminders',p:29,soon:1}];
+const addHtml=(add,id)=>ADD.map(x=>'<label><input type="checkbox" data-add="'+x.k+'"'+(add.includes(x.k)?' checked':'')+'>'+x.n+' <small>'+(x.soon?'Coming soon':'+S$'+x.p)+'</small></label>').join('');
+const byo=add=>{const a=ADD.filter(x=>add.includes(x.k));const paid=a.filter(x=>!x.soon);return{n:'Build your own',p:69+paid.reduce((t,x)=>t+x.p,0),s:Math.min(299,199+25*paid.length),list:a}};
+const SOONH='<span class="soon">Coming soon</span>';
 const ROWS={
- B:[['Website and QR chatbot',[1,1,1]],['Menu with allergen icons',[1,1,1]],['Table bookings',[0,1,1]],['WhatsApp auto-replies <span class="soon">Coming soon</span>',[0,1,1]],['WhatsApp booking reminders <span class="soon">Coming soon</span>',[0,1,1]],['Customer report',['Monthly','Weekly','Weekly']],['Reviews in report',[0,1,1]],['Sales report',[0,0,1]],['Chats and messages a month',['500','2,000','5,000']],['Hosting, updates and fixes',[1,1,1]]],
- A:[['Website and QR chatbot',[1,1,1]],['Menu with allergen icons',[1,1,1]],['Table bookings',[0,1,1]],['WhatsApp auto-replies <span class="soon">Coming soon</span>',[0,1,1]],['WhatsApp booking reminders <span class="soon">Coming soon</span>',[0,1,1]],['Customer report',[0,'Google Sheet','Google Sheet']],['Reviews summary',[0,0,1]],['Sales report',[0,0,1]],['Fixes included',['30 days','30 days','60 days']],['Data stored in your accounts',[1,1,1]]]
+ B:[['Website and QR menu with allergen icons',[1,1,1]],['Online orders and PayNow',[1,1,1]],['AI chat assistant',[1,1,1]],['Owner report',['Monthly','Weekly','Weekly']],['Table bookings',[0,1,1]],['Reviews in report',[0,1,1]],['Sales report',[0,0,1]],['Chats a month',['500','2,000','5,000']],['WhatsApp replies and reminders '+SOONH,[0,1,1]],['Hosting, updates and fixes',[1,1,1]]],
+ A:[['Website and QR chatbot',[1,1,1]],['Menu with allergen icons',[1,1,1]],['Owner report in your Google Sheet',['Monthly','Weekly','Weekly']],['Table bookings',[0,1,1]],['WhatsApp replies and reminders '+SOONH,[0,1,1]],['Reviews summary',[0,0,1]],['Sales report',[0,0,1]],['Fixes included',['30 days','30 days','60 days']],['Data stored in your accounts',[1,1,1]]]
 };
-const pr={mode:'B',bill:'m',out:1};
+const pr={mode:'B',bill:'m',out:1,add:['bk']};
 const sgd=v=>'S$'+Math.round(v).toLocaleString('en-SG');
 const swSet=(el,v)=>{const bs=[...el.querySelectorAll('button')],i=bs.findIndex(b=>b.dataset.v===v);bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const th=el.querySelector('.th');th.style.width='calc((100% - 8px)/'+bs.length+')';th.style.transform='translateX('+(i*100)+'%)'};
 const renderPricing=()=>{
@@ -1879,6 +1920,8 @@ const renderPricing=()=>{
   else{big=sgd(p.p*k);unit='/ month';sub='One-time setup '+sgd(p.s+100*(pr.out-1))}
   return '<div class="plan prow'+(p.pop?' pop':'')+'"><div class="pr-main"><div class="pr-name"><h3>'+p.n+'</h3>'+(p.pop?'<span class="badge">Most popular</span>':'')+'</div><p class="d">'+p.d+'</p></div><div class="pr-price"><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p></div><button type="button" class="btn'+(p.pop?'':' ghost')+'" data-onb>Get started</button><details class="pr-more"'+(p.pop?' open':'')+'><summary><span>What\'s included</span><small>'+p.f.length+' features</small></summary><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul></details></div>'}).join('');
  $('plans').querySelectorAll('[data-onb]').forEach((b,i)=>b.dataset.plan=i);
+ $('byo').hidden=A;if(!A){const c=byo(pr.add);if(!$('byoList').children.length)$('byoList').innerHTML=addHtml(pr.add);
+  $('byoP').textContent=sgd(pr.bill==='y'?c.p*k*10/12:c.p*k);$('byoS').textContent=(pr.bill==='y'?'Billed '+sgd(c.p*k*10)+' yearly · ':'')+'One-time setup '+sgd(c.s+100*(pr.out-1))+(pr.add.includes('wa')?' · WhatsApp added at S$29 when it launches':'')}
  $('pNote').textContent=A?'You pay your own AI usage directly, roughly S$10–30 a month for a small café. Optional care plan: S$39 a month for menu and price updates, fixes and check-ins, or S$29 per change. Each extra outlet adds 50% to the price.'
   :'Each extra outlet adds 50% to the monthly price and S$100 to setup. Yearly billing: pay for 10 months, get 12. AI costs are included up to each plan\'s limit.';
  $('pLic').innerHTML=A?'<b>Licensed per outlet.</b> Your copy is for your business and the outlets you pay for. It can\'t be resold, shared or reused for another business.':'<b>Licensed per outlet.</b> Your plan covers the outlets you choose. Each new outlet is added to your plan.';
@@ -1888,6 +1931,7 @@ const renderPricing=()=>{
 $('swMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pr.mode=b.dataset.v;renderPricing()}});
 $('swBill').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pr.bill=b.dataset.v;renderPricing()}});
 $('outlets').addEventListener('input',e=>{pr.out=+e.target.value;renderPricing()});
+$('byoList').addEventListener('change',e=>{const k=e.target.dataset.add;if(!k)return;pr.add=e.target.checked?[...new Set(pr.add.concat(k))]:pr.add.filter(x=>x!==k);renderPricing()});
 renderPricing();
 /* jump buttons */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=$(b.dataset.jump);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
@@ -2096,11 +2140,12 @@ const KB=[
  {k:/how (does it|do you|it) work|process|steps|set ?up|onboard|how long|how fast|\btech\b|install|get it running/,a:'Three steps:\n1. Fill in the onboarding form (menu, hours, FAQs, policies). It takes about 15 minutes.\n2. We set everything up and test it with you. You\'re live in a few days, no tech skills needed.\n3. Customers get answered 24/7 and you get your reports.',acts:['start','faq']},
  {k:/feature|can it do|what can|include|capabilit/,a:'Here\'s what hXe can do:\n• <b>Website and table QR chat</b>: menu, prices, allergens, hours, halal, pets, delivery\n• <b>Online ordering</b> with PayNow or pay at the counter\n• <b>Table bookings</b>, confirmed with one tap\n• <b>WhatsApp auto-replies</b>: coming soon\n• <b>Owner reports</b>: missed demand, reviews, bookings and POS sales\nPick one to see it in action:',acts:['chat','whatsapp','bookings','reports']},
  {k:/(website|site).*(cost|price|how much|fee|charge)|(cost|price|how much|fee).*(website|site)/,a:'A café website is <b>S$490 one-time</b>, or S$45 a month for 12 months, on top of your plan. It includes Home, Menu (with allergen icons), Book and Visit pages in your style, with the chat built in, plus one round of changes. Already have a website? We add the chat for free.',acts:['mockup','pricing']},
- {k:/one.?time|own it|buy outright|self.?host|you own|skeleton|my own account|lifetime/,a:'If you\'d rather own it, there\'s a one-time option set up in your own accounts:\n'+PLANA.map(p=>'<b>'+p.n+'</b>: S$'+p.p.toLocaleString('en-SG')+' one-time. '+p.d+'.').join('\n')+'\nYou then pay your own AI and WhatsApp usage directly. Each copy is licensed per outlet.',acts:['pricing']},
+ {k:/one.?time|own it|buy outright|self.?host|you own|skeleton|my own account|lifetime/,a:'If you\'d rather own it, there\'s a one-time option set up in your own accounts:\n'+PLANA.map(p=>'<b>'+p.n+'</b>: S$'+p.p.toLocaleString('en-SG')+' one-time. '+p.d+'.').join('\n')+'\nYou then pay your own AI usage directly. Each copy is licensed per outlet.',acts:['pricing']},
  {k:/yearly|annual|discount|cheaper|promo/,a:'Pay yearly and you get 12 months for the price of 10, so 2 months free.',acts:['pricing']},
  {k:/outlet|branch|location|more than one|multiple shop/,a:'Each extra outlet adds 50% to the monthly price and S$100 to setup. One plan covers all the outlets you choose.',acts:['pricing']},
- {k:/price|cost|how much|\bfees?\b|\bplans?\b|cheap|expensive|afford|budget|subscription|pay/,a:'Monthly plans (we run everything):\n'+PLANB.map(planLine).join('\n')+'\nAI costs are included up to each plan\'s limit. There\'s also a one-time option if you\'d rather own it.',acts:['pricing','plan']},
- {k:/what (is|does) hxe|who are you|what do you (do|sell|offer)|about hxe/,a:'hXe builds custom websites with an AI chatbot built in, for small businesses in Singapore (starting with cafés and restaurants). Your site is designed in your style, and the assistant does four jobs:\n• answers customers on your website and a table QR code\n• replies on your WhatsApp number\n• takes bookings and sends reminders\n• sends you a weekly report on what customers asked and wanted',acts:['showcase','plan']},
+ {k:/build your own|custom plan|add.?ons?|mix and match|pick and choose|only want|just want/,a:'You can build your own plan. Start with Starter (S$69 a month: website, online orders, AI chat and a monthly owner report), then add only what you need:\n'+ADD.map(x=>'• '+x.n+(x.soon?': coming soon':': +S$'+x.p+'/month')).join('\n')+'\nSetup starts at S$199, plus S$25 for each add-on. The bundles (Growth and Pro) work out cheaper if you need most of them.',acts:['pricing','start']},
+ {k:/price|cost|how much|\bfees?\b|\bplans?\b|cheap|expensive|afford|budget|subscription|pay/,a:'Monthly plans (we run everything):\n'+PLANB.map(planLine).join('\n')+'\nEvery plan includes an owner report. AI costs are included up to each plan\'s limit. You can also build your own from add-ons, or pay once and own it.',acts:['pricing','plan']},
+ {k:/what (is|does) hxe|who are you|what do you (do|sell|offer)|about hxe/,a:'hXe builds custom websites with an AI chatbot built in, for small businesses in Singapore (starting with cafés and restaurants). Your site is designed in your style, and the assistant does four jobs:\n• answers customers on your website and a table QR code\n• takes online orders (PayNow or at the counter) and table bookings\n• sends you a report on what customers asked, ordered and rated (every plan)\n• WhatsApp replies are coming soon',acts:['showcase','plan']},
  {k:/whatsapp|whats app/,a:'Customers message the WhatsApp number they already know, and hXe replies in seconds, day or night. Your staff can still jump into any chat from the WhatsApp Business app. WhatsApp is coming soon, and will be included from the Growth plan.',acts:['whatsapp']},
  {k:/book|reserv|reminder|no.?show|table/,a:'hXe takes bookings in the chat, any time of day, and you confirm each one with a tap. WhatsApp reminders before each booking are coming soon. Included from the Growth plan.',acts:['bookings']},
  {k:/report|insight|analytic|data on|missed|dashboard|weekly|\bpos\b|sales|revenue/,a:'Every week you get a short report: questions answered, what customers asked for that you don\'t offer (missed demand), reviews, bookings and no-shows. On Pro, we add sales from your POS exports: revenue, best sellers and busy days.',acts:['reports']},
@@ -2220,6 +2265,7 @@ const CH={
  'Choose your plan':['Which plan should I pick?','We run it or You own it?','Can I change plans later?'],
  'Business details':['Which questions must I answer?','Can I finish later?','What happens after I send?'],
  'Website and branding':['Which website option should I pick?','I don\'t have a logo','How do I send you photos?'],
+ 'Your café\'s vibe':['Why do you ask this?','What if none fit?','Can I change it later?'],
  'Opening hours and location':['How do I mark a day as closed?','What about public holidays?','Why do you ask about parking?'],
  'Menu and allergens':['Do I have to add every item?','Which allergens should I tick?','What are pre-orders?'],
  'Reservations':['What does holding a table mean?','Should I take a deposit?','How do reminders work?'],
@@ -2228,7 +2274,7 @@ const CH={
  'Review':['How do I send my answers?','What happens after I send?','Can I change my answers later?']
 };
 const KB=[
- [/which plan|pick a plan|choose a plan|plan should|best plan|recommend/,'Quick guide:\n• <b>Starter</b>: you mainly want customers\' questions answered on your website and a table QR code.\n• <b>Growth</b>: you also want WhatsApp replies and table bookings with reminders. Most cafés pick this.\n• <b>Pro</b>: you also want sales reports from your POS.\nThe next steps only ask about what your plan includes.'],
+ [/which plan|pick a plan|choose a plan|plan should|best plan|recommend/,'Quick guide:\n• <b>Starter</b>: your website, online orders, the AI chat and a monthly report.\n• <b>Growth</b>: you also want table bookings and a weekly report. Most cafés pick this.\n• <b>Pro</b>: you also want sales reports from your POS.\n• <b>Build your own</b>: Starter plus only the add-ons you pick.\nThe next steps only ask about what your plan includes.'],
  [/change (my )?plan|switch plan|upgrade|downgrade|plans? later/,'Yes. You can move up a plan anytime as you grow. For any other change, just message us.'],
  [/setup option|own it|run it|option a|option b|difference/,'Two ways to set up hXe:\n• <b>We run it for you</b>: we host and manage everything, including updates and reports. You pay monthly.\n• <b>You own it</b>: we build it into your own website and accounts, so customer data stays with you. You pay once, plus your own AI and WhatsApp costs.\nMost cafés pick "We run it" because there\'s nothing to manage.'],
  [/must|required|mandatory|compulsory|skip|don.?t know|not sure|unsure|leave (it )?blank|empty/,'Only three things are required: your <b>business name</b>, a <b>setup option</b>, and the <b>three tick boxes</b> on the last step. Skip anything you\'re unsure about. We\'ll go through the rest with you on a call.'],
@@ -2257,7 +2303,7 @@ const KB=[
  [/after|what happens|next step|how long|when will/,'We\'ll reply within one working day. Then we set everything up and test it, and you check the answers before anything goes live. Most cafés are live within a few days.'],
  [/change|edit|update|wrong|mistake/,'Yes, anytime. Just message us when your prices, hours or menu change and we\'ll update your assistant and website.'],
  [/payment|paynow|nets|card|pay (by|with|using)|accept|crypto|cash/,'Tick every payment method your café accepts. If yours isn\'t listed, type it in the box and tap Add.'],
- [/price|cost|how much|fee/,'Monthly plans start from S$79 a month plus a setup fee, or there\'s a one-time option if you\'d rather own it. You\'ll find the details on the Pricing page.'],
+ [/price|cost|how much|fee/,'Monthly plans start from S$69 a month plus a setup fee (every plan includes an owner report), or there\'s a one-time option if you\'d rather own it. You\'ll find the details on the Pricing page.'],
  [/theme|colou?r|font|look|style|brand/,'Pick the look closest to what you like. It\'s only a starting point, and we\'ll tailor it to your brand colours, logo and photos.'],
  [/halal/,'Pick what\'s true for your café: not halal, no pork or lard, or halal-certified. Customers ask this a lot, so it really helps.'],
  [/service charge|gst/,'Choose whether your prices include GST and service charge, so the assistant can answer "is it nett?" correctly.'],
