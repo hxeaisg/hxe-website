@@ -30,6 +30,9 @@ export function buildProfile(cafe) {
       if (!m) continue;
       const [, k, v] = m;
       if (sc.title === "Opening hours and location" && (DAYS.includes(k) || k === "Public holidays")) { hours[k] = v; continue; }
+      // Older sign-ups used "Outlets" for both the outlet count (plan) and the address (business details)
+      if (k === "Outlets" && sc.title === "Business details") { f.Address = v; continue; }
+      if (k === "Outlets" && sc.title === "Choose your plan") continue;
       if (!(k in f)) f[k] = v;
     }
   }
@@ -66,7 +69,7 @@ export function buildProfile(cafe) {
     type: f["Type"] || "Café",
     phone: f["Phone / WhatsApp"] || "",
     web: f["Website / Instagram"] || "",
-    address: f["Outlets"] || "",
+    address: f["Address"] || "",
     mrt: f["Nearest MRT"] || "",
     parking: f["Parking"] || "",
     closures: ov.closures != null ? ov.closures : f["Planned closures"] || "",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hXe AI Assistant</title>
-<meta name="description" content="hXe builds custom websites for small businesses in Singapore, with an AI chatbot built in. It answers customers on your website, WhatsApp and a table QR code, takes bookings, sends reminders and reports back to you.">
+<meta name="description" content="hXe builds custom websites for small businesses in Singapore, with an AI chatbot built in. It answers customers on your website and a table QR code, takes orders and bookings, and reports back to you.">
 <meta property="og:title" content="hXe: custom websites with an AI chatbot built in">
 <link rel="icon" type="image/png" href="icon-180.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -244,12 +244,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .atog button .alg{width:26px;height:26px;border-width:1px}
 .atog button[aria-pressed=true]{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
 .rm{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #e4e4e4;background:#fff;color:#5c5c5c;font:14px Geist,sans-serif;cursor:pointer}
-.err{color:#b00020;font-size:14px;font-weight:500}
+.err{color:#b00020;font-size:14px;font-weight:500}.err.shake{animation:errShake .4s}@keyframes errShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .sum{white-space:pre-wrap;background:#f5f5f5;border-radius:14px;padding:16px;font-size:14px;max-height:340px;overflow:auto}
 .of{display:flex;gap:10px;justify-content:space-between;padding:14px 20px;border-top:1px solid #ececec}
 .onb .btn{--btn:#0a0a0a;--btnink:#fff}
 .onb .btn.ghost{color:#0a0a0a;border-color:#d4d4d4}
-.sendrow{display:flex;flex-wrap:wrap;gap:10px}
+.sendrow{display:flex;flex-wrap:wrap;gap:10px}.sendrow[hidden]{display:none}
 .sentok{padding:18px 20px;border-radius:18px;background:#eef6f0;border:1px solid #cfe5d6}.sentok b{display:block;font-size:17px;margin-bottom:4px}.sentok p{color:#3d4a42;font-size:14.5px}
 #sendDirectRow .btn{min-width:200px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -947,7 +947,7 @@ nav.hide{transform:translateY(-100%)}
 .ap small{color:var(--muted);font-size:14px}
 .ap em{font-style:normal;margin-top:8px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#0a0a0a;color:#fff}
 @media(max-width:700px){.addon{grid-template-columns:minmax(0,1fr);padding:20px}.ap{justify-items:start;text-align:left}}
-</style>
+.soon{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fff3d6;color:#8a5a00;font-size:11px;font-weight:600;vertical-align:1px;white-space:nowrap}</style>
 </head>
 <body>
 <nav class="dark">
@@ -1180,8 +1180,8 @@ nav.hide{transform:translateY(-100%)}
     <details><summary>Will it give customers wrong answers?</summary><p>It only answers from the information you approve. If it isn't sure, it says so and passes the chat to your staff.</p></details>
     <details><summary>I don't have a website. Can I still use it?</summary><p>Yes. We can design one for you in your style, with the chat built in. Or skip the website: customers can scan a QR code on your tables, tap the link in your Instagram bio, or message you on WhatsApp.</p></details>
     <details><summary>Can I choose how my website and chatbot look?</summary><p>Yes. Your colours, fonts, logo, photos, and your chat assistant's name and greeting. Try a few looks in the <a href="#mockup">design studio</a>.</p></details>
-    <details><summary>Can my staff still reply on WhatsApp themselves?</summary><p>Yes. Your number keeps working on the WhatsApp Business app, so staff can jump into any chat.</p></details>
-    <details><summary>What about my customers' data?</summary><p>Chats are used only to answer customers and build your report. We follow Singapore's PDPA, and diners can opt out of reminders anytime.</p></details>
+    <details><summary>Can my staff still reply on WhatsApp themselves?</summary><p>Yes. WhatsApp replies are coming soon. When they launch, your number keeps working on the WhatsApp Business app, so staff can jump into any chat.</p></details>
+    <details><summary>What about my customers' data?</summary><p>Chats are used only to answer customers and build your report. We follow Singapore's PDPA.</p></details>
     <details><summary>How much does it cost?</summary><p>Plans start from S$79 a month, or a one-time fee if you'd rather own it. See the <a href="#pricing">pricing page</a> for details.</p></details>
     <details><summary>How much is a website?</summary><p>S$490 one-time, or S$45 a month for 12 months, on top of your plan. That covers a café website in your style with Home, Menu, Book and Visit pages and the chat built in. If you already have a website, we add the chat to it for free.</p></details>
   </div>
@@ -1209,40 +1209,61 @@ nav.hide{transform:translateY(-100%)}
 <section class="band">
   <div class="wrap" style="max-width:820px">
     <h1 style="font-size:clamp(38px,5vw,56px)">Privacy notice</h1>
-    <p class="lead" style="margin-top:14px">How hXe collects, uses and protects personal data, in line with Singapore's Personal Data Protection Act (PDPA). Last updated 4 December 2026.</p>
-    <div class="legal">
-      <h2>1. Who we are</h2>
-      <p>hXe is a Singapore business that builds AI assistants and reports for small businesses. If you have any questions about this notice or your personal data, contact our Data Protection Officer at <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a>.</p>
-      <h2>2. What we collect</h2>
-      <ul>
-        <li><b>Onboarding form:</b> your business name and details, contact person, phone or WhatsApp number, email, website or social links, and the business information you choose to share (menu, prices, hours, policies).</li>
-        <li><b>Messages you send us</b> by email or Instagram.</li>
-        <li><b>The demo chat on this website.</b> On our site at hxe-ai.netlify.app, what you type into the demo chat is sent to our AI provider (Anthropic's Claude, through Netlify) so it can write a reply. Please don't type personal information there. We don't store these messages, Netlify's AI gateway doesn't store them, and the AI provider deletes them within 30 days and doesn't use them to train its models. Where the live AI isn't available, the demo uses scripted answers and nothing you type leaves your browser.</li>
-      </ul>
-      <h2>3. Why we use it</h2>
-      <ul>
-        <li>To reply to you and prepare a quote.</li>
-        <li>To set up and run your assistant, if you become a client.</li>
-        <li>To send you service updates. We won't send marketing messages without your consent.</li>
-      </ul>
-      <h2>4. Who we share it with</h2>
-      <p>We do not sell personal data. We share it only with the service providers we need to deliver our service, such as email, hosting (Netlify) and AI providers (Anthropic), and only for that purpose. We may also disclose it where the law requires.</p>
-      <h2>5. Your customers' data (for clients)</h2>
-      <ul>
-        <li><b>"You own it" plan:</b> your customers' messages and bookings are stored in your own accounts. hXe does not keep them.</li>
-        <li><b>"We run it" plan:</b> we process your customers' data only on your behalf, under a written agreement with you, and only to answer them, send reminders and prepare your reports.</li>
-      </ul>
-      <h2>6. How long we keep it</h2>
-      <p>We keep personal data only as long as needed for the purposes above. If you don't become a client, we delete your onboarding details within 12 months, or sooner if you ask.</p>
-      <h2>7. How we protect it</h2>
-      <p>We use reasonable security measures, such as access controls and secure services, to protect personal data from unauthorised access, loss or misuse.</p>
-      <h2>8. Your choices</h2>
-      <p>You can ask to see or correct the personal data we hold about you, or withdraw your consent for us to use it, by emailing <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a>. We'll reply within 30 days.</p>
-      <h2>9. This website</h2>
-      <p>This website does not use tracking or advertising cookies. If you start the onboarding form, your answers are saved only in your own browser so you can continue later. You can clear them anytime by clearing your browser data.</p>
-      <h2>10. Changes</h2>
-      <p>We may update this notice from time to time. The date at the top shows when it last changed.</p>
-    </div>
+    <p class="lead" style="margin-top:14px">How hXe collects, uses and protects personal data, in line with Singapore's Personal Data Protection Act (PDPA). Last updated 16 December 2026.</p>
+        <div class="legal">
+          <h2>1. Who we are</h2>
+          <p>hXe is a Singapore business that builds websites with AI assistants, online ordering, bookings and reports for cafés and other small businesses. If you have any questions about this notice or your personal data, contact our Data Protection Officer at <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a>.</p>
+          <h2>2. What we collect from café owners</h2>
+          <ul>
+            <li><b>Sign-up form:</b> your business name and details, contact person, phone or WhatsApp number, email, address, website or social links, and the business information you choose to share (menu, prices, allergens, hours, policies). When you tap Send to hXe, we save your answers so we can review them and set you up.</li>
+            <li><b>Accounts:</b> for owners and staff, your name, email, role, a scrambled (hashed) version of your password, and when you last logged in. We also keep a record of important account actions, such as changing settings or downloading orders.</li>
+            <li><b>Messages you send us</b> by email or Instagram.</li>
+            <li><b>The Ask hXe chat on this website:</b> what you type is sent to our AI provider (Anthropic) so it can write a reply. We don't save these messages. Please don't type personal information there.</li>
+          </ul>
+          <h2>3. What we collect from your customers (for clients)</h2>
+          <p>When customers use a café website that hXe runs, we collect what they give us so the café can serve them:</p>
+          <ul>
+            <li><b>Chat:</b> their questions and the assistant's replies, with a topic label for the café's report.</li>
+            <li><b>Orders:</b> the items, their name, phone number, any note, pickup time or table number, and whether they've paid.</li>
+            <li><b>Bookings:</b> their name, phone number, party size, date, time and any note.</li>
+            <li><b>Ratings:</b> the stars and comment they leave after an order.</li>
+            <li><b>Spam protection:</b> a scrambled form of their network address, used only to limit how often orders and messages can be sent.</li>
+          </ul>
+          <p>The café's owner and staff can see this in their dashboard. Customers pay by PayNow straight into the café's bank account, or at the counter. hXe never sees or stores card or bank details.</p>
+          <ul>
+            <li><b>"We run it" plan:</b> we process your customers' data only on your behalf, under a written agreement with you, and only to answer them, handle their orders and bookings, and prepare your reports.</li>
+            <li><b>"You own it" plan:</b> your customers' data is stored in your own accounts. hXe does not keep it.</li>
+          </ul>
+          <h2>4. Why we use it</h2>
+          <ul>
+            <li>To reply to you and prepare a quote.</li>
+            <li>To set up and run your website and assistant, if you become a client.</li>
+            <li>To let your customers order, book and get answers, and to show you reports.</li>
+            <li>To keep accounts secure and stop abuse.</li>
+            <li>To send you service updates. We won't send marketing messages without your consent.</li>
+          </ul>
+          <h2>5. Who we share it with</h2>
+          <p>We do not sell personal data. We share it only with the service providers we need to deliver our service, and only for that purpose:</p>
+          <ul>
+            <li><b>Cloudflare</b> hosts our website and database.</li>
+            <li><b>Anthropic</b> provides the AI that writes chat replies. Under its commercial terms, it deletes these messages within 30 days and doesn't use them to train its models, except where it must keep them longer to enforce its usage policy or comply with the law.</li>
+            <li><b>Email providers</b>, when we email you.</li>
+          </ul>
+          <p>We may also disclose personal data where the law requires.</p>
+          <h2>6. How long we keep it</h2>
+          <ul>
+            <li>If you don't become a client, we delete your sign-up details within 12 months, or sooner if you ask.</li>
+            <li>For clients, we keep your customers' chats, orders, bookings and ratings while you're a client, so your reports and records stay complete. When a café's account is closed, we delete its website, chats, orders, bookings and logins.</li>
+          </ul>
+          <h2>7. How we protect it</h2>
+          <p>We use reasonable security measures. Passwords are stored scrambled, the hXe team signs in with a second code, each café can only see its own data, and repeated wrong passwords are blocked for a while.</p>
+          <h2>8. Your choices</h2>
+          <p>You can ask to see or correct the personal data we hold about you, or withdraw your consent for us to use it, by emailing <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a>. If you're a café's customer, you can also ask the café directly. We'll reply within 30 days.</p>
+          <h2>9. Cookies and your browser</h2>
+          <p>We don't use tracking or advertising cookies. When you log in, a cookie keeps you signed in; the site can't work without it. If you start the sign-up form, your answers are saved only in your own browser so you can continue later. On a café's website, your browser remembers your order, your name and phone number and your order numbers, so you don't have to type them again. You can clear all of this by clearing your browser data.</p>
+          <h2>10. Changes</h2>
+          <p>We may update this notice from time to time. The date at the top shows when it last changed.</p>
+        </div>
   </div>
 </section>
 </main>
@@ -1309,8 +1330,8 @@ nav.hide{transform:translateY(-100%)}
         <div class="f"><label for="o_email">Email</label><input type="email" id="o_email" name="Email"></div>
         <div class="f"><label for="o_web">Website or Instagram</label><input type="text" id="o_web" name="Website / Instagram"></div>
       </div>
-      <div class="f"><label for="o_addr">Outlet address(es)</label><textarea id="o_addr" name="Outlets"></textarea></div>
-      <div class="f"><span>Where should customers chat with your assistant?</span><div class="chk"><label><input type="checkbox" name="Channels" value="Website">Website</label><label><input type="checkbox" name="Channels" value="Table QR code">Table QR code</label><label data-need="whatsapp"><input type="checkbox" name="Channels" value="WhatsApp">WhatsApp</label><label><input type="checkbox" name="Channels" value="Instagram">Instagram</label></div></div>
+      <div class="f"><label for="o_addr">Outlet address(es)</label><textarea id="o_addr" name="Address"></textarea></div>
+      <div class="f"><span>Where should customers chat with your assistant?</span><div class="chk"><label><input type="checkbox" name="Channels" value="Website">Website</label><label><input type="checkbox" name="Channels" value="Table QR code">Table QR code</label><label data-need="whatsapp"><input type="checkbox" name="Channels" value="WhatsApp (when it launches)">WhatsApp (coming soon)</label><label><input type="checkbox" name="Channels" value="Instagram">Instagram</label></div></div>
       <p class="err" id="err1" hidden>Please enter your business name.</p>
     </fieldset>
     <fieldset data-s="Website and branding" hidden>
@@ -1319,7 +1340,7 @@ nav.hide{transform:translateY(-100%)}
         <div class="opts">
           <label class="opt"><input type="radio" name="Website" value="Build me a new website with the chat built in"><b>A new website</b><span>We design and build it in your style, with the AI chat built in. S$490 one-time, or S$45 a month for 12 months.</span></label>
           <label class="opt"><input type="radio" name="Website" value="Add the chat to my existing website"><b>Add chat to my website</b><span>Keep your current site. We add the chat button to it, at no extra cost.</span></label>
-          <label class="opt"><input type="radio" name="Website" value="No website: QR code and WhatsApp only"><b>No website for now</b><span>Customers chat through a table QR code and WhatsApp.</span></label>
+          <label class="opt"><input type="radio" name="Website" value="No website: QR code only"><b>No website for now</b><span>Customers chat and order through a table QR code.</span></label>
         </div>
       </div>
       <div class="f"><span>Pick a starting look (we'll tailor it to your brand)</span><div class="thpick">
@@ -1375,7 +1396,7 @@ nav.hide{transform:translateY(-100%)}
         <div class="f"><label for="o_dep">Deposit for bookings</label><select id="o_dep" name="Deposit"><option value="">Choose…</option><option>No deposit</option><option>Only for big groups</option><option>For all bookings</option></select></div><div class="f"><label for="o_depa">Deposit amount (if any)</label><input type="text" id="o_depa" name="Deposit amount" placeholder="e.g. $20 per table"></div>
       </div>
       <div class="f"><label for="o_cancel">Cancellation policy</label><textarea id="o_cancel" name="Cancellation policy"></textarea></div>
-      <div class="f"><span>Send reminders</span><div class="chk"><label><input type="checkbox" name="Reminders" value="24 hours before">24 hours before</label><label><input type="checkbox" name="Reminders" value="3 hours before">3 hours before</label></div></div>
+      <div class="f"><span>WhatsApp reminders (coming soon)</span><div class="chk"><label><input type="checkbox" name="Reminders" value="24 hours before">24 hours before</label><label><input type="checkbox" name="Reminders" value="3 hours before">3 hours before</label></div></div>
     </fieldset>
     <fieldset data-s="Policies, tone and handover" hidden>
       <legend>Policies, tone and handover</legend>
@@ -1480,7 +1501,7 @@ const reply=raw=>{
  const s=raw.toLowerCase().trim();if(!s)return '';
  if(book){
   if(book.step===1){const n=parseInt(s,10);if(!n)return 'How many people? Just a number is fine.';book.n=n;book.step=2;return 'Great, '+n+(n>1?' people':' person')+'. What day and time?'}
-  if(book.step===2){book.when=raw.trim();book.step=3;stats.b++;stats.a++;tally('Table booking');return 'Booked: table for '+book.n+', '+book.when+'. You\'ll get a WhatsApp reminder 3 hours before, where you can confirm or cancel.'}
+  if(book.step===2){book.when=raw.trim();book.step=3;stats.b++;stats.a++;tally('Table booking');return 'Booked: table for '+book.n+', '+book.when+'. See you then!'}
  }
  if(/book|reserv|table for|seat/.test(s)){book={step:1};return 'Happy to help you book. How many people?'}
  if(/^(hi|hello|hey|yo)\b/.test(s)&&s.length<12)return 'Hi! Ask me about our menu, hours, bookings or cakes.';
@@ -1693,14 +1714,14 @@ const feat=()=>op.i<0?{bookings:1,whatsapp:1,reports:1,sales:1}:PFEAT[op.mode][o
 const applyFeat=()=>{const f=feat();oform.querySelectorAll('[data-need]').forEach(el=>{const on=!!f[el.dataset.need];if(el.tagName==='FIELDSET')el.dataset.off=on?'':'1';else el.hidden=!on})};
 const renderO=()=>{const A=op.mode==='A',k=1+0.5*(op.out-1);
  swSet($('oMode'),op.mode);swSet($('oBill'),op.bill);$('oBill').hidden=A;$('oOutN').textContent=op.out;$('oOut').value=op.out;
- $('oModeTxt').textContent=A?'You own it: we build it into your own website and accounts. Customer data stays with you, and you pay your own AI and WhatsApp costs.':'We run it: we host and manage everything for you, including updates and reports.';
+ $('oModeTxt').textContent=A?'You own it: we build it into your own website and accounts. Customer data stays with you, and you pay your own AI costs.':'We run it: we host and manage everything for you, including updates and reports.';
  $('oPlans').innerHTML=PL[op.mode].map((p,i)=>{let big,unit,sub;
   if(A){big=sgd(p.p*k);unit='one-time';sub=op.out>1?'For '+op.out+' outlets':'Pay once, own it'}
   else if(op.bill==='y'){big=sgd(p.p*k*10/12);unit='/ month';sub='Billed '+sgd(p.p*k*10)+' yearly · setup '+sgd(p.s+100*(op.out-1))}
   else{big=sgd(p.p*k);unit='/ month';sub='One-time setup '+sgd(p.s+100*(op.out-1))}
   const on=i===op.i;
   return '<div class="plan oplan'+(p.pop?' pop':'')+'" role="radio" tabindex="'+((on||(op.i<0&&i===0))?0:-1)+'" aria-checked="'+on+'" data-i="'+i+'">'+(p.pop?'<span class="badge">Most popular</span>':'')+'<h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul><span class="opick">'+(on?'✓ Selected':'Choose this plan')+'</span></div>'}).join('');
- $('oNote').textContent=A?'Each extra outlet adds 50% to the price. Optional care plan: S$39 a month for updates and fixes.':'Each extra outlet adds 50% to the monthly price and S$100 to setup. AI and WhatsApp costs are included up to each plan\'s limit.';
+ $('oNote').textContent=A?'Each extra outlet adds 50% to the price. Optional care plan: S$39 a month for updates and fixes.':'Each extra outlet adds 50% to the monthly price and S$100 to setup. AI costs are included up to each plan\'s limit.';
  const p=op.i>=0?PL[op.mode][op.i]:null;
  $('oPlanV').value=p?p.n:'';$('oSetupV').value=A?'Option A: You own it':'Option B: We run it for you';$('oBillV').value=A?'One-time':(op.bill==='y'?'Yearly':'Monthly');$('oOutV').value=String(op.out);$('oPriceV').value=p?opPrice(p):'';
  if(p)$('err0').hidden=true;applyFeat()};
@@ -1713,7 +1734,7 @@ $('oPlans').addEventListener('keydown',e=>{const c=e.target.closest('.oplan');if
  if(e.key==='Enter'||e.key===' '){e.preventDefault();pickPlan(i)}else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();pickPlan((i+1)%3)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();pickPlan((i+2)%3)}});
 /* which steps apply to this plan */
 const act=()=>steps.filter(f=>f.dataset.off!=='1');
-const isOff=el=>!!el.closest('[data-need][hidden]');
+const isOff=el=>!!el.closest('[data-need][hidden]:not(fieldset)')||!!el.closest('fieldset[data-off="1"]');
 const sections=()=>act().filter(fs=>fs.dataset.s!=='Review').map(fs=>{const lines=[];
  if(fs.dataset.s==='Opening hours and location'){DAYS.forEach((d,i)=>{const x=oform.querySelector('[data-h="'+i+'x"]').checked,o=oform.querySelector('[data-h="'+i+'o"]').value,c=oform.querySelector('[data-h="'+i+'c"]').value;if(x)lines.push(d+': closed');else if(o||c)lines.push(d+': '+(o||'?')+' to '+(c||'?'))})}
  if(fs.dataset.s==='Menu and allergens'){items().filter(it=>it.n).forEach(it=>lines.push('- '+it.n+(it.p?' ($'+it.p+')':'')+(it.d?': '+it.d:'')+' | Allergens: '+(it.a.length?it.a.map(a=>ALG[a][0]).join(', '):'none')+(it.img?' | Photo: '+it.img:'')))}
@@ -1741,7 +1762,7 @@ const OBTH={'Choose your plan':['#2b2b2b','#f1f1ef','<path d="M12 3 3 8l9 5 9-5-
  'Website and branding':['#b24a6b','#fbedf2','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>','How your website and chat should look.',3],
  'Opening hours and location':['#1f5f8b','#e8f1f8','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','When you\'re open and how to find you.',1],
  'Menu and allergens':['#a5671b','#fbf2e3','<path d="M5 8h12v5a6 6 0 0 1-12 0Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M11 3v2M14 3v2"/>','Your dishes, prices and allergens.',5],
- 'Reservations':['#5b4bb7','#efecfb','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','How bookings and reminders should work.',2],
+ 'Reservations':['#5b4bb7','#efecfb','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','How table bookings should work.',2],
  'Policies, tone and handover':['#217a76','#e4f4f2','<path d="M4 5h16v11H9l-5 4Z"/>','How your assistant talks, and when staff step in.',2],
  'Reports and consent':['#3d4a5c','#edf0f4','<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>','What your weekly report covers, and your OK.',2],
  'Review':['#2f5e46','#e8f1ea','<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>','Check everything. Tap Change to edit any part.',0]};
@@ -1760,7 +1781,7 @@ const valid=()=>{const s=act()[cur].dataset.s;
  if(s==='Choose your plan'){const ok=op.i>=0;$('err0').hidden=ok;return ok}
  if(s==='Business details'){const ok=!!$('o_name').value.trim();$('err1').hidden=ok;if(!ok)$('o_name').focus();return ok}
  if(s==='Reports and consent'){const ok=[...oform.querySelectorAll('[name="Consent"]')].every(c=>c.checked);$('err6').hidden=ok;return ok}return true};
-$('next').addEventListener('click',()=>{if(cur===act().length-1){revBack();closeD(onb);return}if(valid())show(cur+1)});
+$('next').addEventListener('click',()=>{if(cur===act().length-1){revBack();closeD(onb);return}if(valid())show(cur+1);else{const e=act()[cur].querySelector('.err:not([hidden])');if(e){e.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}}});
 $('back').addEventListener('click',()=>{if(cur>0)show(cur-1)});
 onb.addEventListener('close',()=>{revBack();obPrev=-1});
 /* send straight to hXe's inbox (only on hXe's own site; the email/Instagram buttons stay as a backup) */
@@ -1835,15 +1856,15 @@ if(!reduce)setTimeout(ownerTour,800);
 const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const PL={
  B:[{n:'Starter',p:79,s:199,d:'Get customers answered',f:['Website and table QR chatbot','Menu page with allergen icons','Up to 500 chats a month','Monthly customer report','Email support']},
-    {n:'Growth',p:129,s:249,pop:1,d:'Bookings and WhatsApp',f:['Everything in Starter','WhatsApp auto-replies','Bookings and reminders','Weekly customer report with reviews','Up to 2,000 chats and messages a month']},
+    {n:'Growth',p:129,s:249,pop:1,d:'Table bookings and more',f:['Everything in Starter','Table bookings','WhatsApp auto-replies <span class="soon">Coming soon</span>','WhatsApp booking reminders <span class="soon">Coming soon</span>','Weekly customer report with reviews','Up to 2,000 chats and messages a month']},
     {n:'Pro',p:179,s:299,d:'The full owner dashboard',f:['Everything in Growth','Sales reports by day, week and month','Items sold and sales mix from your POS','Monthly tuning check-in','Up to 5,000 chats and messages a month']}],
  A:[{n:'Chat',p:690,d:'Your own chatbot',f:['Website and table QR chatbot','Menu page with allergen icons','Set up in your own accounts','Handover guide','30 days of fixes']},
-    {n:'Chat + WhatsApp',p:990,pop:1,d:'Bookings and WhatsApp',f:['Everything in Chat','WhatsApp auto-replies','Bookings and reminders','Customer report in your Google Sheet','30 days of fixes']},
+    {n:'Chat + WhatsApp',p:990,pop:1,d:'Table bookings and more',f:['Everything in Chat','Table bookings','WhatsApp auto-replies <span class="soon">Coming soon</span>','WhatsApp booking reminders <span class="soon">Coming soon</span>','Customer report in your Google Sheet','30 days of fixes']},
     {n:'Full suite',p:1290,d:'Everything, owned by you',f:['Everything in Chat + WhatsApp','Sales reports from your POS exports','Reviews summary','Staff walkthrough session','60 days of fixes']}]
 };
 const ROWS={
- B:[['Website and QR chatbot',[1,1,1]],['Menu with allergen icons',[1,1,1]],['WhatsApp auto-replies',[0,1,1]],['Bookings and reminders',[0,1,1]],['Customer report',['Monthly','Weekly','Weekly']],['Reviews in report',[0,1,1]],['Sales report',[0,0,1]],['Chats and messages a month',['500','2,000','5,000']],['Hosting, updates and fixes',[1,1,1]]],
- A:[['Website and QR chatbot',[1,1,1]],['Menu with allergen icons',[1,1,1]],['WhatsApp auto-replies',[0,1,1]],['Bookings and reminders',[0,1,1]],['Customer report',[0,'Google Sheet','Google Sheet']],['Reviews summary',[0,0,1]],['Sales report',[0,0,1]],['Fixes included',['30 days','30 days','60 days']],['Data stored in your accounts',[1,1,1]]]
+ B:[['Website and QR chatbot',[1,1,1]],['Menu with allergen icons',[1,1,1]],['Table bookings',[0,1,1]],['WhatsApp auto-replies <span class="soon">Coming soon</span>',[0,1,1]],['WhatsApp booking reminders <span class="soon">Coming soon</span>',[0,1,1]],['Customer report',['Monthly','Weekly','Weekly']],['Reviews in report',[0,1,1]],['Sales report',[0,0,1]],['Chats and messages a month',['500','2,000','5,000']],['Hosting, updates and fixes',[1,1,1]]],
+ A:[['Website and QR chatbot',[1,1,1]],['Menu with allergen icons',[1,1,1]],['Table bookings',[0,1,1]],['WhatsApp auto-replies <span class="soon">Coming soon</span>',[0,1,1]],['WhatsApp booking reminders <span class="soon">Coming soon</span>',[0,1,1]],['Customer report',[0,'Google Sheet','Google Sheet']],['Reviews summary',[0,0,1]],['Sales report',[0,0,1]],['Fixes included',['30 days','30 days','60 days']],['Data stored in your accounts',[1,1,1]]]
 };
 const pr={mode:'B',bill:'m',out:1};
 const sgd=v=>'S$'+Math.round(v).toLocaleString('en-SG');
@@ -1858,8 +1879,8 @@ const renderPricing=()=>{
   else{big=sgd(p.p*k);unit='/ month';sub='One-time setup '+sgd(p.s+100*(pr.out-1))}
   return '<div class="plan prow'+(p.pop?' pop':'')+'"><div class="pr-main"><div class="pr-name"><h3>'+p.n+'</h3>'+(p.pop?'<span class="badge">Most popular</span>':'')+'</div><p class="d">'+p.d+'</p></div><div class="pr-price"><div class="price"><b>'+big+'</b><span>'+unit+'</span></div><p class="sub">'+sub+'</p></div><button type="button" class="btn'+(p.pop?'':' ghost')+'" data-onb>Get started</button><details class="pr-more"'+(p.pop?' open':'')+'><summary><span>What\'s included</span><small>'+p.f.length+' features</small></summary><ul>'+p.f.map(f=>'<li>'+CK+'<span>'+f+'</span></li>').join('')+'</ul></details></div>'}).join('');
  $('plans').querySelectorAll('[data-onb]').forEach((b,i)=>b.dataset.plan=i);
- $('pNote').textContent=A?'You pay your own AI and WhatsApp usage directly, roughly S$10–30 a month for a small café. Optional care plan: S$39 a month for menu and price updates, fixes and check-ins, or S$29 per change. Each extra outlet adds 50% to the price.'
-  :'Each extra outlet adds 50% to the monthly price and S$100 to setup. Yearly billing: pay for 10 months, get 12. AI and WhatsApp costs are included up to each plan\'s limit.';
+ $('pNote').textContent=A?'You pay your own AI usage directly, roughly S$10–30 a month for a small café. Optional care plan: S$39 a month for menu and price updates, fixes and check-ins, or S$29 per change. Each extra outlet adds 50% to the price.'
+  :'Each extra outlet adds 50% to the monthly price and S$100 to setup. Yearly billing: pay for 10 months, get 12. AI costs are included up to each plan\'s limit.';
  $('pLic').innerHTML=A?'<b>Licensed per outlet.</b> Your copy is for your business and the outlets you pay for. It can\'t be resold, shared or reused for another business.':'<b>Licensed per outlet.</b> Your plan covers the outlets you choose. Each new outlet is added to your plan.';
  const hd='<thead><tr><th></th>'+PL[pr.mode].map(p=>'<th>'+p.n+'</th>').join('')+'</tr></thead>';
  $('cmp').innerHTML=hd+'<tbody>'+ROWS[pr.mode].map(([l,v])=>'<tr><td>'+l+'</td>'+v.map(x=>x===1?'<td aria-label="Included">'+CK.replace('<svg','<svg width="18" height="18"')+'</td>':x===0?'<td class="no" aria-label="Not included">–</td>':'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>';
@@ -1885,9 +1906,9 @@ const fmtK=(v,k)=>k[2]==='$'?'$'+Math.round(v).toLocaleString('en-US'):k[2]==='�
 const FEAT=[
  {cls:'f-chat',h:'Your menu, answered 24/7',p:'We build or plug into your website so every dish, price and allergen is one tap away, and a chat assistant answers everything else.',pts:['Answers only from info you approve','Allergen icons on every dish','Passes tricky chats to your staff'],
   vis:()=>'<div class="bw"><div class="bwb"><i></i><i></i><i></i><span>pandanco.sg/menu</span></div><div class="bwin"><div class="bwh"><b>Pandan &amp; Co.</b><span>Menu · Book · Visit</span></div><p class="bwl">Menu · tap a dish for allergens</p><div class="bwg">'+[0,2,4,7].map(i=>{const m=MENU[i];return '<button type="button" class="dish2" data-i="'+i+'" aria-label="'+m.n+', '+cash(m.p)+'"><span class="pic">'+pic(m.k)+'</span><span class="icons">'+m.a.map(a=>icon(a,false)).join('')+'</span><b>'+m.n+'</b><span class="pr">'+cash(m.p)+'</span></button>'}).join('')+'</div></div><div class="cw on" aria-hidden="true"><div class="cwh"><span class="av">P&amp;</span><b>Ask Pandan &amp; Co.</b></div><div class="cwm"><div class="b u">Any nut-free cakes?</div><div class="b a">The ondeh-ondeh cake has no nuts. It contains gluten, egg and dairy.</div></div></div><span class="cwf" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span></div>'},
- {cls:'f-wa',h:'Instant replies on your usual number',p:'Customers message the number they already know. hXe replies in seconds, day or night, and your team can take over any chat.',pts:['Works with WhatsApp Business','Quick-reply buttons for common asks','Staff can jump in anytime'],
+ {cls:'f-wa',h:'Instant replies on your usual number',p:'Customers message the number they already know. hXe replies in seconds, day or night, and your team can take over any chat.',pts:['Coming soon','Works with WhatsApp Business','Quick-reply buttons for common asks','Staff can jump in anytime'],
   vis:()=>'<div class="wph" aria-hidden="true"><div class="wphh"><b>Pandan &amp; Co.</b><small>WhatsApp Business</small></div><div class="wtabs"><span class="on">All</span><span>Unread</span><span>Bookings</span></div><div class="wlist">'+['jun','sarah','hafiz','priya','ming','aisha'].map(k=>wrow(k)).join('')+'</div></div><div class="wchip c1" aria-hidden="true"><b>3 sec</b>average reply</div><div class="wchip c2" aria-hidden="true"><b>11:48 pm</b>answered after hours</div>'},
- {cls:'f-bk',h:'Fewer empty tables',p:'Guests book in the chat and get a reminder before they arrive. One reply confirms or cancels, so you can fill the slot again.',pts:['Bookings in chat, any time of day','Reminders 3 hours before, or your choice','Cancelled slots open up straight away'],
+ {cls:'f-bk',h:'Fewer empty tables',p:'Guests book in the chat any time of day, and you confirm with one tap. WhatsApp reminders are coming soon.',pts:['Bookings in chat, any time of day','One tap to confirm or decline','WhatsApp reminders coming soon'],
   vis:()=>'<div class="cal" aria-hidden="true"><div class="calh"><b>Saturday, 12 Dec</b><span class="cnt">4 bookings · 15 guests</span></div><div class="days2">'+['Wed 9','Thu 10','Fri 11','Sat 12','Sun 13'].map(d=>'<span'+(d==='Sat 12'?' class="on"':'')+'>'+d.split(' ')[0]+'<b>'+d.split(' ')[1]+'</b></span>').join('')+'</div><div class="slots">'+SLOTS.map((s,i)=>'<div class="slot" data-i="'+i+'">'+slotIn(i,BKFINAL[i])+'</div>').join('')+'</div></div><div class="note2" aria-hidden="true"><span class="ic2">✓</span><div><b>Jun confirmed</b><small>Reminder sent 11:00 am · replied “1”</small></div></div>'},
  {cls:'f-rp dark',h:'Know what your customers want',p:'Every week you get one short report: what customers asked, what they couldn\'t find, your reviews, and sales from your POS.',pts:['Missed demand your POS can\'t see','Google and website reviews together','Revenue, best sellers and busy times'],
   vis:()=>'<div class="dash" aria-hidden="true"><div class="dh"><b>Weekly report</b><span>Pandan &amp; Co. · sample week</span></div><div class="dk">'+RK.map((k,i)=>'<div><b data-k="'+i+'">'+fmtK(k[0],k)+'</b><small>'+k[1]+'</small></div>').join('')+'</div><div class="dg"><div class="dc"><small>Revenue by day</small><div class="bars2">'+RBARS.map(x=>'<div><i style="height:'+x[1]+'%"></i>'+x[0]+'</div>').join('')+'</div></div><div class="dc"><small>Missed demand</small>'+RMD.map(x=>'<div class="mdr"><span>'+x[0]+'</span><b>'+x[1]+'</b><i style="width:'+(x[1]/12*100)+'%"></i></div>').join('')+'</div></div><div class="dc rvq">“Best kaya toast in the area, and booking took a minute.”<small>Google review · 5★</small></div></div>'}
@@ -1942,12 +1963,12 @@ const DECKS=[
   ['They ask in their own words','hXe answers from the menu and info you approve, in seconds, even at midnight.',snip([['n','11:52 pm'],['u','Is the kaya toast nut-free?'],['a','Yes, it has no nuts. It does contain gluten, egg, dairy and soy.'],['u','Nice, and are you open tomorrow?'],['a','Yes! We\'re open 8am to 6pm tomorrow.']])],
   ['Unsure? It hands over to staff','When it doesn\'t know, it says so and passes the chat to a person. No made-up answers.',snip([['u','Can you make a cake for 30 people this Saturday?'],['a','Let me check with the team. I\'ve passed this to the café and they\'ll reply here.'],['n','Passed to staff'],['s','<em>Staff · Mei</em>Yes we can! Two whole cakes from $136. Shall I book them?']])],
   ['Every question feeds your report','You see what customers asked, and what the menu couldn\'t answer, as missed demand.',snip([['h','This week'],['w','<div class="kv"><span>Questions answered</span><span>186</span></div>'],['w','<div class="kv"><span>Most asked</span><span>Opening hours</span></div>'],['w','<div class="kv"><span>Missed demand</span><span>Oat milk ×12</span></div>'],['w','<div class="kv"><span>Passed to staff</span><span>9</span></div>']],{head:OWN})]]},
- {k:'whatsapp',tab:'WhatsApp',name:'WhatsApp',line:'Replies on your usual number. Staff can jump in.',lead:'Customers message your usual WhatsApp number. hXe replies instantly, and your staff can step in any time.',steps:[
+ {k:'whatsapp',tab:'WhatsApp',name:'WhatsApp (coming soon)',line:'Coming soon: replies on your usual number. Staff can jump in.',lead:'Customers message your usual WhatsApp number. hXe replies instantly, and your staff can step in any time.',steps:[
   ['Customers message your number','No new app to download. They chat with you the way they already do.',snip([['u','Hi, are you open today?'+tm('7:42 am')],['a','Morning! We\'re open 8am to 6pm today. Anything I can help with?'+tm('7:42 am')],['u','Do you have oat milk?'+tm('7:43 am')],['a','Yes, any coffee can be made with oat milk for +$0.80.'+tm('7:43 am')]],{wa:1,head:WA})],
   ['Replies after hours too','Late-night questions get answered straight away, so you don\'t wake up to a pile of messages.',snip([['n','Yesterday'],['u','Can I order a whole cake for Sunday?'+tm('11:48 pm')],['a','Yes! Whole cakes need 3 days\' notice, so Sunday works if you order by Thursday. Want me to take the order?'+tm('11:48 pm')],['u','Yes please'+tm('11:49 pm')]],{wa:1,head:WA})],
   ['Staff can jump in','Your team keeps using the WhatsApp Business app and can take over any chat.',snip([['u','Can I bring my dog?'],['a','Yes! Dogs are welcome at our outdoor tables.'],['n','Mei joined the chat'],['s','<em>Staff · Mei</em>We\'ll set out a water bowl for you. See you soon!']],{wa:1,head:WA})],
   ['Quick buttons for common asks','Customers can tap instead of typing, which gets them answers even faster.',snip([['a','Hi! What can I help you with?'],['k','<span>Menu</span><span>Opening hours</span><span>Book a table</span>'],['u','Book a table'],['a','Sure! For how many people, and which day?']],{wa:1,head:WA})]]},
- {k:'bookings',tab:'Bookings',name:'Bookings and reminders',line:'Takes reservations and reminds guests.',lead:'hXe takes reservations in the chat and reminds guests before they arrive, so fewer tables go empty.',steps:[
+ {k:'bookings',tab:'Bookings',name:'Table bookings',line:'Takes reservations in the chat.',lead:'hXe takes reservations in the chat, so fewer tables go empty. WhatsApp reminders before each booking are coming soon.',steps:[
   ['Book right in the chat','Guests pick a day, time and party size without calling the café.',snip([['u','Table for 4 this Saturday, 2pm?'],['a','I can do that! Under which name?'],['u','Jun'],['a','Booked: table for 4, Sat 2pm, under Jun. You\'ll get a reminder 3 hours before.']])],
   ['It lands in your booking list','Every booking shows up in one list, with new ones marked.',snip([['h','Saturday'],['w',bk('12:30','Priya · 2','Confirmed')],['w',bk('2:00','Jun · 4','New','new')],['w',bk('4:30','Hafiz · 6','Confirmed')],['n','3 bookings · 12 guests']],{head:['hXe','Bookings','Pandan &amp; Co. · sample']})],
   ['A reminder before each booking','Guests confirm or cancel with one reply, so you know who\'s coming.',snip([['n','3 hours before'],['a','Reminder: table for 4 at Pandan &amp; Co., Sat 2pm. Reply 1 to confirm or 2 to cancel.'],['u','1'],['a','Confirmed. See you soon, Jun!']],{wa:1,head:WA})],
@@ -2073,22 +2094,22 @@ const PLANB=PL.B,PLANA=PL.A;
 const planLine=p=>'<b>'+p.n+'</b>: S$'+p.p+'/month + S$'+p.s+' setup. '+p.d+'.';
 const KB=[
  {k:/how (does it|do you|it) work|process|steps|set ?up|onboard|how long|how fast|\btech\b|install|get it running/,a:'Three steps:\n1. Fill in the onboarding form (menu, hours, FAQs, policies). It takes about 15 minutes.\n2. We set everything up and test it with you. You\'re live in a few days, no tech skills needed.\n3. Customers get answered 24/7 and you get your reports.',acts:['start','faq']},
- {k:/feature|can it do|what can|include|capabilit/,a:'Here\'s what hXe can do:\n• <b>Website and table QR chat</b>: menu, prices, allergens, hours, halal, pets, delivery\n• <b>WhatsApp auto-replies</b> on your usual number\n• <b>Bookings and reminders</b>, with one-tap confirm or cancel\n• <b>Owner reports</b>: missed demand, reviews, bookings and POS sales\nPick one to see it in action:',acts:['chat','whatsapp','bookings','reports']},
+ {k:/feature|can it do|what can|include|capabilit/,a:'Here\'s what hXe can do:\n• <b>Website and table QR chat</b>: menu, prices, allergens, hours, halal, pets, delivery\n• <b>Online ordering</b> with PayNow or pay at the counter\n• <b>Table bookings</b>, confirmed with one tap\n• <b>WhatsApp auto-replies</b>: coming soon\n• <b>Owner reports</b>: missed demand, reviews, bookings and POS sales\nPick one to see it in action:',acts:['chat','whatsapp','bookings','reports']},
  {k:/(website|site).*(cost|price|how much|fee|charge)|(cost|price|how much|fee).*(website|site)/,a:'A café website is <b>S$490 one-time</b>, or S$45 a month for 12 months, on top of your plan. It includes Home, Menu (with allergen icons), Book and Visit pages in your style, with the chat built in, plus one round of changes. Already have a website? We add the chat for free.',acts:['mockup','pricing']},
  {k:/one.?time|own it|buy outright|self.?host|you own|skeleton|my own account|lifetime/,a:'If you\'d rather own it, there\'s a one-time option set up in your own accounts:\n'+PLANA.map(p=>'<b>'+p.n+'</b>: S$'+p.p.toLocaleString('en-SG')+' one-time. '+p.d+'.').join('\n')+'\nYou then pay your own AI and WhatsApp usage directly. Each copy is licensed per outlet.',acts:['pricing']},
  {k:/yearly|annual|discount|cheaper|promo/,a:'Pay yearly and you get 12 months for the price of 10, so 2 months free.',acts:['pricing']},
  {k:/outlet|branch|location|more than one|multiple shop/,a:'Each extra outlet adds 50% to the monthly price and S$100 to setup. One plan covers all the outlets you choose.',acts:['pricing']},
- {k:/price|cost|how much|\bfees?\b|\bplans?\b|cheap|expensive|afford|budget|subscription|pay/,a:'Monthly plans (we run everything):\n'+PLANB.map(planLine).join('\n')+'\nAI and WhatsApp costs are included up to each plan\'s limit. There\'s also a one-time option if you\'d rather own it.',acts:['pricing','plan']},
+ {k:/price|cost|how much|\bfees?\b|\bplans?\b|cheap|expensive|afford|budget|subscription|pay/,a:'Monthly plans (we run everything):\n'+PLANB.map(planLine).join('\n')+'\nAI costs are included up to each plan\'s limit. There\'s also a one-time option if you\'d rather own it.',acts:['pricing','plan']},
  {k:/what (is|does) hxe|who are you|what do you (do|sell|offer)|about hxe/,a:'hXe builds custom websites with an AI chatbot built in, for small businesses in Singapore (starting with cafés and restaurants). Your site is designed in your style, and the assistant does four jobs:\n• answers customers on your website and a table QR code\n• replies on your WhatsApp number\n• takes bookings and sends reminders\n• sends you a weekly report on what customers asked and wanted',acts:['showcase','plan']},
- {k:/whatsapp|whats app/,a:'Customers message the WhatsApp number they already know, and hXe replies in seconds, day or night. Your staff can still jump into any chat from the WhatsApp Business app. WhatsApp is included from the Growth plan.',acts:['whatsapp']},
- {k:/book|reserv|reminder|no.?show|table/,a:'hXe takes bookings in the chat and sends a WhatsApp reminder before each one. Guests reply to confirm or cancel, and cancelled slots open up straight away. Included from the Growth plan.',acts:['bookings']},
+ {k:/whatsapp|whats app/,a:'Customers message the WhatsApp number they already know, and hXe replies in seconds, day or night. Your staff can still jump into any chat from the WhatsApp Business app. WhatsApp is coming soon, and will be included from the Growth plan.',acts:['whatsapp']},
+ {k:/book|reserv|reminder|no.?show|table/,a:'hXe takes bookings in the chat, any time of day, and you confirm each one with a tap. WhatsApp reminders before each booking are coming soon. Included from the Growth plan.',acts:['bookings']},
  {k:/report|insight|analytic|data on|missed|dashboard|weekly|\bpos\b|sales|revenue/,a:'Every week you get a short report: questions answered, what customers asked for that you don\'t offer (missed demand), reviews, bookings and no-shows. On Pro, we add sales from your POS exports: revenue, best sellers and busy days.',acts:['reports']},
  {k:/theme|design|\bcustomi[sz]|\bcustom (website|site|design)|colou?r|font|\blooks?\b|brand|\bstyle|logo|personali[sz]e/,a:'Every website we build is made in your style: your colours, fonts, logo and photos. You can also name your chat assistant and choose its greeting. Try a few looks in the design studio, and the sample site changes live.',acts:['mockup']},
  {k:/no website|don.?t have a (web)?site|without a website|need a website|build.*website|make.*website/,a:'You don\'t need one. Customers can scan a QR code on your tables, tap the link in your Instagram bio, or message you on WhatsApp. We can also design a website for you, in your style, with your menu and the chat built in.',acts:['mockup']},
  {k:/existing website|my website|wix|squarespace|wordpress|shopify|already have|plug|embed|add it to/,a:'Yes, we add a small chat button to your existing site with one snippet of code. It works with most website builders that allow code snippets, like Wix, Squarespace, WordPress and Shopify. We handle it for you.',acts:['chat']},
  {k:/wrong|mistake|accura|hallucin|make things up|reliable|trust|\blie\b/,a:'It only answers from the information you approve. If it isn\'t sure, it says so and passes the chat to your staff, so customers never get a made-up answer. Questions it couldn\'t answer show up in your report so you can fill the gaps.',acts:['faq']},
  {k:/allerg|halal|dietary|vegetarian|gluten|\bnuts?\b/,a:'Your menu gets allergen icons on every dish, and the assistant answers allergy and dietary questions from the details you provide. For safety, it always reminds customers to tell your staff about allergies when ordering.',acts:['mockup']},
- {k:/privacy|pdpa|data|secure|safe|personal info|gdpr|store/,a:'Chats are used only to answer customers and build your reports, in line with Singapore\'s PDPA. You choose where data lives: we run it for you, or we set it up in your own accounts so you hold everything. Diners can opt out of reminders anytime.',acts:['privacy']},
+ {k:/privacy|pdpa|data|secure|safe|personal info|gdpr|store/,a:'Chats are used only to answer customers and build your reports, in line with Singapore\'s PDPA. You choose where data lives: we run it for you, or we set it up in your own accounts so you hold everything.',acts:['privacy']},
  {k:/language|chinese|mandarin|malay|tamil|singlish/,a:'The live assistant can reply in the customer\'s language, including English, Chinese and Malay. Tell us in onboarding which languages your customers use most.'},
  {k:/who is it for|which business|industr|only (for )?caf|restaurant|bakery|salon|shop|retail|clinic|other business/,a:'We start with cafés and restaurants, and hXe also suits other small businesses that get lots of repeat questions, like bakeries, salons and shops. If you\'re not sure it fits, ask us.',acts:['contact']},
  {k:/staff|human|real person|take over|hand ?off|hand ?over/,a:'Your staff can take over any chat whenever they want. When hXe isn\'t sure about something, it passes the chat to them automatically.'},
@@ -2101,7 +2122,7 @@ const hxReply=raw=>{const s=raw.toLowerCase().trim();
  if(hxFlow){const yes=/^(y|yes|yeah|yep|ya|sure|ok|of course|definitely)/.test(s),no=/^(n|no|nope|nah|not really)/.test(s);
   if(!yes&&!no)return{a:'Just a yes or no is fine.',chips:['Yes','No']};
   hxFlow.ans.push(yes);
-  if(hxFlow.ans.length===1)return{a:'Do you want customers to reach you on <b>WhatsApp</b>, or take <b>bookings</b> with reminders?',chips:['Yes','No']};
+  if(hxFlow.ans.length===1)return{a:'Do you want to take <b>table bookings</b> in the chat?',chips:['Yes','No']};
   if(hxFlow.ans.length===2)return{a:'Would <b>sales reports</b> from your POS (revenue, best sellers, busy days) help you?',chips:['Yes','No']};
   const [many,wa,sales]=hxFlow.ans;hxFlow=null;const p=sales?PLANB[2]:wa?PLANB[1]:PLANB[0];
   return{a:'I\'d suggest <b>'+p.n+'</b> at S$'+p.p+'/month (+ S$'+p.s+' setup).\n'+p.f.map(x=>'• '+x).join('\n')+(many?'\nWith lots of daily questions, keep an eye on the monthly chat limit; you can move up a plan anytime.':''),acts:['pricing','start']}}
@@ -2223,7 +2244,7 @@ const KB=[
  [/pre.?order/,'Pre-orders are things customers order <b>in advance</b>, like whole cakes or party trays. Tick "Pre-orders" and you\'ll get three quick questions: what can be pre-ordered, how much notice you need, and how customers pay.'],
  [/hold|late guest|late/,'This is how long you keep a booked table if guests are late, before giving it to someone else. For example, 15 minutes.'],
  [/deposit/,'A deposit is money customers pay upfront to secure a booking, so fewer people don\'t turn up. It\'s optional. Many cafés only ask for one for big groups.'],
- [/reminder/,'Before each booking, guests get a WhatsApp message like "Reminder: table for 4, Sat 2pm. Reply 1 to confirm or 2 to cancel." Pick when it goes out: 24 hours before, 3 hours before, or both.'],
+ [/reminder/,'WhatsApp reminders are coming soon. Once they launch, guests get a message like "Reminder: table for 4, Sat 2pm. Reply 1 to confirm or 2 to cancel." Tick when you\'d like them to go out: 24 hours before, 3 hours before, or both.'],
  [/handover|hand over|take over|takes over|staff/,'Handover is who the assistant passes a chat to when it can\'t answer, for example a big catering order or a complaint. Add that person\'s name and WhatsApp number.'],
  [/not answer|shouldn.?t|topics|avoid|must not/,'Things you\'d rather your staff handle, for example refunds and complaints, catering quotes, job applications, or medical questions about allergies. The assistant will pass these to your staff instead.'],
  [/tone|sound|singlish|casual|professional/,'This is how your assistant talks. <b>Friendly and casual</b> suits most cafés. <b>Polite and professional</b> suits restaurants. <b>A bit of Singlish</b> adds a local touch, like "Can lah!".'],

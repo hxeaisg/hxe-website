@@ -24,7 +24,7 @@ export const orderCss = `
 .dk.cart b{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--on);color:var(--g);font-size:13px;display:inline-grid;place-items:center}
 .dk.cart{animation:pop .45s var(--ease)}@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.04)}}
 .trk{position:sticky;top:66px;z-index:9;display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--g);color:var(--on);padding:11px clamp(18px,4vw,36px);font-weight:600;font-size:14.5px;cursor:pointer;text-align:left}
-.trk[hidden]{display:none}.trk .pulse{width:9px;height:9px;border-radius:50%;background:currentColor;animation:pl 1.6s infinite}
+.trk[hidden]{display:none}.trk.rate .pulse{animation:none;background:#f0a020;box-shadow:none;width:10px;height:10px}.trk .pulse{width:9px;height:9px;border-radius:50%;background:currentColor;animation:pl 1.6s infinite}
 @keyframes pl{50%{opacity:.35}}.trk span:last-child{margin-left:auto;opacity:.85}
 /* add to order on menu cards */
 .item.can{cursor:pointer;position:relative;padding-bottom:62px}
@@ -333,11 +333,15 @@ const openTrack=(t,d,fresh)=>{cur=t;cancelArm=false;renderTrack(d||null,fresh);s
 /* banner for things still in progress */
 let bannerItem=null;
 const banner=async()=>{const b=$('trk');if(!b)return;const a=tracks();if(!a.length){b.hidden=true;return}
-for(const x of a.slice(0,3)){try{const r=await fetch('/api/track?t='+encodeURIComponent(x.t));if(r.status===404){forget(x.t);continue}const d=await r.json();
+let liveOrder=null,rateIt=null,liveBook=null;
+for(const x of a.slice(0,4)){try{const r=await fetch('/api/track?t='+encodeURIComponent(x.t));if(r.status===404){forget(x.t);continue}const d=await r.json();
 if(d.kind==='order'&&d.status==='ready'&&seen[x.t]&&seen[x.t]!=='ready')readyAlert(d);seen[x.t]=d.status;
-const live=d.kind==='order'?['new','accepted','ready'].includes(d.status):['new','confirmed'].includes(d.status)&&d.day>=new Date().toISOString().slice(0,10);
-if(live){bannerItem=x.t;$('trkT').textContent=(d.kind==='order'?'Order #':'Booking #')+d.code+' · '+(d.kind==='order'?{new:'Waiting for the café',accepted:'Being prepared',ready:d.mode==='dinein'?'On its way':'Ready to collect!'}[d.status]:{new:'Waiting for the café to confirm',confirmed:'Confirmed for '+d.when}[d.status]);b.hidden=false;return}}catch(e){}}
-b.hidden=true};
+if(d.kind==='order'){if(!liveOrder&&['new','accepted','ready'].includes(d.status))liveOrder={t:x.t,d};else if(!rateIt&&d.status==='collected'&&!d.rating&&Date.now()-d.created_at<864e5)rateIt={t:x.t,d}}
+else if(!liveBook&&['new','confirmed'].includes(d.status)&&d.day>=new Date().toISOString().slice(0,10))liveBook={t:x.t,d}}catch(e){}}
+const pick=liveOrder||rateIt||liveBook;if(!pick){b.hidden=true;return}
+const d=pick.d;bannerItem=pick.t;b.classList.toggle('rate',pick===rateIt);
+$('trkT').textContent=pick===rateIt?'How was order #'+d.code+'? Tap to rate it':(d.kind==='order'?'Order #':'Booking #')+d.code+' · '+(d.kind==='order'?{new:'Waiting for the café',accepted:'Being prepared',ready:d.mode==='dinein'?'On its way':'Ready to collect!'}[d.status]:{new:'Waiting for the café to confirm',confirmed:'Confirmed for '+d.when}[d.status]);
+b.hidden=false};
 $('trk')&&($('trk').onclick=()=>bannerItem&&openTrack(bannerItem,null,false));
 setInterval(()=>{if(!$('sTrack').open&&tracks().length)banner()},30000);
 /* entry points */

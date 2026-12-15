@@ -493,6 +493,7 @@ async function adminApi(req, env, me, path) {
       db.prepare("DELETE FROM messages WHERE cafe_id = ?").bind(c.id),
       db.prepare("DELETE FROM chats WHERE cafe_id = ?").bind(c.id),
       db.prepare("DELETE FROM bookings WHERE cafe_id = ?").bind(c.id),
+      db.prepare("DELETE FROM orders WHERE cafe_id = ?").bind(c.id),
       db.prepare(`DELETE FROM sessions WHERE user_id IN (${team})`).bind(c.id),
       db.prepare(`DELETE FROM invites WHERE user_id IN (${team})`).bind(c.id),
       db.prepare("DELETE FROM users WHERE cafe_id = ?").bind(c.id),

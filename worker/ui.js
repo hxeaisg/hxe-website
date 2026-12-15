@@ -570,7 +570,7 @@ export const adminPage = (nonce, user) =>
 <input type="radio" name="es" id="es4" value="paused"><label for="es4">Paused</label></div></div>
 <div class="field"><label for="ep">Plan</label><select id="ep"><option value="starter">Starter · S$79/mo</option><option value="growth">Growth · S$129/mo</option><option value="pro">Pro · S$179/mo</option><option value="custom">Custom (build your own)</option></select></div>
 ${BTN("ge", "Save changes")}${ERR("ee")}
-<div class="danger"><div><b>Delete this café</b><p>Removes its website, chats, bookings and logins for good.</p></div><button type="button" class="btn ghost sm red" id="delOpen"><span class="lbl">Delete</span></button></div></form></dialog>
+<div class="danger"><div><b>Delete this café</b><p>Removes its website, chats, orders, bookings and logins for good.</p></div><button type="button" class="btn ghost sm red" id="delOpen"><span class="lbl">Delete</span></button></div></form></dialog>
 <dialog id="dD" aria-labelledby="dDt"><div class="dh"><h2 id="dDt">Delete café?</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
 <form class="db" id="fd" novalidate><p class="muted">This permanently deletes <b id="dDn"></b>: its website, every chat and booking, and the owner and staff logins. It can't be undone. To only hide it, set its status to Paused instead.</p>
 <div class="field"><label for="dc">Type <b id="dDn2"></b> to confirm</label><input id="dc" autocomplete="off" spellcheck="false"></div>
