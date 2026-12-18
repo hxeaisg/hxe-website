@@ -271,6 +271,15 @@ header nav a:hover{background:var(--soft);color:var(--ink)}
 .dot{width:8px;height:8px;border-radius:50%;background:#2f9e5b}.dot.shut{background:#c4321c}
 .hero h1{font-size:clamp(44px,8vw,88px);margin-top:18px;max-width:14ch}
 .hero p{color:var(--mut);font-size:18px;margin-top:14px;max-width:46ch}
+.ohead{padding:28px 0 4px}
+body:not(.ordering) .ohead{display:none}
+body.ordering main>section:not(#menu):not(.ohead){display:none}
+body.ordering header nav{display:none}
+body.ordering #menu{padding-top:12px}body.ordering #menu h2{display:none}
+.ohead h1{font-size:clamp(34px,6vw,52px);margin-top:14px}
+.ohead p{color:var(--mut);margin-top:8px;font-size:16px}
+.ohead .otab[hidden]{display:none}.ohead .otab{display:inline-flex;margin-top:12px;padding:6px 12px;border-radius:999px;background:var(--g);color:var(--on);font-weight:600;font-size:14px}
+.back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border-radius:999px;border:0;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .intro{font-size:18px;line-height:1.55;max-width:60ch;margin-top:14px}
 .hero p.vibe{font-size:15px;margin-top:8px;font-weight:500;color:var(--ink,inherit);opacity:.8}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
@@ -310,25 +319,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* chat */
 .fab{position:fixed;right:20px;bottom:20px;z-index:30;height:58px;padding:0 22px 0 18px;border-radius:999px;border:0;background:var(--g);color:var(--on);font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);cursor:pointer;transition:transform .3s var(--ease)}
 .fab:hover{transform:translateY(-2px)}
-.panel{position:fixed;right:20px;bottom:92px;z-index:31;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 120px));background:var(--card);color:var(--ink);border-radius:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5),inset 0 0 0 1px var(--line);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .3s,transform .45s var(--ease)}
+.panel{position:fixed;right:20px;bottom:92px;z-index:31;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100vh - 120px));background:var(--card);color:var(--ink);border-radius:28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55),0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);transform-origin:bottom right;pointer-events:none;transition:opacity .3s,transform .45s var(--ease)}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
-.ph{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--g);color:var(--on)}
-.ph small{display:block;opacity:.8;font-size:12.5px}
-.ph button{margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:inherit;cursor:pointer;font-size:18px;line-height:1}
-.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--bg) 60%,var(--card))}
-.m{max-width:84%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;animation:mi .35s var(--ease)}
-.m.bot{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-bottom-left-radius:6px}
-.m.me{align-self:flex-end;background:var(--g);color:var(--on);border-bottom-right-radius:6px}
-.m.ty{display:flex;gap:4px}.m.ty i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:b 1s infinite}.m.ty i:nth-child(2){animation-delay:.15s}.m.ty i:nth-child(3){animation-delay:.3s}
+.ph{position:relative;display:flex;align-items:center;gap:12px;padding:18px 18px 16px;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--g) 55%,#fff) 0%,transparent 55%),linear-gradient(135deg,var(--g),color-mix(in srgb,var(--g) 72%,#000));color:var(--on);overflow:hidden}
+.ph::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;border:1px solid color-mix(in srgb,var(--on) 18%,transparent);box-shadow:0 0 0 22px color-mix(in srgb,var(--on) 5%,transparent)}
+.ph .mk{position:relative;width:42px;height:42px;font-size:14px;box-shadow:0 0 0 3px color-mix(in srgb,var(--on) 25%,transparent)}
+.ph .mk::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px var(--g)}
+.ph b{font-size:16px;letter-spacing:-.01em}
+.ph small{display:block;opacity:.85;font-size:12.5px;margin-top:1px}
+.ph button{position:relative;z-index:1;margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--on) 18%,transparent);color:inherit;cursor:pointer;font-size:18px;line-height:1;transition:background .2s}
+.ph button:hover{background:color-mix(in srgb,var(--on) 28%,transparent)}
+.msgs{flex:1;overflow:auto;padding:14px 16px 16px 50px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--g) 16%,transparent) 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(180deg,color-mix(in srgb,var(--g) 9%,var(--bg)),color-mix(in srgb,var(--g) 3%,var(--bg)))}
+.msgs::before{content:"Today";align-self:center;margin:0 0 6px -34px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--mut);background:color-mix(in srgb,var(--card) 80%,transparent);box-shadow:0 0 0 1px var(--line)}
+.m{position:relative;max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;animation:mi .35s var(--ease)}
+.m.bot{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px -8px rgba(0,0,0,.18)}
+.m.bot::before{content:var(--av);position:absolute;left:-36px;bottom:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:var(--on);font-size:10px;font-weight:700;white-space:nowrap}
+.m.me{align-self:flex-end;background:linear-gradient(135deg,color-mix(in srgb,var(--g) 88%,#fff),var(--g));color:var(--on);border-bottom-right-radius:6px;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--g) 70%,transparent)}
+.m.ty{display:flex;gap:4px;padding:13px 16px}.m.ty i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:b 1s infinite}.m.ty i:nth-child(2){animation-delay:.15s}.m.ty i:nth-child(3){animation-delay:.3s}
 @keyframes b{50%{transform:translateY(-4px);opacity:.5}}@keyframes mi{from{opacity:0;transform:translateY(6px)}}
 .m a{font-weight:600}
-.sugg[hidden]{display:none}.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px;background:color-mix(in srgb,var(--bg) 60%,var(--card))}
-.sugg button{height:32px;padding:0 12px;border-radius:999px;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;cursor:pointer}
-form.in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-form.in input{flex:1;height:46px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line);padding:0 16px;font:inherit;background:var(--bg);color:var(--ink)}
-form.in input:focus{outline:2px solid var(--g)}
-form.in button{width:46px;height:46px;border-radius:50%;border:0;background:var(--g);color:var(--on);cursor:pointer;display:grid;place-items:center}
-.note{font-size:11.5px;color:var(--mut);text-align:center;padding:0 12px 10px}
+.sugg[hidden]{display:none}.sugg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 14px;background:var(--card);border-top:1px solid var(--line)}
+.sugg::-webkit-scrollbar{display:none}
+.sugg button{flex:none;height:34px;padding:0 14px;border-radius:999px;border:0;background:color-mix(in srgb,var(--g) 9%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 28%,transparent);font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background .2s}
+.sugg button:hover{background:color-mix(in srgb,var(--g) 16%,var(--card))}
+form.in{display:flex;gap:8px;padding:10px 12px 8px;background:var(--card)}
+.sugg[hidden]+form.in{border-top:1px solid var(--line)}
+form.in input{flex:1;height:48px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line);padding:0 18px;font:inherit;background:color-mix(in srgb,var(--g) 4%,var(--bg));color:var(--ink);transition:box-shadow .2s}
+form.in input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--g)}
+form.in button{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,color-mix(in srgb,var(--g) 85%,#fff),var(--g));color:var(--on);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--g) 80%,transparent);transition:transform .2s}
+form.in button:hover{transform:translateX(2px)}
+.note{font-size:11.5px;color:var(--mut);text-align:center;padding:0 12px 10px;background:var(--card)}
 body.embed{background:transparent}
 body.embed .panel{position:fixed;inset:0;width:100%;height:100%;border-radius:0;opacity:1;transform:none;pointer-events:auto}
 @media(max-width:760px){header nav{display:none}.facts,.visit{grid-template-columns:1fr}.panel{right:0;bottom:0;width:100vw;height:100%;max-height:100svh;border-radius:0}.fab{right:16px;bottom:16px}}
@@ -336,8 +356,8 @@ body.embed .panel{position:fixed;inset:0;width:100%;height:100%;border-radius:0;
 ${embed ? "" : orderCss}`;
 
   const chat = `<div class="panel" id="panel" role="dialog" aria-label="Chat with ${esc(p.bot)}">
-<div class="ph"><span class="mk" style="background:var(--on);color:var(--g)">${esc(initials(p.name))}</span><div><b>${esc(p.bot)}</b><small>Assistant · usually replies instantly</small></div>${embed ? "" : `<button type="button" id="x" aria-label="Close chat">×</button>`}</div>
-<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="ph"><span class="mk" style="background:var(--on);color:var(--g)">${esc(initials(p.name))}</span><div><b>${esc(p.bot)}</b><small>Online · usually replies in seconds</small></div>${embed ? "" : `<button type="button" id="x" aria-label="Close chat">×</button>`}</div>
+<div class="msgs" id="msgs" aria-live="polite" style="--av:'${esc(initials(p.name)).replace(/'/g, "")}'"></div>
 <div class="sugg" id="sugg"><button type="button">Are you open now?</button><button type="button">What's on the menu?</button>${p.bookings ? `<button type="button">I'd like to book a table</button>` : ""}<button type="button">Where are you?</button></div>
 <form class="in" id="f"><input id="q" autocomplete="off" maxlength="500" placeholder="Ask anything…" aria-label="Your message"><button aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 <p class="note">AI assistant. Please tell staff about allergies when you order.</p></div>`;
@@ -381,12 +401,11 @@ $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent
   const vibeLine = [vb.feel, vb.known && "Known for " + vb.known.toLowerCase()].filter(Boolean).join(" · ");
   const aboutRows = [["The feel", vb.feel], ["Known for", vb.known], ["Our signature", vb.sig], ["Great for", vb.crowd], ["Our story", vb.story]].filter(([, v]) => v);
   const aboutSec = aboutRows.length || p.intro ? `<section class="s" id="about"><div class="wrap"><h2>About us</h2>${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ""}<div class="good">${aboutRows.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : "";
-  const storyFirst = /story/i.test(vb.lead || "");
   const body = embed
     ? `<body class="embed">${chat}`
     : `<body>${preview ? `<div class="pv">Preview: only you and the hXe team can see this until the café goes live.</div>` : ""}${demo ? `<div class="pv">A sample café, built the way we build yours. Nothing you do here is sent.</div>` : ""}${draft ? `<div class="pv">Draft made from your answers so far. We'll polish it with you before launch.</div>` : ""}${p.notice ? `<div class="notice">${esc(p.notice)}</div>` : ""}
 <header><div class="wrap"><span class="mk">${esc(initials(p.name))}</span><span class="nm">${esc(p.name)}</span>
-<nav>${storyFirst && aboutSec ? `<a href="#about">About</a>` : ""}<a href="#menu">Menu</a><a href="#visit">Visit</a>${!storyFirst && aboutSec ? `<a href="#about">About</a>` : ""}${p.good.length ? `<a href="#good">Good to know</a>` : ""}${(p.faq || []).length ? `<a href="#faq">Questions</a>` : ""}</nav></div></header>${trackerBar}
+<nav>${aboutSec ? `<a href="#about">About</a>` : ""}<a href="#menu">Menu</a><a href="#visit">Visit</a>${p.good.length ? `<a href="#good">Good to know</a>` : ""}${(p.faq || []).length ? `<a href="#faq">Questions</a>` : ""}</nav></div></header>${trackerBar}
 <main>
 <section class="hero"><div class="wrap"><span class="kick" id="now"><span class="dot"></span><span>Hours below</span></span>
 <h1>${esc(p.name)}</h1><p>${esc(p.type)}${p.address ? " · " + esc(p.address.split("\n")[0]) : ""}</p>${vibeLine ? `<p class="vibe">${esc(vibeLine)}</p>` : ""}
@@ -394,7 +413,7 @@ $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent
 <div class="facts"><div class="fact"><small>Today</small><b id="todayH">See our hours</b></div>
 <div class="fact"><small>Find us</small><b>${esc(p.address.split("\n")[0] || "Message us for directions")}</b></div>
 <div class="fact"><small>Contact</small><b>${esc(p.phone || (ig ? "@" + ig : "Chat with us"))}</b></div></div></div></section>
-${storyFirst ? aboutSec : ""}<section class="s" id="menu"><div class="wrap"><h2>Menu</h2><p class="sub">${p.menu.length ? (o.on ? "Tap + to add to your order. Tap an allergen to hide dishes that contain it." : "Tap an allergen to hide dishes that contain it.") : "Ask our assistant what's on today."}</p>
+${aboutSec}${o.on ? `<section class="ohead" id="ohead"><div class="wrap"><button type="button" class="back" id="oBack"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to ${esc(p.name)}</button><h1>Order</h1><p id="ohSub">${[o.pickup ? "Pickup" : "", o.dinein ? "at your table" : ""].filter(Boolean).join(" or ").replace(/^at/, "At")}${o.paynow ? " · Pay by PayNow or at the counter" : " · Pay at the counter"}</p><p class="otab" id="ohTable" hidden></p></div></section>` : ""}<section class="s" id="menu"><div class="wrap"><h2>Menu</h2><p class="sub">${p.menu.length ? (o.on ? "Tap + to add to your order. Tap an allergen to hide dishes that contain it." : "Tap an allergen to hide dishes that contain it.") : "Ask our assistant what's on today."}</p>
 ${allergens.length ? `<div class="filters" role="group" aria-label="Hide dishes containing">${allergens.map((a) => `<button type="button" class="chip" aria-pressed="false" data-a="${esc(a)}">No ${esc(a.toLowerCase())}</button>`).join("")}</div>` : ""}
 <div class="menu">${p.menu.map((m, i) => `<article class="item${m.sold ? " sold" : ""}${canBuy(m) ? " can" : ""}" data-i="${i}"${canBuy(m) ? ` tabindex="0" aria-label="${esc(m.n)}, ${money(Number(m.p))}. Open to add to your order"` : ""} data-a="${esc((m.a || []).join("|"))}"><div class="top"><h3>${esc(m.n)}</h3><span class="pr">${m.sold ? '<span class="sold-t">Sold out</span>' : money(m.p)}</span></div>${(p.popular || []).includes(m.n) && !m.sold ? `<span class="pop">${IC.star || ""}Popular</span>` : ""}${m.d ? `<p>${esc(m.d)}</p>` : ""}${(m.a || []).length ? `<div class="tags">${m.a.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div>` : ""}${canBuy(m) ? `<div class="buy"><button type="button" class="bminus" data-dec aria-label="One less ${esc(m.n)}">${IC.minus}</button><span class="qn">0</span><button type="button" class="bplus" data-inc aria-label="Add ${esc(m.n)}">${IC.plus}</button></div>` : ""}</article>`).join("")}</div>
 ${p.menu.length ? `<p class="warn">Allergen information is a guide. Please tell our staff about any allergy when you order.${p.milk ? " Milk alternatives: " + esc(p.milk) + "." : ""}</p>` : ""}</div></section>
@@ -402,7 +421,7 @@ ${p.menu.length ? `<p class="warn">Allergen information is a guide. Please tell 
 <div class="box"><h3>Opening hours</h3>${hoursRows ? `<table>${hoursRows}</table>` : `<p>Ask our assistant for today's hours.</p>`}${p.closures ? `<p>${esc(p.closures)}</p>` : ""}</div>
 <div class="box"><h3>Find us</h3><p>${esc(p.address || "Message us for our address.")}</p>${p.mrt ? `<p>Nearest MRT: ${esc(p.mrt)}</p>` : ""}${p.parking ? `<p>Parking: ${esc(p.parking)}</p>` : ""}
 <div class="cta">${mapsUrl ? `<a class="btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}${wa ? `<a class="btn o" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp us</a>` : ""}${ig ? `<a class="btn o" href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">Instagram</a>` : ""}${site ? `<a class="btn o" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : ""}</div></div></div></div></section>
-${storyFirst ? "" : aboutSec}${p.good.length ? `<section class="s" id="good"><div class="wrap"><h2>Good to know</h2><div class="good">${p.good.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : ""}
+${p.good.length ? `<section class="s" id="good"><div class="wrap"><h2>Good to know</h2><div class="good">${p.good.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : ""}
 ${(p.faq || []).length ? `<section class="s" id="faq"><div class="wrap"><h2>Questions people ask</h2><div class="faq">${p.faq.slice(0, 12).map((x) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("")}</div></div></section>` : ""}
 </main>
 <footer><div class="wrap"><span>© ${new Date().getFullYear()} ${esc(p.name)}</span><span>Website and chat by <a href="/">hXe</a></span></div></footer>

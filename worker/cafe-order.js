@@ -345,11 +345,18 @@ b.hidden=false};
 $('trk')&&($('trk').onclick=()=>bannerItem&&openTrack(bannerItem,null,false));
 setInterval(()=>{if(!$('sTrack').open&&tracks().length)banner()},30000);
 /* entry points */
-window.HX={order:()=>{if(count())openCart();else{location.hash='menu';toast('Tap + to add things to your order')}},book:openBook,cart:openCart};
+/* the ordering page (#order): the menu on its own, with the cart */
+let fromSite=false;
+const oMode=()=>{const on=!!O.on&&location.hash==='#order';document.body.classList.toggle('ordering',on);if(on){window.scrollTo(0,0);const t=$('ohTable');if(t&&TABLE&&O.dinein){t.hidden=false;t.textContent='Ordering for table '+TABLE}}};
+addEventListener('hashchange',oMode);
+const goOrder=()=>{if(!O.on)return;if(location.hash!=='#order'){fromSite=true;location.hash='order'}else if(count())openCart();else toast('Tap + to add things to your order')};
+$('oBack')&&($('oBack').onclick=()=>{if(fromSite){fromSite=false;history.back()}else{history.pushState(null,'',location.pathname+location.search);oMode()}});
+window.HX={order:goOrder,book:openBook,cart:openCart};
 $('orderBtn')&&($('orderBtn').onclick=()=>window.HX.order());$('cartBtn')&&($('cartBtn').onclick=openCart);
 document.querySelectorAll('[data-book]').forEach(b=>b.onclick=openBook);document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>window.HX.order());
 const tq=QS.get('t');if(tq&&/^[\w-]{20,64}$/.test(tq)){openTrack(tq,null,false);history.replaceState(null,'',location.pathname+(TABLE?'?table='+TABLE:''))}
-else if(location.hash==='#book'&&D.bookings)openBook();else if(location.hash==='#order'&&O.on)window.HX.order();
+else if(location.hash==='#book'&&D.bookings)openBook();
+oMode();
 if(TABLE&&O.on&&O.dinein)setTimeout(()=>toast('Ordering for table '+TABLE),600);
 paint();banner();
 }`;
