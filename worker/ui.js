@@ -424,6 +424,25 @@ body:has(#p-info:not([hidden]) .savebar.on) .toast{bottom:124px!important}
 }
 @keyframes sheet{from{transform:translateY(40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bub{opacity:1}}
+
+/* dropdowns: styled lists where the browser allows it (Chrome, Edge); phones keep their own picker */
+@supports (appearance:base-select){
+select,select::picker(select){appearance:base-select}
+select{display:flex;align-items:center;gap:8px;cursor:pointer;background-image:none!important}
+select::picker-icon{content:"";flex:none;margin-left:auto;width:12px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b6b6b' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center/12px 8px;transition:rotate .2s}
+select:open::picker-icon{rotate:180deg}
+select:open{border-color:#0a0a0a}
+select::picker(select){border:1px solid #e6e6e6;border-radius:16px;padding:6px;margin-block:6px;background:#fff;color:#0a0a0a;box-shadow:0 18px 48px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.05);max-height:min(340px,60vh);overflow-y:auto;opacity:1;translate:0 0;transition:opacity .16s,translate .16s,overlay .16s allow-discrete,display .16s allow-discrete}
+@starting-style{select:open::picker(select){opacity:0;translate:0 -4px}}
+select option{display:flex;align-items:center;gap:10px;min-height:42px;padding:9px 12px;border-radius:10px;font-size:15px;line-height:1.3;cursor:pointer;outline:none;color:#0a0a0a;background:transparent}
+select option:hover,select option:focus-visible{background:#f2f2ef}
+select option:checked{font-weight:600}
+select option::checkmark{order:2;margin-left:auto;content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") no-repeat center/16px}
+select option[value=""]{color:#8a8a8a}
+select option[value=""]::checkmark{display:none}
+select option:disabled{opacity:.45;cursor:default}
+}
+@media (prefers-reduced-motion:reduce){select::picker(select),select::picker-icon{transition:none}}
 `;
 
 export function page({ title, body, script, nonce }) {
@@ -568,7 +587,7 @@ export const adminPage = (nonce, user) =>
 <input type="radio" name="es" id="es2" value="pilot"><label for="es2">Pilot</label>
 <input type="radio" name="es" id="es3" value="active"><label for="es3">Active</label>
 <input type="radio" name="es" id="es4" value="paused"><label for="es4">Paused</label></div></div>
-<div class="field"><label for="ep">Plan</label><select id="ep"><option value="starter">Starter · S$69/mo</option><option value="growth">Growth · S$109/mo</option><option value="pro">Pro · S$169/mo</option><option value="custom">Custom (build your own)</option></select></div>
+<div class="field"><label for="ep">Plan</label><select id="ep"><option value="starter">Starter · S$69/mo</option><option value="growth">Growth · S$109/mo</option><option value="pro">Pro · S$169/mo</option><option value="custom">Build your own</option></select></div>
 ${BTN("ge", "Save changes")}${ERR("ee")}
 <div class="danger"><div><b>Delete this café</b><p>Removes its website, chats, orders, bookings and logins for good.</p></div><button type="button" class="btn ghost sm red" id="delOpen"><span class="lbl">Delete</span></button></div></form></dialog>
 <dialog id="dD" aria-labelledby="dDt"><div class="dh"><h2 id="dDt">Delete café?</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
@@ -590,7 +609,7 @@ ${BTN("gd", "Delete forever", "full red")}${ERR("ed")}</form></dialog>
 <input type="radio" name="cs" id="cs2" value="pilot"><label for="cs2">Pilot</label>
 <input type="radio" name="cs" id="cs3" value="active"><label for="cs3">Active</label>
 <input type="radio" name="cs" id="cs4" value="paused"><label for="cs4">Paused</label></div></div>
-<div class="field"><label for="cp">Plan</label><select id="cp"><option value="starter">Starter · S$69/mo</option><option value="growth">Growth · S$109/mo</option><option value="pro">Pro · S$169/mo</option><option value="custom">Custom (build your own)</option></select></div>
+<div class="field"><label for="cp">Plan</label><select id="cp"><option value="starter">Starter · S$69/mo</option><option value="growth">Growth · S$109/mo</option><option value="pro">Pro · S$169/mo</option><option value="custom">Build your own</option></select></div>
 ${BTN("gc", "Add café")}${ERR("ec")}</form></dialog>
 
 <dialog id="dU" aria-labelledby="dUt"><div class="dh"><h2 id="dUt">Invite someone</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
