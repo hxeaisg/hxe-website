@@ -214,7 +214,7 @@ const st=document.createElement('style');document.head.append(st);
 const CO={sharp:'.btn,.kick,.chip,.tag,.pop,.fab,.sugg button,form.in input,.dock,.dk,.buy,.big,.seg,.seg button,.code,.btn2,header nav a{border-radius:8px!important}.fact,.item,.box,.good div,.faq details,.panel,.m,.inp,.pay,.qrc,.fb,.toast,.ch,.info,.err,.ping,.rated,.mk{border-radius:6px!important}',round:'.fact,.item,.box,.good div,.faq details,.pay,.qrc,.fb{border-radius:30px!important}.panel{border-radius:34px}',soft:''};
 const apply=o=>{let t=TH[o.theme];if(o.theme==='custom'&&o.colors){const c=o.colors;t={g:c.p,ac:c.s,bg:c.bg,ink:c.tx,card:c.cd,soft:c.cd}}
  if(t){R.setProperty('--g',t.g);R.setProperty('--on',on(t.g));R.setProperty('--bg',t.bg);R.setProperty('--ink',t.ink);R.setProperty('--card',t.card);R.setProperty('--ac',t.ac);R.setProperty('--soft',t.soft)}
- const f=FN[o.font]||FN.modern;st.textContent='h1,h2,h3{font-family:'+f[0]+'!important;font-weight:'+f[1]+'!important;letter-spacing:'+f[2]+'!important}'+(f[3]?'body{font-family:'+f[3]+'!important}':'')+(CO[o.corners]||'');
+ const f=FN[o.font]||FN.modern;st.textContent='h1,h2,h3,.hf{font-family:'+f[0]+'!important;font-weight:'+f[1]+'!important;letter-spacing:'+f[2]+'!important}'+(f[3]?'body{font-family:'+f[3]+'!important}':'')+(CO[o.corners]||'');
  if(o.bot){D.bot=o.bot;const b=document.querySelector('.ph b');if(b)b.textContent=o.bot}D.greet=o.greet||''};
 addEventListener('message',e=>{const o=e.data;if(o&&o.type==='hxe-theme')apply(o)});
 const q=new URLSearchParams(location.search);if([...q.keys()].length){const o={theme:q.get('theme')||'pandan',font:q.get('font')||'classic',corners:q.get('corners')||'soft',bot:q.get('bot')||'',greet:q.get('greet')||''};if(o.theme==='custom')o.colors={p:'#'+q.get('p'),s:'#'+q.get('s'),bg:'#'+q.get('bg'),tx:'#'+q.get('tx'),cd:'#'+q.get('cd')};apply(o)}}
@@ -251,7 +251,7 @@ ${(demo ? Object.values(FONTS).filter((x) => x.face) : fo.face ? [fo] : []).map(
 :root{--g:${t.g};--on:${onColor(t.g)};--bg:${t.bg};--ink:${t.ink};--card:${t.card};--ac:${t.ac};--soft:${t.soft};--mut:color-mix(in srgb,var(--ink) 58%,var(--bg));--line:color-mix(in srgb,var(--ink) 12%,var(--bg));--ease:cubic-bezier(.16,1,.3,1)}
 body{font:16px/1.55 Geist,ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;color:inherit}
-h1,h2,h3{letter-spacing:${fo.ls};line-height:1.05;font-weight:${fo.w};text-wrap:balance${fo.head ? ";font-family:" + fo.head : ""}}${fo.body ? `
+h1,h2,h3,.hf{letter-spacing:${fo.ls};line-height:1.05;font-weight:${fo.w};text-wrap:balance${fo.head ? ";font-family:" + fo.head : ""}}${fo.body ? `
 body{font-family:${fo.body}}` : ""}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
 .pv{background:#0a0a0a;color:#fff;text-align:center;font-size:13.5px;padding:9px 16px}
@@ -271,11 +271,39 @@ header nav a:hover{background:var(--soft);color:var(--ink)}
 .dot{width:8px;height:8px;border-radius:50%;background:#2f9e5b}.dot.shut{background:#c4321c}
 .hero h1{font-size:clamp(44px,8vw,88px);margin-top:18px;max-width:14ch}
 .hero p{color:var(--mut);font-size:18px;margin-top:14px;max-width:46ch}
+/* decoration: hero art, tinted bands, eyebrows */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--g) 18%,transparent),transparent 68%)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--g) 22%,transparent) 1px,transparent 1.6px) 0 0/22px 22px;-webkit-mask:linear-gradient(200deg,#000,transparent 55%);mask:linear-gradient(200deg,#000,transparent 55%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center}
+.hart{position:relative;aspect-ratio:1/1;max-width:400px;justify-self:end;width:100%}
+.hart .tile{position:absolute;inset:6% 0 0 10%;border-radius:40px;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--on) 22%,transparent) 1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(150deg,color-mix(in srgb,var(--g) 80%,#fff),var(--g) 55%,color-mix(in srgb,var(--g) 75%,#000));box-shadow:0 40px 80px -40px color-mix(in srgb,var(--g) 80%,transparent);transform:rotate(4deg);overflow:hidden}
+.hart .tile b{position:absolute;right:-6%;bottom:-14%;font-size:min(17vw,220px);line-height:1;color:color-mix(in srgb,var(--on) 14%,transparent);letter-spacing:-.04em}
+.hart .ring{position:absolute;left:0;top:0;width:44%;aspect-ratio:1;border-radius:50%;border:2px dashed color-mix(in srgb,var(--g) 45%,transparent);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hart .sig{position:absolute;left:0;bottom:12%;width:min(260px,78%);background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 24px 50px -24px rgba(0,0,0,.35),inset 0 0 0 1px var(--line);transform:rotate(-3deg)}
+.hart .sig small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.hart .sig small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g)}
+.hart .sig h3{font-size:20px;margin-top:6px;letter-spacing:-.02em}
+.hart .sig p{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.45}
+.hart .sig .pr{display:inline-block;margin-top:10px;font-weight:700;color:var(--g)}
+.hart .chip2{position:absolute;right:4%;top:2%;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--card);box-shadow:0 18px 40px -20px rgba(0,0,0,.35),inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;transform:rotate(3deg)}
+.eye{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
+.eye::before{content:"";width:28px;height:2px;border-radius:2px;background:currentColor}
+section.s.tint{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--g) 16%,transparent) 1px,transparent 1.6px) 0 0/22px 22px,color-mix(in srgb,var(--g) 6%,var(--bg));border-top:1px solid color-mix(in srgb,var(--g) 18%,var(--line));border-bottom:1px solid color-mix(in srgb,var(--g) 18%,var(--line))}
+section.s.tint::after{content:"";position:absolute;z-index:-1;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;border:2px solid color-mix(in srgb,var(--g) 20%,transparent);box-shadow:0 0 0 28px color-mix(in srgb,var(--g) 5%,transparent),0 0 0 29px color-mix(in srgb,var(--g) 14%,transparent)}
+section.s.tint+section.s{border-top:0}
+#about .intro{position:relative;margin-top:18px;padding:22px 24px 22px 28px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),inset 4px 0 0 var(--g);max-width:70ch}
+.good small{display:flex!important;align-items:center;gap:6px}.good small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g);flex:none}
+footer.cf{padding:44px 0 120px;color:var(--on);background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--on) 16%,transparent) 1px,transparent 1.6px) 0 0/22px 22px,var(--g);border-top:0}
+footer.cf .big{display:block;width:100%;font-size:clamp(36px,7vw,72px);line-height:1;letter-spacing:-.03em;margin-bottom:22px;color:var(--on)}
+footer.cf a{color:inherit}footer.cf span{opacity:.85}footer.cf .big{opacity:1}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.hart{display:none}section.s.tint::after{width:200px;height:200px;right:-120px;top:-100px}.hero::before{right:-260px;top:-260px}}
 .ohead{padding:28px 0 4px}
 body:not(.ordering) .ohead{display:none}
 body.ordering main>section:not(#menu):not(.ohead){display:none}
 body.ordering header nav{display:none}
-body.ordering #menu{padding-top:12px}body.ordering #menu h2{display:none}
+body.ordering #menu{padding-top:12px}body.ordering #menu h2,body.ordering #menu .eye{display:none}
 .ohead h1{font-size:clamp(34px,6vw,52px);margin-top:14px}
 .ohead p{color:var(--mut);margin-top:8px;font-size:16px}
 .ohead .otab[hidden]{display:none}.ohead .otab{display:inline-flex;margin-top:12px;padding:6px 12px;border-radius:999px;background:var(--g);color:var(--on);font-weight:600;font-size:14px}
@@ -330,7 +358,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ph button{position:relative;z-index:1;margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--on) 18%,transparent);color:inherit;cursor:pointer;font-size:18px;line-height:1;transition:background .2s}
 .ph button:hover{background:color-mix(in srgb,var(--on) 28%,transparent)}
 .msgs{flex:1;overflow:auto;padding:14px 16px 16px 50px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--g) 16%,transparent) 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(180deg,color-mix(in srgb,var(--g) 9%,var(--bg)),color-mix(in srgb,var(--g) 3%,var(--bg)))}
-.msgs::before{content:"Today";align-self:center;margin:0 0 6px -34px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--mut);background:color-mix(in srgb,var(--card) 80%,transparent);box-shadow:0 0 0 1px var(--line)}
+.wel{margin:4px 0 10px -34px;padding:18px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 10px 30px -18px rgba(0,0,0,.25);text-align:center;position:relative;overflow:hidden}
+.wel::before{content:"";position:absolute;inset:0 0 auto;height:54px;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--on) 25%,transparent) 1px,transparent 1.6px) 0 0/14px 14px,linear-gradient(135deg,color-mix(in srgb,var(--g) 85%,#fff),var(--g))}
+.wel .av{position:relative;display:grid;place-items:center;width:58px;height:58px;margin:20px auto 0;border-radius:50%;background:var(--card);color:var(--g);font-weight:800;font-size:18px;box-shadow:0 0 0 4px var(--card),0 0 0 6px color-mix(in srgb,var(--g) 30%,transparent)}
+.wel b{display:block;margin-top:10px;font-size:16px}
+.wel p{color:var(--mut);font-size:13.5px;margin-top:2px}
+.wel ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+.wel li{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--g) 9%,var(--card));color:var(--ink)}
+.wel li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g)}
+.day{align-self:center;margin:0 0 6px -34px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--mut);background:color-mix(in srgb,var(--card) 80%,transparent);box-shadow:0 0 0 1px var(--line)}
 .m{position:relative;max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;animation:mi .35s var(--ease)}
 .m.bot{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px -8px rgba(0,0,0,.18)}
 .m.bot::before{content:var(--av);position:absolute;left:-36px;bottom:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:var(--on);font-size:10px;font-weight:700;white-space:nowrap}
@@ -357,7 +393,7 @@ ${embed ? "" : orderCss}`;
 
   const chat = `<div class="panel" id="panel" role="dialog" aria-label="Chat with ${esc(p.bot)}">
 <div class="ph"><span class="mk" style="background:var(--on);color:var(--g)">${esc(initials(p.name))}</span><div><b>${esc(p.bot)}</b><small>Online · usually replies in seconds</small></div>${embed ? "" : `<button type="button" id="x" aria-label="Close chat">×</button>`}</div>
-<div class="msgs" id="msgs" aria-live="polite" style="--av:'${esc(initials(p.name)).replace(/'/g, "")}'"></div>
+<div class="msgs" id="msgs" aria-live="polite" style="--av:'${esc(initials(p.name)).replace(/'/g, "")}'"><div class="wel" aria-hidden="true"><span class="av">${esc(initials(p.name))}</span><b>${esc(p.name)}</b><p>Ask about the menu, allergens, hours${p.bookings ? " or bookings" : ""}.</p><ul><li>Replies in seconds</li><li>Knows our menu</li><li>Passes you to staff</li></ul></div><p class="day">Today</p></div>
 <div class="sugg" id="sugg"><button type="button">Are you open now?</button><button type="button">What's on the menu?</button>${p.bookings ? `<button type="button">I'd like to book a table</button>` : ""}<button type="button">Where are you?</button></div>
 <form class="in" id="f"><input id="q" autocomplete="off" maxlength="500" placeholder="Ask anything…" aria-label="Your message"><button aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 <p class="note">AI assistant. Please tell staff about allergies when you order.</p></div>`;
@@ -400,31 +436,33 @@ $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent
   const vb = p.vibe || {};
   const vibeLine = [vb.feel, vb.known && "Known for " + vb.known.toLowerCase()].filter(Boolean).join(" · ");
   const aboutRows = [["The feel", vb.feel], ["Known for", vb.known], ["Our signature", vb.sig], ["Great for", vb.crowd], ["Our story", vb.story]].filter(([, v]) => v);
-  const aboutSec = aboutRows.length || p.intro ? `<section class="s" id="about"><div class="wrap"><h2>About us</h2>${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ""}<div class="good">${aboutRows.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : "";
+  const sigItem = (() => { const m = p.menu || []; const s0 = (vb.sig || "").toLowerCase(); return (s0 && m.find((x) => x.n.toLowerCase().includes(s0) || s0.includes(x.n.toLowerCase()))) || m.find((x) => (p.popular || []).includes(x.n)) || m[0]; })();
+  const heroArt = `<div class="hart" aria-hidden="true"><span class="ring"></span><div class="tile"><b class="hf">${esc(initials(p.name))}</b></div>${vb.known || vb.feel ? `<span class="chip2">${esc(((vb.feel || vb.known) + "").split(",")[0].trim())}</span>` : ""}${sigItem || vb.sig ? `<div class="sig"><small>${vb.sig ? "Our signature" : "Try this"}</small><h3>${esc(sigItem ? sigItem.n : vb.sig)}</h3>${sigItem && sigItem.d ? `<p>${esc(sigItem.d)}</p>` : ""}${sigItem && sigItem.p ? `<span class="pr">${money(Number(sigItem.p))}</span>` : ""}</div>` : ""}</div>`;
+  const aboutSec = aboutRows.length || p.intro ? `<section class="s tint" id="about"><div class="wrap"><p class="eye">Say hello</p><h2>About us</h2>${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ""}<div class="good">${aboutRows.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : "";
   const body = embed
     ? `<body class="embed">${chat}`
     : `<body>${preview ? `<div class="pv">Preview: only you and the hXe team can see this until the café goes live.</div>` : ""}${demo ? `<div class="pv">A sample café, built the way we build yours. Nothing you do here is sent.</div>` : ""}${draft ? `<div class="pv">Draft made from your answers so far. We'll polish it with you before launch.</div>` : ""}${p.notice ? `<div class="notice">${esc(p.notice)}</div>` : ""}
 <header><div class="wrap"><span class="mk">${esc(initials(p.name))}</span><span class="nm">${esc(p.name)}</span>
 <nav>${aboutSec ? `<a href="#about">About</a>` : ""}<a href="#menu">Menu</a><a href="#visit">Visit</a>${p.good.length ? `<a href="#good">Good to know</a>` : ""}${(p.faq || []).length ? `<a href="#faq">Questions</a>` : ""}</nav></div></header>${trackerBar}
 <main>
-<section class="hero"><div class="wrap"><span class="kick" id="now"><span class="dot"></span><span>Hours below</span></span>
+<section class="hero"><div class="wrap"><div class="hgrid"><div><span class="kick" id="now"><span class="dot"></span><span>Hours below</span></span>
 <h1>${esc(p.name)}</h1><p>${esc(p.type)}${p.address ? " · " + esc(p.address.split("\n")[0]) : ""}</p>${vibeLine ? `<p class="vibe">${esc(vibeLine)}</p>` : ""}
-<div class="cta">${o.on ? `<button type="button" class="btn" data-order>Order now</button>` : `<a class="btn" href="#menu">See the menu</a>`}${p.bookings ? `<button type="button" class="btn ${o.on ? "o" : ""}" data-book>Book a table</button>` : ""}<button type="button" class="btn o" data-chat>Ask a question</button></div>
+<div class="cta">${o.on ? `<button type="button" class="btn" data-order>Order now</button>` : `<a class="btn" href="#menu">See the menu</a>`}${p.bookings ? `<button type="button" class="btn ${o.on ? "o" : ""}" data-book>Book a table</button>` : ""}<button type="button" class="btn o" data-chat>Ask a question</button></div></div>${heroArt}</div>
 <div class="facts"><div class="fact"><small>Today</small><b id="todayH">See our hours</b></div>
 <div class="fact"><small>Find us</small><b>${esc(p.address.split("\n")[0] || "Message us for directions")}</b></div>
 <div class="fact"><small>Contact</small><b>${esc(p.phone || (ig ? "@" + ig : "Chat with us"))}</b></div></div></div></section>
-${aboutSec}${o.on ? `<section class="ohead" id="ohead"><div class="wrap"><button type="button" class="back" id="oBack"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to ${esc(p.name)}</button><h1>Order</h1><p id="ohSub">${[o.pickup ? "Pickup" : "", o.dinein ? "at your table" : ""].filter(Boolean).join(" or ").replace(/^at/, "At")}${o.paynow ? " · Pay by PayNow or at the counter" : " · Pay at the counter"}</p><p class="otab" id="ohTable" hidden></p></div></section>` : ""}<section class="s" id="menu"><div class="wrap"><h2>Menu</h2><p class="sub">${p.menu.length ? (o.on ? "Tap + to add to your order. Tap an allergen to hide dishes that contain it." : "Tap an allergen to hide dishes that contain it.") : "Ask our assistant what's on today."}</p>
+${aboutSec}${o.on ? `<section class="ohead" id="ohead"><div class="wrap"><button type="button" class="back" id="oBack"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to ${esc(p.name)}</button><h1>Order</h1><p id="ohSub">${[o.pickup ? "Pickup" : "", o.dinein ? "at your table" : ""].filter(Boolean).join(" or ").replace(/^at/, "At")}${o.paynow ? " · Pay by PayNow or at the counter" : " · Pay at the counter"}</p><p class="otab" id="ohTable" hidden></p></div></section>` : ""}<section class="s" id="menu"><div class="wrap"><p class="eye">What we serve</p><h2>Menu</h2><p class="sub">${p.menu.length ? (o.on ? "Tap + to add to your order. Tap an allergen to hide dishes that contain it." : "Tap an allergen to hide dishes that contain it.") : "Ask our assistant what's on today."}</p>
 ${allergens.length ? `<div class="filters" role="group" aria-label="Hide dishes containing">${allergens.map((a) => `<button type="button" class="chip" aria-pressed="false" data-a="${esc(a)}">No ${esc(a.toLowerCase())}</button>`).join("")}</div>` : ""}
 <div class="menu">${p.menu.map((m, i) => `<article class="item${m.sold ? " sold" : ""}${canBuy(m) ? " can" : ""}" data-i="${i}"${canBuy(m) ? ` tabindex="0" aria-label="${esc(m.n)}, ${money(Number(m.p))}. Open to add to your order"` : ""} data-a="${esc((m.a || []).join("|"))}"><div class="top"><h3>${esc(m.n)}</h3><span class="pr">${m.sold ? '<span class="sold-t">Sold out</span>' : money(m.p)}</span></div>${(p.popular || []).includes(m.n) && !m.sold ? `<span class="pop">${IC.star || ""}Popular</span>` : ""}${m.d ? `<p>${esc(m.d)}</p>` : ""}${(m.a || []).length ? `<div class="tags">${m.a.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div>` : ""}${canBuy(m) ? `<div class="buy"><button type="button" class="bminus" data-dec aria-label="One less ${esc(m.n)}">${IC.minus}</button><span class="qn">0</span><button type="button" class="bplus" data-inc aria-label="Add ${esc(m.n)}">${IC.plus}</button></div>` : ""}</article>`).join("")}</div>
 ${p.menu.length ? `<p class="warn">Allergen information is a guide. Please tell our staff about any allergy when you order.${p.milk ? " Milk alternatives: " + esc(p.milk) + "." : ""}</p>` : ""}</div></section>
-<section class="s" id="visit"><div class="wrap"><h2>Visit</h2><div class="visit">
+<section class="s tint" id="visit"><div class="wrap"><p class="eye">Come by</p><h2>Visit</h2><div class="visit">
 <div class="box"><h3>Opening hours</h3>${hoursRows ? `<table>${hoursRows}</table>` : `<p>Ask our assistant for today's hours.</p>`}${p.closures ? `<p>${esc(p.closures)}</p>` : ""}</div>
 <div class="box"><h3>Find us</h3><p>${esc(p.address || "Message us for our address.")}</p>${p.mrt ? `<p>Nearest MRT: ${esc(p.mrt)}</p>` : ""}${p.parking ? `<p>Parking: ${esc(p.parking)}</p>` : ""}
 <div class="cta">${mapsUrl ? `<a class="btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}${wa ? `<a class="btn o" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp us</a>` : ""}${ig ? `<a class="btn o" href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">Instagram</a>` : ""}${site ? `<a class="btn o" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : ""}</div></div></div></div></section>
-${p.good.length ? `<section class="s" id="good"><div class="wrap"><h2>Good to know</h2><div class="good">${p.good.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : ""}
-${(p.faq || []).length ? `<section class="s" id="faq"><div class="wrap"><h2>Questions people ask</h2><div class="faq">${p.faq.slice(0, 12).map((x) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("")}</div></div></section>` : ""}
+${p.good.length ? `<section class="s" id="good"><div class="wrap"><p class="eye">Before you come</p><h2>Good to know</h2><div class="good">${p.good.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : ""}
+${(p.faq || []).length ? `<section class="s tint" id="faq"><div class="wrap"><p class="eye">Asked often</p><h2>Questions people ask</h2><div class="faq">${p.faq.slice(0, 12).map((x) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("")}</div></div></section>` : ""}
 </main>
-<footer><div class="wrap"><span>© ${new Date().getFullYear()} ${esc(p.name)}</span><span>Website and chat by <a href="/">hXe</a></span></div></footer>
+<footer class="cf"><div class="wrap"><b class="big hf">${esc(p.name)}</b><span>© ${new Date().getFullYear()} ${esc(p.name)}</span><span>Website and chat by <a href="/">hXe</a></span></div></footer>
 ${orderMarkup(p)}
 ${chat}`;
 

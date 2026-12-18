@@ -1036,6 +1036,31 @@ select option[value=""]::checkmark{display:none}
 select option:disabled{opacity:.45;cursor:default}
 }
 @media (prefers-reduced-motion:reduce){select::picker(select),select::picker-icon{transition:none}}
+
+/* background texture for the white sections */
+#sec-style,#sec-features,#sec-who,#sec-vs,#sec-decks,#sec-faq{position:relative;isolation:isolate;overflow:hidden}
+#sec-style::before,#sec-features::before,#sec-who::before,#sec-vs::before,#sec-decks::before,#sec-faq::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#ececec 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ececec 1px,transparent 1px) 0 0/44px 44px;-webkit-mask:radial-gradient(70% 80% at 85% 20%,#000,transparent 70%);mask:radial-gradient(70% 80% at 85% 20%,#000,transparent 70%)}
+#sec-features::before,#sec-vs::before{-webkit-mask:radial-gradient(60% 70% at 10% 90%,#000,transparent 70%);mask:radial-gradient(60% 70% at 10% 90%,#000,transparent 70%)}
+#sec-style::after,#sec-who::after,#sec-vs::after{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(232,198,74,.22),transparent 65%)}
+#sec-vs::after{right:auto;left:-200px;top:auto;bottom:-220px;background:radial-gradient(circle,rgba(10,10,10,.06),transparent 65%)}
+.whogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.qcloud{position:relative;padding:28px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 70px -40px rgba(0,0,0,.35)}
+.qcloud::before{content:"Example: a café's most-asked questions in a week";display:block;margin-bottom:16px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.qcloud ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qcloud li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:16px 16px 16px 6px;background:#f5f5f4;font-size:15px}
+.qcloud li:nth-child(even){margin-left:22px}
+.qcloud li b{flex:none;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#0a0a0a;color:#fff}
+.qcloud .qfoot{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.qcloud .qfoot i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e8c64a;color:#0a0a0a;font-weight:800;font-size:13px}
+@media(max-width:860px){.whogrid{grid-template-columns:1fr;gap:32px}}
+.hxwel{margin:2px 0 8px;padding:16px;border-radius:20px;background:#fff;border:1px solid #ececec;box-shadow:0 10px 30px -18px rgba(0,0,0,.25);text-align:center;position:relative;overflow:hidden}
+.hxwel::before{content:"";position:absolute;inset:0 0 auto;height:48px;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.22) 1px,transparent 1.6px) 0 0/14px 14px,linear-gradient(135deg,#3a3a3a,#0a0a0a)}
+.hxwel .hxm{position:relative;margin:18px auto 0;width:52px;height:52px;box-shadow:0 0 0 4px #fff,0 0 0 6px #e8c64a}
+.hxwel b{display:block;margin-top:10px;font-size:15.5px}
+.hxwel p{color:#5c5c5c;font-size:13.5px;margin-top:2px}
+.hxwel ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+.hxwel li{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#f3f3f1}
+.hxwel li::before{content:"";width:6px;height:6px;border-radius:50%;background:#e8c64a}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "hXe", "url": "https://hxe-ai.hxeai-sg.workers.dev/", "email": "hxeai.sg@gmail.com", "sameAs": ["https://www.instagram.com/hxeai.sg/"], "areaServed": "SG", "description": "Custom websites with an AI assistant built in, for cafés and small businesses in Singapore."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will it give customers wrong answers?", "acceptedAnswer": {"@type": "Answer", "text": "It only answers from the information you approve. If it isn't sure, it says so and passes the chat to your staff."}}, {"@type": "Question", "name": "I don't have a website. Can I still use it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can design one for you in your style, with the chat built in. Or skip the website: customers can scan a QR code on your tables, or tap the link in your Instagram bio. WhatsApp replies are coming soon."}}, {"@type": "Question", "name": "Can I choose how my website and chatbot look?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your colours, fonts, logo, photos, and your chat assistant's name and greeting. Try a few looks in the design studio."}}, {"@type": "Question", "name": "Can my staff still reply on WhatsApp themselves?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WhatsApp replies are coming soon. When they launch, your number keeps working on the WhatsApp Business app, so staff can jump into any chat."}}, {"@type": "Question", "name": "What about my customers' data?", "acceptedAnswer": {"@type": "Answer", "text": "Chats are used only to answer customers and build your report. We follow Singapore's PDPA."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Plans start from S$69 a month, and every plan includes an owner report. You can also build your own plan from add-ons, or pay a one-time fee if you'd rather own it. See the pricing page for details."}}, {"@type": "Question", "name": "How much is a website?", "acceptedAnswer": {"@type": "Answer", "text": "S$490 one-time, or S$45 a month for 12 months, on top of your plan. That covers a café website in your style with Home, Menu, Book and Visit pages and the chat built in. If you already have a website, we add the chat to it for free."}}]}]</script>
 </head>
@@ -1154,6 +1179,7 @@ select option:disabled{opacity:.45;cursor:default}
 
 <section class="band" id="sec-features">
   <div class="wrap">
+    <p class="eyebrow">What it does</p>
     <h2>One assistant, four jobs</h2>
     <div class="grid4">
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></div><h3>Answers customers</h3><p>Menu, prices, hours, halal, pets. Only from information you approve. Questions it can't answer go to you, and once you answer, it knows next time.</p></div>
@@ -1184,10 +1210,13 @@ select option:disabled{opacity:.45;cursor:default}
 </section>
 
 <section class="band" id="sec-who">
-  <div class="wrap">
+  <div class="wrap whogrid"><div>
+    <p class="eyebrow">Who it's for</p>
     <h2>Built for small businesses that answer the same questions all day</h2>
     <p class="lead" style="margin-top:16px">We're starting with cafés and F&amp;B, and setting up other trades on request.</p>
     <div class="tags"><span class="on">Cafés</span><span class="on">Restaurants</span><span class="on">Home bakers</span><span>Bakeries and cake shops</span><span>Salons and spas</span><span>Retail shops</span><span>Online stores</span><span>Tuition centres</span></div>
+  </div>
+  <div class="qcloud" aria-label="Example: questions one café got in a week"><ul><li>Are you open today?<b>×38</b></li><li>Do you have oat milk?<b>×21</b></li><li>Can I book for 6 on Saturday?<b>×17</b></li><li>Is it halal?<b>×14</b></li><li>Any nut-free cakes?<b>×9</b></li></ul><p class="qfoot"><i>hX</i>Answered for them, any time, from their own menu and hours.</p></div>
   </div>
 </section>
 
@@ -1452,7 +1481,7 @@ select option:disabled{opacity:.45;cursor:default}
 <span class="hxnudge" id="hxNudge" hidden>Questions about hXe? Ask me</span>
 <div class="hxp" id="hxPanel" role="dialog" aria-label="Chat with the hXe assistant">
   <div class="hxh"><span class="hxm">h<i>X</i>e</span><div><b>hXe assistant</b><small id="hxSt">Ask about features, pricing or setup</small></div><button type="button" id="hxClose" aria-label="Close chat">×</button></div>
-  <div class="hxmsgs" id="hxMsgs" aria-live="polite"></div>
+  <div class="hxmsgs" id="hxMsgs" aria-live="polite"><div class="hxwel" aria-hidden="true"><span class="hxm">h<i>X</i>e</span><b>Hi, I'm the hXe assistant</b><p>Ask about features, pricing or getting set up.</p><ul><li>Replies in seconds</li><li>Knows our plans</li><li>Hands you to the team</li></ul></div></div>
   <div class="hxqc" id="hxQc"></div>
   <form class="hxsend" id="hxSend"><label for="hxQ" class="sr">Message</label><input id="hxQ" autocomplete="off" placeholder="Ask anything about hXe…"><button aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 20 21 12 3 4v6l12 2-12 2z" fill="currentColor"/></svg></button></form>
   <p class="hxft">Instant answers. For anything else: <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a></p>
