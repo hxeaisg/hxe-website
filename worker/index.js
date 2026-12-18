@@ -8,6 +8,7 @@ import { loginPage, messagePage, invitePage, adminPage, dashboardPage, securityH
 import { buildProfile, cafeSystemPrompt, cafeTool, cafePage, embedJs } from "./cafe.js";
 import { ownerApi } from "./owner.js";
 import { customerApi } from "./orders.js";
+import { demoProfile, demoSeed, demoAssets, DEMO_SHIM } from "./demo.js";
 
 //   POST /api/chat  -> the sample café's assistant (homepage demo and cafe.html)
 //   POST /api/hxe   -> the "Ask hXe" assistant, used when its built-in answers don't cover a question
@@ -474,37 +475,16 @@ async function draftSite(req, env) {
   return new Response(cafePage(nonce, prof, { draft: true }), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }
 
-// The sample café on hXe's own website, built with the same page every café gets.
-const DEMO_INFO = JSON.stringify({
-  answers: [
-    { title: "Business details", lines: ["Type: Café", "Address: 12 Sample Street, #01-01, Singapore", "Phone / WhatsApp: 91234567", "Website / Instagram: @pandanandco"] },
-    { title: "Your café's vibe", lines: ["Ambience: Green and tropical, Cosy and warm", "Crowd: Office crowd, People working on laptops, Families with kids", "Known for: Coffee, Local favourites (kaya toast, kopi), Cakes and bakes", "Signature item: Pandan latte", "Our story: Started by friends", "Home page leads with: Order online",
-      "Site intro: We're a neighbourhood café that started as two friends and a pandan plant. Come for a pandan latte and kaya toast, stay for a slice of ondeh-ondeh cake."] },
-    { title: "Website and branding", lines: ["Theme: Pandan (green and cream)", "Font style: Classic (elegant serif headings)", "Assistant name: Pandan & Co."] },
-    { title: "Opening hours and location", lines: ["Monday: closed", "Tuesday: 08:00 to 18:00", "Wednesday: 08:00 to 18:00", "Thursday: 08:00 to 18:00", "Friday: 08:00 to 18:00", "Saturday: 08:00 to 18:00", "Sunday: 08:00 to 18:00", "Nearest MRT: 2 minutes' walk from the MRT", "Parking: Street parking nearby"] },
-    { title: "Menu and allergens", lines: [
-      "- Pandan latte ($7): Espresso, house-made pandan syrup, steamed milk | Allergens: Dairy",
-      "- Flat white ($6.5): Double shot with silky milk | Allergens: Dairy",
-      "- Kaya toast set ($6): Kaya and butter toast, two soft-boiled eggs, kopi | Allergens: Gluten, Dairy, Egg, Soy",
-      "- Chicken pesto sandwich ($13.9): Grilled chicken, basil pesto, sourdough | Allergens: Nuts, Dairy, Gluten",
-      "- Ondeh-ondeh cake slice ($7.5): Pandan sponge, gula melaka, coconut | Allergens: Gluten, Egg, Dairy",
-      "- Prawn laksa pasta ($16.9): Spicy laksa cream with tiger prawns | Allergens: Shellfish, Fish, Gluten, Dairy, Soy",
-      "- Sesame peanut noodle salad ($12.5): Cold noodles, cucumber, peanut sauce | Allergens: Peanuts, Sesame, Soy, Gluten"] },
-    { title: "Policies, tone and handover", lines: ["Halal status: Not halal-certified, no pork or lard", "Pets: Welcome at outdoor tables", "Wi-Fi: Free", "Laptops: Welcome on weekdays", "Payment methods: Cash, PayNow, Visa / Mastercard, Apple Pay / Google Pay", "Milk alternatives: Oat", "Milk alternative charge: +$0.80"] },
-    { title: "Reservations", lines: ["Takes reservations: Yes"] },
-  ],
-  settings: { orders: { on: true, pickup: true, dinein: true, counter: true, paynow: { type: "mobile", id: "91234567", name: "Pandan and Co" } }, bookings: { on: true } },
-  overrides: { faq: [
-    { q: "Can I bring my dog?", a: "Yes, dogs are welcome at our outdoor tables, and we'll bring a water bowl." },
-    { q: "Do you have oat milk?", a: "Yes, any coffee can be made with oat milk for +$0.80." },
-    { q: "Can I order a whole cake?", a: "Yes, our 8-inch ondeh-ondeh cake serves 10 to 12. Order 3 days ahead." },
-  ] },
-});
+// The sample owner dashboard: the real dashboard page, answered from sample data in the browser.
+function demoDashboard(origin) {
+  const nonce = randomToken(16);
+  const me = { id: "u1", name: "Sam Tan", email: "sam@pandanandco.sg", role: "owner" };
+  return html(dashboardPage(nonce, me, null, { seed: demoSeed(), assets: demoAssets(origin), shim: DEMO_SHIM }), nonce);
+}
+
 function demoSite() {
   const nonce = randomToken(16);
-  const prof = buildProfile({ name: "Pandan & Co.", slug: "pandan-and-co", info: DEMO_INFO });
-  prof.popular = ["Pandan latte", "Kaya toast set"];
-  return new Response(cafePage(nonce, prof, { demo: true }), {
+  return new Response(cafePage(nonce, demoProfile(), { demo: true }), {
     headers: {
       ...securityHeaders(nonce),
       "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'`,
@@ -705,6 +685,7 @@ export default {
       try { return await cafeSite(req, env, cm[1]); } catch (e) { console.error("cafe page", String(e && e.stack || e)); return json({ error: true }, 500); }
     }
     if (pathname === "/demo") return demoSite();
+    if (pathname === "/demo/dashboard") return demoDashboard(new URL(req.url).origin);
     if (pathname === "/embed.js") return new Response(embedJs(new URL(req.url).origin), { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" } });
     if (/^\/api\/(order|book|track(\/(paid|cancel|feedback))?)$/.test(pathname)) {
       if (!env.DB) return json({ error: "not_configured" }, 503);

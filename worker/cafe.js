@@ -254,7 +254,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 h1,h2,h3,.hf{letter-spacing:${fo.ls};line-height:1.05;font-weight:${fo.w};text-wrap:balance${fo.head ? ";font-family:" + fo.head : ""}}${fo.body ? `
 body{font-family:${fo.body}}` : ""}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
-.pv{background:#0a0a0a;color:#fff;text-align:center;font-size:13.5px;padding:9px 16px}
+.pv{background:#0a0a0a;color:#fff;text-align:center;font-size:13.5px;padding:9px 16px}.pv a{color:#fff;font-weight:600;text-underline-offset:3px;white-space:nowrap}
 .notice{background:var(--g);color:var(--on);text-align:center;font-size:14.5px;font-weight:500;padding:10px 16px}
 .item.sold{opacity:.55}.sold-t{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--bg)}
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -441,7 +441,7 @@ $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent
   const aboutSec = aboutRows.length || p.intro ? `<section class="s tint" id="about"><div class="wrap"><p class="eye">Say hello</p><h2>About us</h2>${p.intro ? `<p class="intro">${esc(p.intro)}</p>` : ""}<div class="good">${aboutRows.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : "";
   const body = embed
     ? `<body class="embed">${chat}`
-    : `<body>${preview ? `<div class="pv">Preview: only you and the hXe team can see this until the café goes live.</div>` : ""}${demo ? `<div class="pv">A sample café, built the way we build yours. Nothing you do here is sent.</div>` : ""}${draft ? `<div class="pv">Draft made from your answers so far. We'll polish it with you before launch.</div>` : ""}${p.notice ? `<div class="notice">${esc(p.notice)}</div>` : ""}
+    : `<body>${preview ? `<div class="pv">Preview: only you and the hXe team can see this until the café goes live.</div>` : ""}${demo ? `<div class="pv">A sample café, built the way we build yours. Nothing you do here is sent. <a href="/demo/dashboard">See the owner's side</a></div>` : ""}${draft ? `<div class="pv">Draft made from your answers so far. We'll polish it with you before launch.</div>` : ""}${p.notice ? `<div class="notice">${esc(p.notice)}</div>` : ""}
 <header><div class="wrap"><span class="mk">${esc(initials(p.name))}</span><span class="nm">${esc(p.name)}</span>
 <nav>${aboutSec ? `<a href="#about">About</a>` : ""}<a href="#menu">Menu</a><a href="#visit">Visit</a>${p.good.length ? `<a href="#good">Good to know</a>` : ""}${(p.faq || []).length ? `<a href="#faq">Questions</a>` : ""}</nav></div></header>${trackerBar}
 <main>

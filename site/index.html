@@ -1061,6 +1061,7 @@ select option:disabled{opacity:.45;cursor:default}
 .hxwel ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
 .hxwel li{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#f3f3f1}
 .hxwel li::before{content:"";width:6px;height:6px;border-radius:50%;background:#e8c64a}
+.cap a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "hXe", "url": "https://hxe-ai.hxeai-sg.workers.dev/", "email": "hxeai.sg@gmail.com", "sameAs": ["https://www.instagram.com/hxeai.sg/"], "areaServed": "SG", "description": "Custom websites with an AI assistant built in, for cafés and small businesses in Singapore."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will it give customers wrong answers?", "acceptedAnswer": {"@type": "Answer", "text": "It only answers from the information you approve. If it isn't sure, it says so and passes the chat to your staff."}}, {"@type": "Question", "name": "I don't have a website. Can I still use it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can design one for you in your style, with the chat built in. Or skip the website: customers can scan a QR code on your tables, or tap the link in your Instagram bio. WhatsApp replies are coming soon."}}, {"@type": "Question", "name": "Can I choose how my website and chatbot look?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your colours, fonts, logo, photos, and your chat assistant's name and greeting. Try a few looks in the design studio."}}, {"@type": "Question", "name": "Can my staff still reply on WhatsApp themselves?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WhatsApp replies are coming soon. When they launch, your number keeps working on the WhatsApp Business app, so staff can jump into any chat."}}, {"@type": "Question", "name": "What about my customers' data?", "acceptedAnswer": {"@type": "Answer", "text": "Chats are used only to answer customers and build your report. We follow Singapore's PDPA."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Plans start from S$69 a month, and every plan includes an owner report. You can also build your own plan from add-ons, or pay a one-time fee if you'd rather own it. See the pricing page for details."}}, {"@type": "Question", "name": "How much is a website?", "acceptedAnswer": {"@type": "Answer", "text": "S$490 one-time, or S$45 a month for 12 months, on top of your plan. That covers a café website in your style with Home, Menu, Book and Visit pages and the chat built in. If you already have a website, we add the chat to it for free."}}]}]</script>
 </head>
@@ -1108,7 +1109,7 @@ select option:disabled{opacity:.45;cursor:default}
 
     </div>
     <div class="dev">
-      <p class="cap">Owner's end</p>
+      <p class="cap">Owner's end · <a href="/demo/dashboard" target="_blank" rel="noopener" data-dash>try the sample dashboard</a></p>
       <div class="phone" aria-label="Owner's report app for the sample café">
         <div class="screen">
           <div class="bar"><div class="av" style="font-size:12px;letter-spacing:-.04em">hXe</div><div style="flex:1"><b>Owner reports</b><small>Pandan &amp; Co. · sample café</small></div><button type="button" id="oReplay" class="rp" aria-label="Replay the owner tour">Replay</button></div>
@@ -1268,7 +1269,7 @@ select option:disabled{opacity:.45;cursor:default}
     <div class="offer"><span class="tag">Founding cafés</span><p>The first 3 cafés get their website for <b>S$290</b> (usually S$490) and <b>50% off</b> their first 3 months.</p></div>
     <h2>See your café's site before you pay anything</h2>
     <p class="lead">Answer a few questions, tap <b>See a draft of my site</b>, and we'll take it from there. It takes about 10 minutes.</p>
-    <div class="ctas"><button type="button" class="btn" data-onb>Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn ghost" href="#mockup" data-sample>Try a sample café</a></div>
+    <div class="ctas"><button type="button" class="btn" data-onb>Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn ghost" href="#mockup" data-sample>Try a sample café</a><a class="btn ghost" href="/demo/dashboard" target="_blank" rel="noopener" data-dash>See the owner's dashboard</a></div>
     <ul class="promise"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Month to month, cancel with 30 days' notice</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your content and customer data stay yours</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You sign off your menu and allergen info before launch</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Questions? Tap <b>Ask hXe</b> or message us on Instagram</span></li></ul>
   </div>
 </section>
@@ -2028,6 +2029,8 @@ onb.addEventListener('close',()=>{revBack();obPrev=-1});
 const onOwnSite=/^https?:$/.test(location.protocol)&&!/claude|anthropic|localhost$/.test(location.hostname)||location.hostname==='localhost'&&location.port==='8799';
 /* the sample café lives at /demo on hXe's own site */
 if(onOwnSite)document.querySelectorAll('[data-sample]').forEach(a=>{a.href='/demo';a.target='_blank';a.rel='noopener'});
+if(!onOwnSite)document.querySelectorAll('[data-dash]').forEach(a=>{a.href='https://hxe-ai.hxeai-sg.workers.dev/demo/dashboard'});
+if(location.hash==='#get-started')setTimeout(()=>{const o=document.querySelector('[data-onb]');if(o)o.click()},400);
 $('sendDirectRow').hidden=!onOwnSite;$('altLbl').hidden=!onOwnSite;
 $('sendHxe').addEventListener('click',async()=>{const b=$('sendHxe'),err=$('sendErr');err.hidden=true;
  const email=$('o_email').value.trim(),phone=$('o_phone').value.trim();

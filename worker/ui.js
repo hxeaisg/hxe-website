@@ -367,7 +367,7 @@ dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two2 input{width:100%}
 .err2{color:#b42a18;font-size:13.5px}
 /* owner dashboard sections */
-.support{background:#fff4d6;color:#5c4200;text-align:center;font-size:14px;padding:10px 16px}.support a{font-weight:600}
+.support{background:#fff4d6;color:#5c4200;text-align:center;font-size:14px;padding:10px 16px}.support.demo{background:#0a0a0a;color:#fff}.who .btn{white-space:nowrap}@media(max-width:520px){.who a.btn .lbl{display:none}.who a.btn{padding:0 12px}}.btn.dark{background:var(--ink);color:#fff}.support a{font-weight:600}
 .tabs2{position:sticky;top:63px;z-index:15;display:flex;gap:4px;margin:30px 0 0;padding:5px;background:var(--soft);border-radius:16px;overflow-x:auto;scrollbar-width:none}
 .tabs2 button{flex:1;min-width:max-content;height:42px;padding:0 16px;border:0;border-radius:12px;background:none;font-weight:550;font-size:14.5px;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s}
 .tabs2 button[hidden]{display:none}.tabs2 button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -551,7 +551,7 @@ if(r.ok){location.href=r.d.next||'/';return}busy(go,false);showErr(err,r.d.messa
 const appBar = (user, tag) => `<header class="bar">${LOGO}${tag ? `<span class="tag">${tag}</span>` : ""}
 <div class="who"><span>${esc(user.email)}</span><span class="av" aria-hidden="true">${esc((user.name || user.email || "?").trim()[0].toUpperCase())}</span>
 <button class="btn ghost sm" id="out" type="button">${icon("out", 16)}<span class="lbl">Log out</span></button></div></header>`;
-const LOGOUT_JS = `$('out').onclick=async()=>{await post('/auth/logout');location.href='/login'};
+const LOGOUT_JS = `if($('out'))$('out').onclick=async()=>{await post('/auth/logout');location.href='/login'};
 const TOAST_IC={ok:'<path d="M5.5 12.5l4 4 9-9.5"/>',err:'<path d="M12 7.5v5.5M12 16.6v.4"/><circle cx="12" cy="12" r="9"/>',new:'<path d="M6.5 16v-4.5a5.5 5.5 0 0111 0V16l1.5 2h-14zM10 20.5a2 2 0 004 0"/>'};const toast=(m,k)=>{m=String(m||'');k=k||(/^new (order|booking)/i.test(m)?'new':/^(could not|couldn|the new passwords|add their|add a caf|your current|alerts are blocked|this browser|that )|not right|blocked|failed|isn.t|can.t|don.t|too many|sorry|check the/i.test(m)?'err':'ok');let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');if(t.showPopover)t.popover='manual';document.body.append(t)}const cut=m.indexOf('. '),title=cut>0&&cut<60&&m.length>cut+3?m.slice(0,cut):m.replace(/[.]$/,''),body=cut>0&&cut<60&&m.length>cut+3?m.slice(cut+2):'';t.className='toast '+k;t.textContent='';const ic=document.createElement('span');ic.className='ti';ic.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TOAST_IC[k]+'</svg>';const tx=document.createElement('span');tx.className='tx';const b=document.createElement('b');b.textContent=title;tx.append(b);if(body){const s=document.createElement('span');s.textContent=body;tx.append(s)}t.append(ic,tx);try{if(t.showPopover){if(t.matches(':popover-open'))t.hidePopover();t.showPopover()}}catch(e){}void t.offsetWidth;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),body||k==='err'?4200:2600)};`;
 const PLUS14 = icon("plus", 14);
 
@@ -730,15 +730,17 @@ load();`,
 
 const TOUR_ICONS = JSON.stringify(Object.fromEntries(["store", "spark", "inbox", "cal", "edit", "chart", "shield", "eye", "bag"].map((k) => [k, icon(k, 34)]))).replace(/</g, "\\u003c");
 
-export const dashboardPage = (nonce, user, supportCafe = null) =>
+// demo: { seed, assets, shim } turns this into the sample dashboard at /demo/dashboard (see demo.js)
+export const dashboardPage = (nonce, user, supportCafe = null, demo = null) =>
   page({
     title: "Dashboard",
     nonce,
-    body: `${appBar(user, supportCafe ? "Support view" : "")}
+    body: `${demo ? `<header class="bar">${LOGO}<span class="tag">Sample</span><div class="who"><a class="btn ghost sm" href="/demo" aria-label="The café's site">${icon("store", 16)}<span class="lbl">The café's site</span></a><a class="btn sm dark" href="/#get-started">Get started</a></div></header>
+<div class="support demo">A sample dashboard for Pandan &amp; Co., a pretend café. Tap anything: nothing here is real, saved or sent. New orders arrive while you look around.</div>` : appBar(user, supportCafe ? "Support view" : "")}
 ${supportCafe ? `<div class="support">You're seeing this café's dashboard as its owner does. <a href="/admin">Back to admin</a></div>` : ""}
 <main class="main">
 <div class="hello"><div><p id="hi" class="muted" style="margin:0 0 4px">Hello</p><h1 id="cn">Your café</h1></div>
-<div class="acts"><span class="pill" id="st">Loading</span><a class="btn ghost sm" id="site" href="#" target="_blank" rel="noopener" hidden>${icon("store", 16)}<span class="lbl">My website</span></a><button type="button" class="btn ghost sm" id="tourBtn">${icon("spark", 16)}<span class="lbl">Tour</span></button></div></div>
+<div class="acts"><span class="pill" id="st">Loading</span><a class="btn ghost sm" id="site" href="#" target="_blank" rel="noopener" hidden>${icon("store", 16)}<span class="lbl">My website</span></a><button type="button" class="btn ghost sm" id="tryBtn">${icon("inbox", 16)}<span class="lbl">Try your assistant</span></button><button type="button" class="btn ghost sm" id="tourBtn">${icon("spark", 16)}<span class="lbl">Tour</span></button></div></div>
 <section class="hero" id="hero" hidden><span class="glow"></span><h2 id="hh"></h2><p id="hp"></p>
 <div class="track" aria-label="Progress"><div id="t1">Setting up</div><div id="t2">Free pilot</div><div id="t3">Live</div></div></section>
 <section class="getready" id="setup" hidden aria-labelledby="setupH"><div class="sh"><div><h2 id="setupH">Get your café ready</h2><p class="muted small">Finish these and hXe switches your website on for customers.</p></div><b class="pct" id="pctN"></b></div>
@@ -837,7 +839,9 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="db" style="display:grid;gap:12px;justify-items:center;text-align:center"><p class="muted small" id="lkSub"></p><div class="pnq" id="lkQr"></div><input id="lkUrl" readonly style="width:100%"><button type="button" class="btn" id="lkCopy"><span class="lbl">Copy link</span></button></div></dialog>
 <dialog id="dV" class="viewer" aria-labelledby="dVt"><div class="vh"><h2 id="dVt">Your website</h2><div class="vseg" id="vSize" role="group" aria-label="Preview size"><button type="button" data-v="phone" aria-pressed="true">Phone</button><button type="button" data-v="wide" aria-pressed="false">Wide</button></div><a class="btn ghost xs" id="vOpen" target="_blank" rel="noopener">Open in new tab</a><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div><div class="vb"><iframe id="vFrame" title="Your website"></iframe></div></dialog>`,
     script: `try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}
+${demo ? `window.__DEMO=${JSON.stringify({ seed: demo.seed, assets: demo.assets }).replace(/</g, "\\u003c")};(()=>{${demo.shim}})();` : ""}
 ${JS_BASE}${LOGOUT_JS}${greet}
+const SITE=s=>${demo ? "'/demo'" : "'/c/'+s"};
 $('hi').textContent=g+${JSON.stringify(user.name ? ", " + user.name.split(" ")[0] : "").replace(/</g, "\\u003c")};
 const CAFE=${JSON.stringify(supportCafe || "")};const Q=CAFE?'&cafe='+encodeURIComponent(CAFE):'';
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
@@ -917,7 +921,7 @@ const nIn=D.inbox.length,nBk=D.bookings.filter(b=>b.status==='new').length;$('kI
 const load=async(all=true)=>{const r=await fetch('/api/owner/data?days='+days+Q,{credentials:'same-origin'});if(r.status===401){location.href='/login';return}
 if(!r.ok){toast('Could not load your dashboard');return}D=await r.json();const c=D.cafe;
 $('cn').textContent=c.name;const S={setup:'Being set up',pilot:'Free pilot',active:'Live',paused:'Paused'},P={starter:'Starter',growth:'Growth',pro:'Pro',custom:'Build your own'};
-$('st').textContent=(S[c.status]||c.status)+' · '+(P[c.plan]||c.plan);$('st').className='pill '+c.status;$('site').href='/c/'+c.slug;$('site').hidden=false;
+$('st').textContent=(S[c.status]||c.status)+' · '+(P[c.plan]||c.plan);$('st').className='pill '+c.status;$('site').href=SITE(c.slug);$('site').hidden=false;
 const step={setup:1,pilot:2,active:3,paused:2}[c.status]||1;['t1','t2','t3'].forEach((id,i)=>$(id).classList.toggle('on',i<step));
 const H={setup:["We're setting up your assistant","Check your website and info below. We'll switch it on for customers when you're happy."],paused:["Your assistant is paused","Message hXe when you'd like to turn it back on."]}[c.status];
 $('hero').hidden=!H;if(H){$('hh').textContent=H[0];$('hp').textContent=H[1]}
@@ -933,7 +937,7 @@ const dW=$('dW'),dT=$('dT'),dL=$('dL'),dV=$('dV');
 /* website pop-up */
 const vSize=v=>{dV.classList.toggle('phone',v==='phone');$('vSize').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))};
 $('vSize').querySelectorAll('button').forEach(b=>b.onclick=()=>vSize(b.dataset.v));
-const openSite=()=>{const u='/c/'+D.cafe.slug;$('vOpen').href=u;$('vFrame').src=u;vSize('phone');dV.showModal();if(!D.setup.site){D.setup.site=true;renderSetup();prog('site')}};
+const openSite=()=>{const u=SITE(D.cafe.slug);$('vOpen').href=u;$('vFrame').src=u;vSize('phone');dV.showModal();if(!D.setup.site){D.setup.site=true;renderSetup();prog('site')}};
 dV.addEventListener('close',()=>{$('vFrame').src='about:blank'});
 $('site').onclick=e=>{e.preventDefault();openSite()};
 /* allergen sign-off */
@@ -946,7 +950,7 @@ if(r.ok){D.setup.allergens=r.d.allergens;dL.close();renderSetup();toast('Allerge
 /* test chat */
 let tMsgs=[];const tLog=$('tLog');
 const tHello=()=>{tMsgs=[];tLog.textContent='';tLog.append(el('div','Try: "Are you open on Sunday?" or "Is there anything without nuts?"','tm a hint'))};
-const openTest=()=>{tHello();$('tIn').value='';dT.showModal();setTimeout(()=>$('tIn').focus(),80)};
+const openTest=()=>{tHello();$('tIn').value='';dT.showModal();setTimeout(()=>$('tIn').focus(),80)};$('tryBtn').onclick=openTest;
 $('tF').onsubmit=async e=>{e.preventDefault();const q=$('tIn').value.trim();if(!q)return;if(!tMsgs.length)tLog.textContent='';
 tMsgs.push({role:'user',content:q});tLog.append(el('div',q,'tm u'));$('tIn').value='';const w=el('div','Thinking…','tm a');tLog.append(w);tLog.scrollTop=tLog.scrollHeight;busy($('tGo'),true);
 const r=await post('/api/chat',{cafe:D.cafe.slug,messages:tMsgs.slice(-12),test:true});busy($('tGo'),false);
