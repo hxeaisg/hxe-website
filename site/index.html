@@ -976,7 +976,47 @@ nav.hide{transform:translateY(-100%)}
 .draftd iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .draftd .dload{position:absolute;inset:0;display:grid;place-items:center;color:#737373;font-size:15px;text-align:center;padding:20px}
 @media(max-width:700px){.draftd{width:100vw;height:100dvh;border-radius:0}}
-.svibe{display:flex;flex-wrap:wrap;gap:6px}.svibe button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}.svibe button[aria-pressed=true]{background:#fff;color:#0a0a0a;border-color:#fff}</style>
+.svibe{display:flex;flex-wrap:wrap;gap:6px}.svibe button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}.svibe button[aria-pressed=true]{background:#fff;color:#0a0a0a;border-color:#fff}.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;font-size:14px;color:var(--muted)}
+.trust li,.promise li{display:flex;align-items:center;gap:7px}.trust svg,.promise svg{width:16px;height:16px;flex:none;color:#4ade80}
+.band.soft{background:#f6f5f2}
+.save{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.fine{font-size:13px;color:var(--muted);margin-top:16px;max-width:60ch}.fine a{color:inherit}
+.calc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:18px;box-shadow:0 20px 50px rgba(0,0,0,.06)}
+.cr{display:grid;gap:8px}.cr span{display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}.cr b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cr input{width:100%;accent-color:#0a0a0a;height:24px}
+.cout{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cout>div{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid}
+.cout small{color:var(--muted);font-size:13px}.cout b{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cout span{font-size:13px;color:var(--muted)}
+.cout>div:first-child b{color:#b42318}
+.cres{font-size:16px;margin:0}.cres b{font-variant-numeric:tabular-nums}
+.calc .btn{justify-self:start;gap:8px}.endc .btn{gap:8px}.calc .btn svg,.hbtns .btn svg,.endc .btn svg{width:18px;height:18px}
+.vsw{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:20px}
+.vs{width:100%;border-collapse:collapse;min-width:760px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.vs tbody tr:last-child th,.vs tbody tr:last-child td{border-bottom:0}
+.vs thead th{font-size:14px;color:var(--muted);font-weight:600}
+.vs tbody th{font-weight:500;width:24%}
+.vs td{color:var(--muted)}
+.vs .me{background:#0a0a0a;color:#fff;font-weight:600}
+.vs thead .me{color:#fff;font-size:16px;border-radius:0}
+.endc{display:grid;gap:18px;justify-items:start}
+.endc h2{max-width:18ch}
+.offer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border:1px solid #333;border-radius:999px;padding:8px 18px 8px 8px;font-size:15px}
+.offer p{margin:0}.offer .tag{background:#fde68a;color:#0a0a0a;font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px}
+.promise{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;color:var(--muted);font-size:15px}
+.foot{padding-block:56px 28px}
+footer .fgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:28px;font-size:15px;color:var(--ink)}
+footer .fcol a,footer .fcol .flink{margin:0;padding:3px 0;display:inline-block;justify-self:start}
+.fcol{display:grid;gap:10px;align-content:start;font-size:15px;line-height:1.4}
+.fcol b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fgrid a,.flink{color:var(--ink);text-decoration:none;opacity:.85;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer}.fgrid a:hover,.flink:hover{opacity:1;text-decoration:underline}
+.fb p{color:var(--muted);font-size:15px;max-width:30ch;margin-top:10px}
+.flogo{font-size:34px;font-weight:700;letter-spacing:-.05em}.flogo i{font-style:normal;-webkit-text-stroke:1.4px var(--ink);color:transparent}
+footer .fsmall{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media(max-width:860px){.save{grid-template-columns:minmax(0,1fr)}footer .fgrid{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}.promise{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.cout{grid-template-columns:minmax(0,1fr)}.offer{border-radius:18px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "hXe", "url": "https://hxe-ai.hxeai-sg.workers.dev/", "email": "hxeai.sg@gmail.com", "sameAs": ["https://www.instagram.com/hxeai.sg/"], "areaServed": "SG", "description": "Custom websites with an AI assistant built in, for cafés and small businesses in Singapore."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will it give customers wrong answers?", "acceptedAnswer": {"@type": "Answer", "text": "It only answers from the information you approve. If it isn't sure, it says so and passes the chat to your staff."}}, {"@type": "Question", "name": "I don't have a website. Can I still use it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can design one for you in your style, with the chat built in. Or skip the website: customers can scan a QR code on your tables, or tap the link in your Instagram bio. WhatsApp replies are coming soon."}}, {"@type": "Question", "name": "Can I choose how my website and chatbot look?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your colours, fonts, logo, photos, and your chat assistant's name and greeting. Try a few looks in the design studio."}}, {"@type": "Question", "name": "Can my staff still reply on WhatsApp themselves?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WhatsApp replies are coming soon. When they launch, your number keeps working on the WhatsApp Business app, so staff can jump into any chat."}}, {"@type": "Question", "name": "What about my customers' data?", "acceptedAnswer": {"@type": "Answer", "text": "Chats are used only to answer customers and build your report. We follow Singapore's PDPA."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Plans start from S$69 a month, and every plan includes an owner report. You can also build your own plan from add-ons, or pay a one-time fee if you'd rather own it. See the pricing page for details."}}, {"@type": "Question", "name": "How much is a website?", "acceptedAnswer": {"@type": "Answer", "text": "S$490 one-time, or S$45 a month for 12 months, on top of your plan. That covers a café website in your style with Home, Menu, Book and Visit pages and the chat built in. If you already have a website, we add the chat to it for free."}}]}]</script>
 </head>
 <body>
 <nav class="dark">
@@ -994,7 +1034,8 @@ nav.hide{transform:translateY(-100%)}
       <div class="biglogo" aria-label="hXe">h<i>X</i>e</div>
       <h1>Custom websites with an AI assistant built in</h1>
       <p class="lead">We design your website in your style and build in an AI chatbot that answers customers 24/7, on your site and a table QR code. It takes orders and bookings, and reports back to you.</p>
-      <div class="ctas hbtns"><button type="button" class="btn" data-jump="sec-how">How it works <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><button type="button" class="btn ghost" data-jump="sec-who">Who it's for <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
+      <div class="ctas hbtns"><button type="button" class="btn" data-onb>Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn ghost" href="#mockup" data-sample>Try a sample café</a></div>
+      <ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No commission on your orders</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Month to month, no lock-in</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Live in about a week</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Made in Singapore</li></ul>
     </div>
     <div class="dev">
       <p class="cap">Customer end · a café website we build</p>
@@ -1116,7 +1157,7 @@ nav.hide{transform:translateY(-100%)}
     <div class="where">
       <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><b>Your website</b><span class="samp">One line of code</span></div>
       <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><b>Table QR code</b><span class="samp">No website needed</span></div>
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><b>WhatsApp</b><span class="samp">Your existing number</span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><b>WhatsApp</b><span class="samp">Coming soon</span></div>
     </div>
   </div>
 </section>
@@ -1126,6 +1167,59 @@ nav.hide{transform:translateY(-100%)}
     <h2>Built for small businesses that answer the same questions all day</h2>
     <p class="lead" style="margin-top:16px">We're starting with cafés and F&amp;B, and setting up other trades on request.</p>
     <div class="tags"><span class="on">Cafés</span><span class="on">Restaurants</span><span class="on">Home bakers</span><span>Bakeries and cake shops</span><span>Salons and spas</span><span>Retail shops</span><span>Online stores</span><span>Tuition centres</span></div>
+  </div>
+</section>
+
+<section class="band soft" id="sec-save">
+  <div class="wrap save">
+    <div>
+      <p class="eyebrow">Keep more of every order</p>
+      <h2>A flat monthly fee, not a cut of every order</h2>
+      <p class="lead" style="margin-top:14px">Delivery apps in Singapore typically take 15 to 30% of each order. Every order a customer places with you directly through hXe, for pickup or at the table, is yours to keep.</p>
+      <p class="fine">hXe doesn't deliver. This compares orders customers place with you directly instead of through an app. Commission range: <a href="https://klikit.io/en/learn/food-delivery-commission-fees-singapore-guide" target="_blank" rel="noopener">Klikit, 2026</a>.</p>
+    </div>
+    <div class="calc" id="calc">
+      <label class="cr"><span>Orders a month through apps <b id="cOv">300</b></span><input type="range" id="cO" min="50" max="2000" step="50" value="300"></label>
+      <label class="cr"><span>Average order <b id="cAv">S$15</b></span><input type="range" id="cA" min="5" max="60" step="1" value="15"></label>
+      <label class="cr"><span>App commission <b id="cCv">25%</b></span><input type="range" id="cC" min="15" max="30" step="1" value="25"></label>
+      <div class="cout">
+        <div><small>Commission you pay apps</small><b id="cFee">S$1,125</b><span>a month</span></div>
+        <div><small>hXe Starter, flat</small><b>S$69</b><span>a month</span></div>
+      </div>
+      <p class="cres" id="cRes"></p>
+      <button type="button" class="btn" data-onb>Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sec-vs">
+  <div class="wrap">
+    <p class="eyebrow">How hXe compares</p>
+    <h2>Everything a café needs online, done for you</h2>
+    <div class="vsw"><table class="vs">
+      <thead><tr><th></th><th class="me">hXe</th><th>Delivery apps</th><th>DIY website builder</th><th>Web design agency</th></tr></thead>
+      <tbody>
+        <tr><th>What it costs</th><td class="me">From S$69 a month</td><td>15–30% of each order</td><td>About S$0–200 a month, plus your time</td><td>S$3,000–8,000 up front</td></tr>
+        <tr><th>Your own website, in your style</th><td class="me">Yes</td><td>No, a listing in their app</td><td>Yes, if you build it</td><td>Yes</td></tr>
+        <tr><th>AI that answers customer questions</th><td class="me">Yes, 24/7, from your info</td><td>No</td><td>Usually an add-on</td><td>Usually extra</td></tr>
+        <tr><th>Orders and table QR ordering</th><td class="me">Yes, PayNow or counter</td><td>Delivery and pickup</td><td>Often an add-on</td><td>Usually extra</td></tr>
+        <tr><th>Table bookings</th><td class="me">Yes</td><td>No</td><td>Sometimes</td><td>Usually extra</td></tr>
+        <tr><th>A report on what customers ask and buy</th><td class="me">Yes, every plan</td><td>Sales only</td><td>Basic visits</td><td>No</td></tr>
+        <tr><th>Customer details stay with you</th><td class="me">Yes</td><td>Mostly kept by the app</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th>Set up and kept up to date for you</th><td class="me">Yes</td><td>You manage your listing</td><td>No, you do it</td><td>Setup only</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">Typical figures for Singapore, for comparison only. Delivery apps bring you new customers that hXe doesn't, so many cafés use both. Agency prices: <a href="https://www.digitalmarketingagency.sg/" target="_blank" rel="noopener">digitalmarketingagency.sg</a>.</p>
+  </div>
+</section>
+
+<section class="band dark" id="sec-start">
+  <div class="wrap endc">
+    <div class="offer"><span class="tag">Founding cafés</span><p>The first 3 cafés get their website for <b>S$290</b> (usually S$490) and <b>50% off</b> their first 3 months.</p></div>
+    <h2>See your café's site before you pay anything</h2>
+    <p class="lead">Answer a few questions, tap <b>See a draft of my site</b>, and we'll take it from there. It takes about 10 minutes.</p>
+    <div class="ctas"><button type="button" class="btn" data-onb>Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn ghost" href="#mockup" data-sample>Try a sample café</a></div>
+    <ul class="promise"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Month to month, cancel with 30 days' notice</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your content and customer data stay yours</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You sign off your menu and allergen info before launch</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Questions? Tap <b>Ask hXe</b> or message us on Instagram</span></li></ul>
   </div>
 </section>
 </main>
@@ -1213,7 +1307,7 @@ nav.hide{transform:translateY(-100%)}
   <div class="wrap" style="max-width:860px">
     <h2 style="margin-bottom:22px">Questions owners ask</h2>
     <details><summary>Will it give customers wrong answers?</summary><p>It only answers from the information you approve. If it isn't sure, it says so and passes the chat to your staff.</p></details>
-    <details><summary>I don't have a website. Can I still use it?</summary><p>Yes. We can design one for you in your style, with the chat built in. Or skip the website: customers can scan a QR code on your tables, tap the link in your Instagram bio, or message you on WhatsApp.</p></details>
+    <details><summary>I don't have a website. Can I still use it?</summary><p>Yes. We can design one for you in your style, with the chat built in. Or skip the website: customers can scan a QR code on your tables, or tap the link in your Instagram bio. WhatsApp replies are coming soon.</p></details>
     <details><summary>Can I choose how my website and chatbot look?</summary><p>Yes. Your colours, fonts, logo, photos, and your chat assistant's name and greeting. Try a few looks in the <a href="#mockup">design studio</a>.</p></details>
     <details><summary>Can my staff still reply on WhatsApp themselves?</summary><p>Yes. WhatsApp replies are coming soon. When they launch, your number keeps working on the WhatsApp Business app, so staff can jump into any chat.</p></details>
     <details><summary>What about my customers' data?</summary><p>Chats are used only to answer customers and build your report. We follow Singapore's PDPA.</p></details>
@@ -1302,8 +1396,14 @@ nav.hide{transform:translateY(-100%)}
   </div>
 </section>
 </main>
-<footer class="band dark" style="padding-block:32px">
-  <div class="wrap"><b>hXe · Custom websites and AI chatbots · Singapore</b><span>Instagram: <a href="https://www.instagram.com/hxeai.sg/" target="_blank" rel="noopener">@hxeai.sg</a> · Email: <a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a> · <a href="#privacy">Privacy</a> · The café in the demo is fictional.</span></div>
+<footer class="band dark foot">
+  <div class="wrap fgrid">
+    <div class="fb"><div class="flogo">h<i>X</i>e</div><p>Custom websites with an AI assistant built in, for cafés and small businesses in Singapore.</p></div>
+    <div class="fcol" role="navigation" aria-label="Pages"><b>Pages</b><a href="#home">Home</a><a href="#showcase">Showcase</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="fcol" role="navigation" aria-label="Try it"><b>Try it</b><a href="#mockup" data-sample>Sample café</a><a href="#mockup">Design studio</a><button type="button" class="flink" data-onb>Get started</button><a href="/login">Log in</a></div>
+    <div class="fcol" role="navigation" aria-label="Contact"><b>Contact</b><a href="https://www.instagram.com/hxeai.sg/" target="_blank" rel="noopener">Instagram @hxeai.sg</a><a href="mailto:hxeai.sg@gmail.com">hxeai.sg@gmail.com</a><a href="#privacy">Privacy notice</a></div>
+  </div>
+  <div class="wrap fsmall"><span>© 2026 hXe · Singapore</span><span>The café in the demo is fictional.</span></div>
 </footer>
 
 <dialog class="dd" id="dish" aria-labelledby="dName">
@@ -1773,6 +1873,11 @@ $('draftX').addEventListener('click',()=>$('draftD').close());
 $('introAI').addEventListener('click',async()=>{const b=$('introAI'),m=$('introMsg');if(!onOwnSite){m.textContent='This works on the live hXe website.';return}
  b.disabled=true;m.textContent='Writing…';try{const r=await fetch('/api/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:draftBody('intro')});const d=await r.json();if(!r.ok||!d.intro)throw d;
   $('o_intro').value=d.intro;save();m.textContent=d.ai?'Written by AI from your answers. Change anything you like.':'A starting point from your answers. Change anything you like.'}catch(e){m.textContent=(e&&e.message)||'Couldn\'t write it just now. Try again.'}b.disabled=false});
+/* savings calculator (home) */
+{const sg=n=>'S$'+Math.round(n).toLocaleString('en-SG'),cO=$('cO'),cA=$('cA'),cC=$('cC'),FEE=69;
+ const calc=()=>{const o=+cO.value,a=+cA.value,c=+cC.value,fee=o*a*c/100;$('cOv').textContent=o.toLocaleString('en-SG');$('cAv').textContent='S$'+a;$('cCv').textContent=c+'%';$('cFee').textContent=sg(fee);
+  const be=Math.ceil(FEE/(a*c/100));$('cRes').innerHTML=fee>FEE?'If these orders came to you directly, you\'d keep about <b>'+sg(fee-FEE)+' more a month</b>.':'At this size, a flat plan costs more than the commission. It pays off from about <b>'+be+' direct orders a month</b>.'};
+ [cO,cA,cC].forEach(x=>x.addEventListener('input',calc));calc()}
 const othOn=f=>{const sl=f.querySelector('select');if(sl&&sl.value==='__other')return true;const c=f.querySelector('.othc');return !!(c&&c.checked)};
 const othSync=()=>oform.querySelectorAll('.oth').forEach(t=>{const on=othOn(t.closest('.f'));if(t.hidden===on){t.hidden=!on}});
 oform.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('.f');if(f&&f.querySelector('.oth')){const t=f.querySelector('.oth'),was=t.hidden;othSync();if(was&&!t.hidden)t.focus()}
@@ -1871,6 +1976,8 @@ $('back').addEventListener('click',()=>{if(cur>0)show(cur-1)});
 onb.addEventListener('close',()=>{revBack();obPrev=-1});
 /* send straight to hXe's inbox (only on hXe's own site; the email/Instagram buttons stay as a backup) */
 const onOwnSite=/^https?:$/.test(location.protocol)&&!/claude|anthropic|localhost$/.test(location.hostname)||location.hostname==='localhost'&&location.port==='8799';
+/* the sample café lives at /demo on hXe's own site */
+if(onOwnSite)document.querySelectorAll('[data-sample]').forEach(a=>{a.href='/demo';a.target='_blank';a.rel='noopener'});
 $('sendDirectRow').hidden=!onOwnSite;$('altLbl').hidden=!onOwnSite;
 $('sendHxe').addEventListener('click',async()=>{const b=$('sendHxe'),err=$('sendErr');err.hidden=true;
  const email=$('o_email').value.trim(),phone=$('o_phone').value.trim();
@@ -2199,7 +2306,7 @@ const KB=[
  {k:/book|reserv|reminder|no.?show|table/,a:'hXe takes bookings in the chat, any time of day, and you confirm each one with a tap. WhatsApp reminders before each booking are coming soon. Included from the Growth plan.',acts:['bookings']},
  {k:/report|insight|analytic|data on|missed|dashboard|weekly|\bpos\b|sales|revenue/,a:'Every week you get a short report: questions answered, what customers asked for that you don\'t offer (missed demand), reviews, bookings and no-shows. On Pro, we add sales from your POS exports: revenue, best sellers and busy days.',acts:['reports']},
  {k:/theme|design|\bcustomi[sz]|\bcustom (website|site|design)|colou?r|font|\blooks?\b|brand|\bstyle|logo|personali[sz]e/,a:'Every website we build is made in your style: your colours, fonts, logo and photos. You can also name your chat assistant and choose its greeting. Try a few looks in the design studio, and the sample site changes live.',acts:['mockup']},
- {k:/no website|don.?t have a (web)?site|without a website|need a website|build.*website|make.*website/,a:'You don\'t need one. Customers can scan a QR code on your tables, tap the link in your Instagram bio, or message you on WhatsApp. We can also design a website for you, in your style, with your menu and the chat built in.',acts:['mockup']},
+ {k:/no website|don.?t have a (web)?site|without a website|need a website|build.*website|make.*website/,a:'You don\'t need one. Customers can scan a QR code on your tables, or tap the link in your Instagram bio. WhatsApp replies are coming soon. We can also design a website for you, in your style, with your menu and the chat built in.',acts:['mockup']},
  {k:/existing website|my website|wix|squarespace|wordpress|shopify|already have|plug|embed|add it to/,a:'Yes, we add a small chat button to your existing site with one snippet of code. It works with most website builders that allow code snippets, like Wix, Squarespace, WordPress and Shopify. We handle it for you.',acts:['chat']},
  {k:/wrong|mistake|accura|hallucin|make things up|reliable|trust|\blie\b/,a:'It only answers from the information you approve. If it isn\'t sure, it says so and passes the chat to your staff, so customers never get a made-up answer. Questions it couldn\'t answer show up in your report so you can fill the gaps.',acts:['faq']},
  {k:/allerg|halal|dietary|vegetarian|gluten|\bnuts?\b/,a:'Your menu gets allergen icons on every dish, and the assistant answers allergy and dietary questions from the details you provide. For safety, it always reminds customers to tell your staff about allergies when ordering.',acts:['mockup']},
