@@ -1062,6 +1062,17 @@ select option:disabled{opacity:.45;cursor:default}
 .hxwel li{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#f3f3f1}
 .hxwel li::before{content:"";width:6px;height:6px;border-radius:50%;background:#e8c64a}
 .cap a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+#sec-owner{position:relative;isolation:isolate;overflow:hidden}
+#sec-owner::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#ececec 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ececec 1px,transparent 1px) 0 0/44px 44px;-webkit-mask:radial-gradient(60% 70% at 90% 30%,#000,transparent 70%);mask:radial-gradient(60% 70% at 90% 30%,#000,transparent 70%)}
+.owngrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:start}
+.owntxt{position:sticky;top:96px}
+.owntry{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:10px}
+.owntry li{padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:15px;line-height:1.45;color:var(--muted)}
+.owntry b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.bwx.own{border-color:#e4e4e4;box-shadow:0 30px 80px -30px rgba(0,0,0,.35)}
+.bwx.own iframe{height:min(820px,86vh);height:min(820px,86dvh);background:#fafafa}
+@media(max-width:1000px){.owngrid{grid-template-columns:minmax(0,1fr)}.owntxt{position:static}}
+@media(max-width:600px){.bwx.own iframe{height:640px}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "hXe", "url": "https://hxe-ai.hxeai-sg.workers.dev/", "email": "hxeai.sg@gmail.com", "sameAs": ["https://www.instagram.com/hxeai.sg/"], "areaServed": "SG", "description": "Custom websites with an AI assistant built in, for cafés and small businesses in Singapore."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will it give customers wrong answers?", "acceptedAnswer": {"@type": "Answer", "text": "It only answers from the information you approve. If it isn't sure, it says so and passes the chat to your staff."}}, {"@type": "Question", "name": "I don't have a website. Can I still use it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can design one for you in your style, with the chat built in. Or skip the website: customers can scan a QR code on your tables, or tap the link in your Instagram bio. WhatsApp replies are coming soon."}}, {"@type": "Question", "name": "Can I choose how my website and chatbot look?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your colours, fonts, logo, photos, and your chat assistant's name and greeting. Try a few looks in the design studio."}}, {"@type": "Question", "name": "Can my staff still reply on WhatsApp themselves?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WhatsApp replies are coming soon. When they launch, your number keeps working on the WhatsApp Business app, so staff can jump into any chat."}}, {"@type": "Question", "name": "What about my customers' data?", "acceptedAnswer": {"@type": "Answer", "text": "Chats are used only to answer customers and build your report. We follow Singapore's PDPA."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Plans start from S$69 a month, and every plan includes an owner report. You can also build your own plan from add-ons, or pay a one-time fee if you'd rather own it. See the pricing page for details."}}, {"@type": "Question", "name": "How much is a website?", "acceptedAnswer": {"@type": "Answer", "text": "S$490 one-time, or S$45 a month for 12 months, on top of your plan. That covers a café website in your style with Home, Menu, Book and Visit pages and the chat built in. If you already have a website, we add the chat to it for free."}}]}]</script>
 </head>
@@ -1281,7 +1292,7 @@ select option:disabled{opacity:.45;cursor:default}
     <h1 class="sch">See hXe at work</h1>
     <p class="lead" style="margin-top:16px">Four short walkthroughs from a sample café. Pick one, then tap through it card by card.</p>
     <div class="scpick" id="scPick"></div>
-    <a class="mlink" href="#mockup">Or try the live mock-up website ↓</a>
+    <a class="mlink" href="#mockup">Or try the live mock-up website ↓</a> <a class="mlink" href="#owner">and the owner's dashboard ↓</a>
   </div>
 </section>
 <section class="band" id="sec-decks">
@@ -1316,6 +1327,29 @@ select option:disabled{opacity:.45;cursor:default}
       <div class="bwx">
         <div class="bwb"><i></i><i></i><i></i><span>pandanco.sg</span><a id="stOpen" href="cafe.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
         <iframe id="stFrame" src="cafe.html" title="Sample café website: Pandan &amp; Co." loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="sec-owner">
+  <div class="wrap">
+    <div class="owngrid">
+      <div class="owntxt">
+        <p class="eyebrow">The owner's side</p>
+        <h2>Run your café from one dashboard</h2>
+        <p class="lead">This is the real dashboard every owner gets, filled in for our sample café. Tap anything: nothing here is real, saved or sent. New to it? Tap <b>Tour</b> inside and it points out each part.</p>
+        <ul class="owntry">
+          <li><b>Orders</b> Accept an order, then mark it ready and paid. New ones arrive with a sound while you look.</li>
+          <li><b>Inbox</b> Answer a question once and teach the assistant.</li>
+          <li><b>Bookings</b> Confirm or decline table requests.</li>
+          <li><b>Report</b> See what customers asked, best sellers and ratings.</li>
+          <li><b>Try your assistant</b> Chat with it the way a customer would.</li>
+        </ul>
+        <div class="ctas"><button type="button" class="btn" data-onb>Get started</button><a class="btn ghost" id="owOpen2" href="dashboard.html" target="_blank" rel="noopener">Open it full screen</a></div>
+      </div>
+      <div class="bwx own">
+        <div class="bwb"><i></i><i></i><i></i><span>Owner dashboard · Pandan &amp; Co.</span><a id="owOpen" href="dashboard.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <iframe id="owFrame" src="dashboard.html" title="Sample owner dashboard for Pandan &amp; Co." loading="lazy"></iframe>
       </div>
     </div>
   </div>
@@ -2315,7 +2349,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es.som
 const pages=[...document.querySelectorAll('.pg')],tabsEl=$('tabs'),ind=tabsEl.querySelector('.ind'),tabLinks=[...tabsEl.querySelectorAll('a')];
 const moveInd=()=>{const a=tabsEl.querySelector('[aria-current=page]');if(!a){ind.style.width='0';return}ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+(a.offsetLeft)+'px)';
  const l=a.offsetLeft,r=l+a.offsetWidth;if(l<tabsEl.scrollLeft||r>tabsEl.scrollLeft+tabsEl.clientWidth){try{tabsEl.scrollTo({left:l-16,behavior:reduce?'auto':'smooth'})}catch(e){tabsEl.scrollLeft=l-16}}};
-const LEG={how:['home'],who:['home'],examples:['showcase'],chat:['showcase',0],whatsapp:['showcase',1],bookings:['showcase',2],reports:['showcase',3],menus:['showcase',0],data:['pricing'],mockup:['showcase','sec-mock']};
+const LEG={how:['home'],who:['home'],examples:['showcase'],chat:['showcase',0],whatsapp:['showcase',1],bookings:['showcase',2],reports:['showcase',3],menus:['showcase',0],data:['pricing'],mockup:['showcase','sec-mock'],owner:['showcase','sec-owner']};
 const ORDER=pages.map(p=>p.dataset.page);let curPg=null,pgT=0;
 const clearPg=p=>p.classList.remove('in-up','in-r','in-l','out-l','out-r');
 pages.forEach(p=>p.addEventListener('animationend',e=>{if(e.target===p&&/^pgIn|^pgin/.test(e.animationName))clearPg(p)}));
@@ -2433,6 +2467,7 @@ const DEF={theme:'pandan',font:'classic',corners:'soft',pos:'right',bot:'Pandan 
 let ST={...DEF};
 const fr=$('stFrame');
 /* on hXe's own site the studio shows the real café page (/demo); the claude.ai preview keeps the older sample */
+if(onOwnSite){$('owFrame').src='/demo/dashboard';$('owOpen').href=$('owOpen2').href='/demo/dashboard'}
 const SAMPLE=onOwnSite?'/demo':'cafe.html';$('stPosG').hidden=true;if(onOwnSite){fr.src='/demo';$('stOpen').href='/demo'}
 fr.addEventListener('load',()=>setTimeout(push,50));
 $('stVibe').innerHTML=Object.keys(VIBE_THEME).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="false">'+k+'</button>').join('');

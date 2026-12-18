@@ -283,25 +283,23 @@ dialog.wide{width:min(980px,calc(100vw - 32px))}
 .stp b{font-size:15px;font-weight:600}.stp p{font-size:13.5px;color:var(--mut);margin-top:1px}
 .stp.done b{color:var(--mut)}
 .stp .btn{width:auto;margin:0}
-dialog.tour{width:min(540px,calc(100vw - 20px));overflow:hidden}
-.tvis{height:150px;background:#0a0a0a;color:#fff;display:grid;place-items:center;position:relative;overflow:hidden}
-.tvis::before,.tvis::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
-.tvis::before{width:260px;height:260px;left:-60px;top:-120px}.tvis::after{width:200px;height:200px;right:-50px;bottom:-110px}
-.tvis .ic{width:78px;height:78px;border-radius:26px;background:rgba(255,255,255,.12);display:grid;place-items:center;animation:dlg .55s cubic-bezier(.2,.9,.3,1)}
-.tclose{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.16);color:#fff}.tclose:hover{background:rgba(255,255,255,.26)}
-.tbody{padding:22px 26px 4px;min-height:236px;display:grid;gap:8px;align-content:start}
-.tbody.in{animation:rise .4s var(--ease)}
-.tstep{font-size:12.5px;font-weight:600;color:var(--mut)}
-.tbody h2{font-size:23px;letter-spacing:-.02em}
-.tp2{color:#444;font-size:15px}
 .tl{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:7px}
 .tl li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:14.5px}
 .tl li::before{content:"✓";font-weight:700;font-size:13px;width:20px;height:20px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-top:1px}
 .tplan{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tplan>p{grid-column:1/-1}
 .tg{background:var(--soft);border-radius:16px;padding:12px 14px}.tg h4{font-size:13.5px;margin-bottom:6px}
 .tg .tl li{font-size:13.5px}.tg.s .tl li::before{content:"•";background:#fff;color:var(--mut)}
-.tfoot{display:flex;align-items:center;gap:8px;padding:14px 26px 22px}
-.tfoot .btn{width:auto;margin:0}.tfoot .btn[hidden]{display:none}
+.coach{position:fixed;inset:0;z-index:90}.coach[hidden]{display:none}
+.cspot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,10,10,.58);outline:3px solid #fff;outline-offset:0;transition:top .4s var(--ease),left .4s var(--ease),width .4s var(--ease),height .4s var(--ease);pointer-events:none}
+.cspot.none{outline:0;width:0!important;height:0!important}
+.cbub{position:fixed;width:min(370px,calc(100vw - 24px));background:#fff;color:var(--ink);border-radius:20px;padding:14px 18px 14px;box-shadow:0 30px 70px -24px rgba(0,0,0,.55);transition:top .4s var(--ease),left .4s var(--ease);outline:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column}
+.cbub.wide{width:min(560px,calc(100vw - 24px))}.carr{position:absolute;width:16px;height:16px;background:#fff;border-radius:3px;transform:rotate(45deg);transition:left .4s var(--ease)}.carr[hidden]{display:none}
+.ctop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cstep{font-size:12.5px;font-weight:600;color:var(--mut)}.cx{width:32px;height:32px}
+.cbody{overflow:auto;display:grid;gap:6px;margin-top:4px}.cbody.in{animation:rise .35s var(--ease)}
+.cbody h2{font-size:20px;letter-spacing:-.02em}.cbody p{color:#444;font-size:14.5px;line-height:1.5}.cbody p:empty{display:none}
+.cfoot{display:flex;align-items:center;gap:8px;margin-top:14px}.cfoot .btn{width:auto;margin:0}.cfoot .btn[hidden]{display:none}
+@media(max-width:600px){.cbub{left:12px!important;right:12px;width:auto;top:auto!important;bottom:12px}.carr{display:none}.tplan{grid-template-columns:1fr}}
 .tdots{flex:1;display:flex;gap:5px}.tdots i{width:7px;height:7px;border-radius:7px;background:var(--line);transition:width .3s var(--ease),background .3s}.tdots i.on{width:22px;background:var(--ink)}
 .alist{display:grid;gap:6px;max-height:40vh;overflow:auto}
 .arow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:14px}
@@ -728,7 +726,6 @@ $('cp1').onclick=async()=>{try{await navigator.clipboard.writeText($('lnk').valu
 load();`,
   });
 
-const TOUR_ICONS = JSON.stringify(Object.fromEntries(["store", "spark", "inbox", "cal", "edit", "chart", "shield", "eye", "bag"].map((k) => [k, icon(k, 34)]))).replace(/</g, "\\u003c");
 
 // demo: { seed, assets, shim } turns this into the sample dashboard at /demo/dashboard (see demo.js)
 export const dashboardPage = (nonce, user, supportCafe = null, demo = null) =>
@@ -762,10 +759,10 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="tbtns"><button type="button" class="btn ghost sm" id="pauseBtn"><span class="lbl">Pause orders</span></button><button type="button" class="btn ghost sm" id="wakeBtn" aria-pressed="false"><span class="lbl">Keep screen on</span></button><button type="button" class="btn ghost sm" id="notifBtn" aria-pressed="false"><span class="lbl">Alerts off</span></button></div>
 <div class="pausechips" id="pauseChips" hidden><span class="muted small">Pause for</span><button type="button" class="ch2" data-m="15">15 min</button><button type="button" class="ch2" data-m="30">30 min</button><button type="button" class="ch2" data-m="60">1 hour</button><button type="button" class="ch2" data-m="-1">Rest of today</button></div>
 <details class="soldq" id="soldQ"><summary>Sold out today <span class="muted" id="soldN"></span></summary><p class="muted small">Tap an item to mark it sold out or back on. Customers see it straight away.</p><div class="chips2" id="soldChips"></div></details></div>
-<div id="orders" class="list"></div>
+<div id="ordersList" class="list"></div>
 <details class="olddone" id="orDoneW" hidden><summary>Finished today (<span id="orDoneN">0</span>)</summary><div id="ordersDone" class="list"></div></details></section>
-<section class="tp" id="p-inbox" role="tabpanel"><p class="muted small intro">Questions your assistant couldn't answer, handed over to you. Reply to the customer if they left a contact, then tick it off.</p><div id="inbox" class="list"></div></section>
-<section class="tp" id="p-bookings" role="tabpanel" hidden><p class="muted small intro" id="bkIntro">Booking requests from your website. Confirm, then message the customer on WhatsApp.</p><div id="bookings" class="list"></div></section>
+<section class="tp" id="p-inbox" role="tabpanel"><p class="muted small intro">Questions your assistant couldn't answer, handed over to you. Reply to the customer if they left a contact, then tick it off.</p><div id="inboxList" class="list"></div></section>
+<section class="tp" id="p-bookings" role="tabpanel" hidden><p class="muted small intro" id="bkIntro">Booking requests from your website. Confirm, then message the customer on WhatsApp.</p><div id="bookingsList" class="list"></div></section>
 <section class="tp" id="p-info" role="tabpanel" hidden>
 <p class="muted small intro">Changes show on your website and in your assistant's answers straight away.</p>
 <div class="ecard"><h3>Notice at the top of your website</h3><p class="muted small">For example: "Closed 24 to 26 Dec. Merry Christmas!" Leave empty for none.</p><input id="iNotice" maxlength="200" placeholder="No notice"></div>
@@ -821,9 +818,10 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="ecard"><h3>Questions your assistant couldn't answer</h3><p class="muted small">Things customers wanted to know that your assistant didn't. Tap Answer once and it will know next time.</p><div id="rMiss" class="miss"></div></div>
 </section>
 </main>
-<dialog id="dW" class="tour" aria-labelledby="tH"><div class="tvis" id="tVis" aria-hidden="true"></div><button class="xbtn tclose" type="button" data-close aria-label="Close the tour">${icon("x", 18)}</button>
-<div class="tbody in" id="tBody"><p class="tstep" id="tStep"></p><h2 id="tH"></h2><p class="tp2" id="tP"></p><ul class="tl" id="tL"></ul><div class="tplan" id="tPlan" hidden></div></div>
-<div class="tfoot"><div class="tdots" id="tDots"></div><button type="button" class="btn ghost sm" id="tBack">Back</button><button type="button" class="btn sm" id="tNext">Next</button></div></dialog>
+<div class="coach" id="coach" hidden><div class="cspot" id="cSpot"></div><div class="cbub" id="cBub" role="dialog" aria-modal="true" aria-labelledby="cH" tabindex="-1"><i class="carr" id="cArr"></i>
+<div class="ctop"><span class="cstep" id="cStep"></span><button class="xbtn cx" type="button" id="cX" aria-label="Close the tour">${icon("x", 16)}</button></div>
+<div class="cbody" id="cBody"><h2 id="cH"></h2><p id="cP"></p><div class="tplan" id="cPlan" hidden></div></div>
+<div class="cfoot"><div class="tdots" id="cDots"></div><button type="button" class="btn ghost sm" id="cBack">Back</button><button type="button" class="btn sm" id="cNext">Next</button></div></div></div>
 <dialog id="dT" aria-labelledby="dTt"><div class="dh"><h2 id="dTt">Try your assistant</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
 <div class="db" style="display:grid;gap:10px"><p class="muted small">Ask what your customers usually ask. Test chats aren't saved and don't show in your Inbox or Report.</p>
 <div class="klog" id="tLog" aria-live="polite"></div><form class="kform" id="tF" novalidate><input id="tIn" maxlength="500" placeholder="Do you have halal food?" aria-label="Your test question" autocomplete="off"><button class="btn sm" id="tGo"><span class="spin"></span><span class="lbl">Send</span></button></form></div></dialog>
@@ -853,7 +851,7 @@ const tabs=[...document.querySelectorAll('[role=tab]')];
 const show=t=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.tp').forEach(p=>p.hidden=p.id!=='p-'+t);try{history.replaceState(null,'','#'+t)}catch(e){}};
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
 /* inbox */
-const renderInbox=()=>{const box=$('inbox');box.textContent='';
+const renderInbox=()=>{const box=$('inboxList');box.textContent='';
 if(!D.inbox.length){const e=el('div',null,'empty');e.append(el('div','✓','mono'),el('b','All caught up'),el('p','When your assistant cannot answer something, it will show up here.'));box.append(e);return}
 D.inbox.forEach(m=>{const c=el('article',null,'icard');const top=el('div',null,'irow');top.append(el('b',m.question,'iq'),el('span',ago(m.at),'muted small'));c.append(top);
 if(m.topic)c.append(el('span',m.topic,'tagx'));
@@ -863,7 +861,7 @@ const row=el('div',null,'acts2');if(D.role==='owner'){const t=el('button','Answe
 /* bookings */
 const BS={new:'Waiting for you',confirmed:'Confirmed',declined:'Declined',cancelled:'Cancelled',no_show:'No-show',done:'Done'};
 const wa=(b,msg)=>{let n=String(b.contact||'').replace(/[^0-9+]/g,'');if(!n)return null;if(n.startsWith('+'))n=n.slice(1);else if(n.length===8)n='65'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg)};
-const renderBookings=()=>{const box=$('bookings');box.textContent='';
+const renderBookings=()=>{const box=$('bookingsList');box.textContent='';
 if(!D.info.bookings)$('bkIntro').textContent='Online bookings are off, so customers are told to walk in. Turn them on in Settings.';
 if(!D.bookings.length){const e=el('div',null,'empty');e.append(el('div','0','mono'),el('b','No booking requests yet'),el('p','Requests from your website will appear here.'));box.append(e);return}
 const todayK=new Date(Date.now()+288e5).toISOString().slice(0,10),tomK=new Date(Date.now()+288e5+864e5).toISOString().slice(0,10);
@@ -929,11 +927,10 @@ $('hero').hidden=!H;if(H){$('hh').textContent=H[0];$('hp').textContent=H[1]}
 renderSetup();if(!D.setup.tour&&D.role!=='admin'&&!tourAuto){tourAuto=true;setTimeout(openTour,600)}
 renderPause();renderSold();renderTeam();counts();renderOrders();renderInbox();renderBookings();renderReport();if(all||!dirty)renderInfo();if(all){renderSettings();renderAcct();renderFaq()}const staff=D.role==='staff';['setOrders','setBook','qrCard','teamCard','faqCard'].forEach(id=>$(id).hidden=staff);$('acctCard').hidden=D.role==='admin';if(!D.canEdit){$('tabInfo').hidden=true}
 if(all&&!firstShown){firstShown=true;if(!hadHash&&(D.settings.orders.on||D.orders.length))show('orders')}};
-const IC=${TOUR_ICONS};
 document.querySelectorAll('dialog').forEach(d=>{const shut=d.close.bind(d);d.close=()=>{if(!d.open||d.classList.contains('out'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){shut();return}d.classList.add('out');setTimeout(()=>{d.classList.remove('out');shut()},190)};d.addEventListener('cancel',e=>{e.preventDefault();d.close()});d.addEventListener('click',e=>{if(e.target===d)d.close()})});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 const prog=step=>post('/api/owner/progress',{step,cafe:CAFE||undefined});
-const dW=$('dW'),dT=$('dT'),dL=$('dL'),dV=$('dV');
+const dT=$('dT'),dL=$('dL'),dV=$('dV');
 /* website pop-up */
 const vSize=v=>{dV.classList.toggle('phone',v==='phone');$('vSize').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))};
 $('vSize').querySelectorAll('button').forEach(b=>b.onclick=()=>vSize(b.dataset.v));
@@ -981,30 +978,53 @@ const PLAN_N={starter:'Starter',growth:'Growth',pro:'Pro',custom:'Build your own
 const READY=['Your café website with the AI chat built in','Menu with allergen filter and sold-out tags','Online orders for pickup or at the table, paid by PayNow or at the counter','Table bookings with a day and time picker','QR codes for your counter and tables','Inbox for questions handed to you','Report on questions, orders and best sellers','Change hours, menu and notices yourself','Staff logins you manage yourself'];
 const S1=['Email alerts for new orders, bookings and questions'],S2=S1.concat(['WhatsApp auto-replies','WhatsApp booking reminders','Google reviews in your report']);
 const SOON={starter:S1,growth:S2,pro:S2.concat(['Sales reports from your POS','Monthly check-in with hXe']),custom:S1};
-const slides=()=>{const own=D.role!=='staff',c=D.cafe.name,first=(document.getElementById('hi').textContent.split(', ')[1]||'');const out=[
-{i:'store',h:'Welcome to hXe'+(first?', '+first:''),p:'This is where you run '+c+'’s website and AI assistant. Here’s a quick tour. It takes about a minute.'},
-{i:'spark',h:'Your AI assistant',p:'It answers customers on your website any time of day, using only '+c+'’s own info.',l:['Answers questions on hours, menu, halal, parking and more','Reminds customers to check allergens with your staff','Takes booking requests for you to confirm','Passes anything it can’t answer to your Inbox']},
-...(D.settings.orders.on?[{i:'bag',h:'Orders',p:'Customers order on your website. New orders pop up in the Orders tab with a sound.',l:['Accept and pick when it’ll be ready, then mark it ready and collected','Busy? Pause new orders, or mark items sold out in one tap','Keep the screen on at the counter, and turn on alerts']}]:[]),{i:'inbox',h:'Inbox',p:'Questions your assistant couldn’t answer land here, with the chat so you can see what was asked.',l:['Tap Answer and teach: your assistant knows the answer from then on','Reply to the customer if they left a contact, then tap Mark done']},
-{i:'cal',h:'Bookings',p:'Booking requests from your website. Nothing is confirmed until you say so.',l:['Confirm or decline each request','Tap Message on WhatsApp: the message is already written','After the visit, mark Came or No-show']}];
-if(own)out.push({i:'edit',h:'Your info',p:'Keep your website and assistant up to date yourself.',l:['Change opening hours or add a holiday notice','Edit prices and allergens, or mark items sold out','Your website and assistant update straight away']});
-if(own)out.push({i:'shield',h:'Settings',p:'Set up how your website works for customers.',l:['Turn online orders and table bookings on or off','Add PayNow and test it with your own bank app','Print QR codes for your counter and tables','Add your staff and change your password']});
-out.push({i:'chart',h:'Report',p:'See how your café is doing over 7, 30 or 90 days.',l:['Orders, sales, best sellers and customer ratings','What customers ask about most, and questions to answer','Download your orders as a spreadsheet']});
-out.push({i:'shield',h:'What you get on '+(PLAN_N[D.cafe.plan]||'your')+' plan',plan:true});
-out.push(own&&!D.setup.live?{i:'eye',h:'Last step: your checklist',p:'Work through the checklist at the top of your dashboard. When it’s done, hXe switches your website on for customers.'}:{i:'eye',h:'You’re all set',p:'Need something changed? Message hXe on Instagram @hxeai.sg or email hxeai.sg@gmail.com.'});
-return out};
-let ti=0,TS=[],tourAuto=false;
-const drawT=()=>{const s=TS[ti];$('tVis').innerHTML='<span class="ic">'+IC[s.i]+'</span>';$('tStep').textContent=(ti+1)+' of '+TS.length;$('tH').textContent=s.h;$('tP').textContent=s.p||'';$('tP').hidden=!s.p;
-const L=$('tL');L.textContent='';(s.l||[]).forEach(x=>L.append(el('li',x)));L.hidden=!s.l;
-const P=$('tPlan');P.hidden=!s.plan;P.textContent='';if(s.plan){[['Ready now',READY,'r'],['Coming soon',SOON[D.cafe.plan]||S1,'s']].forEach(([t,a,k])=>{const g=el('div',null,'tg '+k);g.append(el('h4',t));const u=el('ul',null,'tl');a.forEach(x=>u.append(el('li',x)));g.append(u);P.append(g)});P.append(el('p','Want something else? Ask hXe and we’ll see what we can build.','muted small'))}
-const dots=$('tDots');dots.textContent='';TS.forEach((_,i)=>dots.append(el('i',null,i===ti?'on':'')));
-$('tBack').hidden=ti===0;$('tNext').textContent=ti===TS.length-1?(D.role!=='staff'&&!D.setup.live?'Go to my checklist':'Done'):'Next';
-const b=$('tBody');b.classList.remove('in');void b.offsetWidth;b.classList.add('in')};
-const openTour=()=>{TS=slides();ti=0;drawT();dW.showModal()};
-$('tourBtn').onclick=openTour;
-$('tNext').onclick=()=>{if(ti<TS.length-1){ti++;drawT()}else{dW.close();if(D.role!=='staff')setTimeout(()=>{const s=$('setup');if(!s.hidden)s.scrollIntoView({behavior:'smooth',block:'start'})},250)}};
-$('tBack').onclick=()=>{if(ti>0){ti--;drawT()}};
-dW.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('tNext').click();if(e.key==='ArrowLeft')$('tBack').click()});
-dW.addEventListener('close',()=>{if(D&&!D.setup.tour){D.setup.tour=true;renderSetup();prog('tour')}});
+/* each step points at a real part of the dashboard: t = what to highlight (first one found), tab = the tab to open first */
+const steps=()=>{const own=D.role!=='staff',c=D.cafe.name,first=(document.getElementById('hi').textContent.split(', ')[1]||'');return [
+{h:'Welcome to hXe'+(first?', '+first:''),p:'This is where you run '+c+'’s website and AI assistant. We’ll point out each part. It takes about a minute.'},
+{t:['#qstats'],h:'Your day at a glance',p:'Questions waiting for you, booking requests, new orders and today’s sales. They update by themselves.'},
+...(D.settings.orders.on?[{tab:'orders',t:['#ordersList .icard.new','#ordersList .icard','#p-orders'],h:'Orders',p:'New orders pop up here with a sound. Tap how long it’ll take to accept, then mark it ready and collected.'},
+{tab:'orders',t:['#oTools'],h:'Busy at the counter?',p:'Pause new orders for a while, keep the screen on, and turn on alerts so you never miss one.'}]:[]),
+{tab:'inbox',t:['#inboxList .icard','#p-inbox'],h:'Inbox',p:'Questions your assistant couldn’t answer, with the chat. Tap Answer and teach and it knows the answer from then on.'},
+{tab:'bookings',t:['#bookingsList .icard.new','#bookingsList .icard','#p-bookings'],h:'Bookings',p:'Requests from your website. Nothing is booked until you confirm. Message on WhatsApp is already written for you.'},
+...(own?[{tab:'info',t:['#p-info .ecard','#p-info'],h:'Your info',p:'Change opening hours, add a holiday notice, and edit prices and allergens. Your website and assistant update straight away.'}]:[]),
+{tab:'report',t:['#p-report .rstats','#p-report .stats','#p-report .rtop','#p-report'],h:'Report',p:'Orders, sales, best sellers, ratings and what customers ask most, over 7, 30 or 90 days.'},
+...(own?[{tab:'settings',t:['[data-t=settings]'],h:'Settings',p:'In this tab: turn orders and bookings on or off, set up PayNow, print QR codes and add your staff.'}]:[]),
+{t:['#tryBtn'],h:'Try your assistant',p:'Chat with it the way a customer would. Test chats aren’t saved.'},
+{t:['#site'],h:'Your website',p:'Open '+c+'’s website any time, to see what customers see.'},
+{h:'What you get on '+(PLAN_N[D.cafe.plan]||'your')+' plan',plan:true},
+own&&!D.setup.live?{t:['#setup'],h:'Last step: your checklist',p:'Work through these. When they’re done, hXe switches your website on for customers.',end:'Got it'}
+:{t:['#tourBtn'],h:'You’re all set',p:'Replay this tour here any time. Need something changed? Message hXe on Instagram @hxeai.sg or email hxeai.sg@gmail.com.',end:'Done'}]};
+let ti=0,TS=[],tourAuto=false,tPrevTab=null,tPrevFocus=null,tEl=null;
+const coach=$('coach'),cSpot=$('cSpot'),cBub=$('cBub'),cArr=$('cArr');
+const narrow=()=>innerWidth<=600;
+const placeT=()=>{if(coach.hidden)return;const pad=8,vw=innerWidth,vh=innerHeight;
+if(!tEl){cSpot.classList.add('none');cSpot.style.left=vw/2+'px';cSpot.style.top=vh/2+'px';cArr.hidden=true;
+ if(!narrow()){cBub.style.left=Math.max(12,(vw-cBub.offsetWidth)/2)+'px';cBub.style.top=Math.max(12,(vh-cBub.offsetHeight)/2)+'px'}return}
+const r=tEl.getBoundingClientRect(),top=Math.max(r.top-pad,6),bot=Math.min(r.bottom+pad,vh-6);
+cSpot.classList.remove('none');cSpot.style.left=(r.left-pad)+'px';cSpot.style.top=top+'px';cSpot.style.width=(r.width+pad*2)+'px';cSpot.style.height=Math.max(0,bot-top)+'px';
+if(narrow())return;const bw=cBub.offsetWidth,bh=cBub.offsetHeight,gap=16;
+let y=bot+gap,below=true;if(y+bh>vh-12){y=top-gap-bh;below=false}if(y<12){y=Math.min(vh-bh-12,Math.max(12,top+12));below=null}
+const x=Math.min(vw-bw-12,Math.max(12,r.left+r.width/2-bw/2));cBub.style.left=x+'px';cBub.style.top=y+'px';
+cArr.hidden=below===null;cArr.style.left=Math.min(bw-28,Math.max(12,r.left+r.width/2-x-8))+'px';cArr.style.top=below?'-7px':'';cArr.style.bottom=below===false?'-7px':''};
+const findT=s=>{for(const q of s.t||[]){const e=document.querySelector(q);if(e&&e.offsetParent!==null)return e}return null};
+const drawT=()=>{const s=TS[ti];if(s.tab)show(s.tab);tEl=findT(s);
+$('cStep').textContent=(ti+1)+' of '+TS.length;$('cH').textContent=s.h;$('cP').textContent=s.p||'';
+const P=$('cPlan');P.hidden=!s.plan;P.textContent='';if(s.plan){[['Ready now',READY,'r'],['Coming soon',SOON[D.cafe.plan]||S1,'s']].forEach(([t,a,k])=>{const g=el('div',null,'tg '+k);g.append(el('h4',t));const u=el('ul',null,'tl');a.forEach(x=>u.append(el('li',x)));g.append(u);P.append(g)});P.append(el('p','Want something else? Ask hXe and we’ll see what we can build.','muted small'))}
+const dots=$('cDots');dots.textContent='';TS.forEach((_,i)=>dots.append(el('i',null,i===ti?'on':'')));
+$('cBack').hidden=ti===0;$('cNext').textContent=ti===TS.length-1?(s.end||'Done'):'Next';
+cBub.classList.toggle('wide',!!s.plan);const b=$('cBody');b.classList.remove('in');void b.offsetWidth;b.classList.add('in');
+if(tEl){tEl.style.scrollMarginTop=narrow()?'150px':'';tEl.style.scrollMarginBottom=narrow()?(cBub.offsetHeight+30)+'px':'';tEl.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:narrow()?'start':'center'})}
+placeT();setTimeout(placeT,450)};
+const openTour=()=>{TS=steps();ti=0;tPrevTab=(tabs.find(b=>b.getAttribute('aria-selected')==='true')||{}).dataset;tPrevTab=tPrevTab&&tPrevTab.t;tPrevFocus=document.activeElement;
+document.querySelectorAll('dialog[open]').forEach(d=>d.close());coach.hidden=false;drawT();cBub.focus()};
+const closeTour=()=>{if(coach.hidden)return;coach.hidden=true;if(tPrevTab)show(tPrevTab);
+if(D&&!D.setup.tour){D.setup.tour=true;renderSetup();prog('tour')}if(tPrevFocus&&tPrevFocus.focus)try{tPrevFocus.focus({preventScroll:true})}catch(e){}};
+$('tourBtn').onclick=openTour;$('cX').onclick=closeTour;
+$('cNext').onclick=()=>{if(ti<TS.length-1){ti++;drawT()}else closeTour()};
+$('cBack').onclick=()=>{if(ti>0){ti--;drawT()}};
+coach.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeTour()}else if(e.key==='ArrowRight')$('cNext').click();else if(e.key==='ArrowLeft')$('cBack').click();
+else if(e.key==='Tab'){const f=[...cBub.querySelectorAll('button')].filter(x=>!x.hidden);const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+addEventListener('resize',placeT);addEventListener('scroll',placeT,{passive:true});
 /* orders */
 let firstShown=false;
 const OS={new:'New',accepted:'Preparing',ready:'Ready',collected:'Done',declined:'Declined',cancelled:'Cancelled'};
@@ -1028,7 +1048,7 @@ if(['new','accepted','ready','collected'].includes(o.status)&&o.pay_status!=='pa
 const cn=D.cafe.name,msg=o.status==='ready'?'Hi '+o.name+', your order #'+o.code+' from '+cn+(o.mode==='dinein'?' is on its way.':' is ready for pickup!'):o.status==='declined'?'Hi '+o.name+', sorry, '+cn+' can’t take your order #'+o.code+' right now.':'Hi '+o.name+', thanks for your order #'+o.code+' at '+cn+(o.ready_at?'. It will be ready around '+t12(o.ready_at)+'.':'.');
 const link=['accepted','ready','declined'].includes(o.status)?wa({contact:o.phone},msg):null;if(link){const a=el('a','Message on WhatsApp','btn ghost xs');a.href=link;a.target='_blank';a.rel='noopener';row.append(a)}
 if(row.children.length)c.append(row);return c};
-const renderOrders=()=>{const box=$('orders'),dn=$('ordersDone');box.textContent='';dn.textContent='';const on=D.settings.orders.on;
+const renderOrders=()=>{const box=$('ordersList'),dn=$('ordersDone');box.textContent='';dn.textContent='';const on=D.settings.orders.on;
 $('orIntro').textContent=on?'New orders appear here by themselves, with a sound. Accept each one, then mark it ready.':'Online ordering is off. Turn it on under Your info.';
 const act=D.orders.filter(o=>['new','accepted','ready'].includes(o.status)),fin=D.orders.filter(o=>!['new','accepted','ready'].includes(o.status));
 if(!act.length){const e=el('div',null,'empty');e.append(el('div','0','mono'),el('b',on?'No orders right now':'Ordering is off'),el('p',on?'Keep this page open. New orders pop up here with a sound.':'Customers can still see your menu, book and ask questions.'));box.append(e)}
