@@ -289,6 +289,27 @@ dialog.wide{width:min(980px,calc(100vw - 32px))}
 .tplan{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tplan>p{grid-column:1/-1}
 .tg{background:var(--soft);border-radius:16px;padding:12px 14px}.tg h4{font-size:13.5px;margin-bottom:6px}
 .tg .tl li{font-size:13.5px}.tg.s .tl li::before{content:"•";background:#fff;color:var(--mut)}
+.hfab{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom));z-index:60;height:56px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 18px 40px -14px rgba(0,0,0,.55),0 0 0 4px rgba(232,198,74,.35);transition:transform .25s var(--ease),opacity .2s}
+.hfab:hover{transform:translateY(-2px)}.hfab[aria-expanded=true],.coach:not([hidden])~.hfab{opacity:0;pointer-events:none}
+.hpan{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom));z-index:61;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 110px));height:min(600px,calc(100dvh - 110px));background:#fff;border-radius:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden;animation:hpIn .35s var(--ease)}
+.hpan[hidden]{display:none}@keyframes hpIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.hph{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;background:radial-gradient(120% 160% at 100% 0%,#3a3a3a 0%,transparent 55%),#0a0a0a;color:#fff}
+.hmk{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#0a0a0a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 0 0 3px #e8c64a}.hmk i{font-style:normal}
+.hph b{display:block;font-size:15.5px}.hph small{opacity:.75;font-size:12.5px}
+.hx{margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}
+.hmsgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(circle at 1px 1px,rgba(10,10,10,.08) 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(180deg,#f3f3f1,#fafaf9)}
+.hm{max-width:88%;padding:9px 13px;border-radius:18px;font-size:14.5px;line-height:1.45;white-space:pre-line;box-shadow:0 6px 16px -10px rgba(0,0,0,.25)}
+.hm.bot{align-self:flex-start;background:#fff;border:1px solid #ececec;border-bottom-left-radius:6px}.hm.me{align-self:flex-end;background:linear-gradient(135deg,#2a2a2a,#0a0a0a);color:#fff;border-bottom-right-radius:6px}
+.hacts{display:flex;flex-wrap:wrap;gap:6px}
+.hgo{height:34px;padding:0 13px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.hgo::after{content:"→"}
+.hsug{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 12px;border-top:1px solid var(--line);background:#fff}.hsug::-webkit-scrollbar{display:none}.hsug[hidden]{display:none}
+.hsug button{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#f6f6f5;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.hform{display:flex;gap:8px;padding:10px 12px 12px;background:#fff;border-top:1px solid var(--line)}
+.hform input{flex:1;min-width:0;height:44px;border-radius:999px;border:1px solid var(--line);padding:0 16px;font:inherit;font-size:16px;background:#f6f6f5}.hform input:focus{outline:none;border-color:var(--ink);background:#fff}
+.hform button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.hflash{animation:hflash 1.8s var(--ease)}@keyframes hflash{15%,55%{box-shadow:0 0 0 4px rgba(232,198,74,.7)}}
+@media(max-width:600px){.hfab{right:14px;height:52px;padding:0 16px 0 14px}.hpan{right:8px;left:8px;width:auto;bottom:8px;height:min(560px,calc(100dvh - 90px))}}
+@media print{.hfab,.hpan{display:none!important}}
 .coach{position:fixed;inset:0;z-index:90}.coach[hidden]{display:none}
 .cspot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,10,10,.58);outline:3px solid #fff;outline-offset:0;transition:top .4s var(--ease),left .4s var(--ease),width .4s var(--ease),height .4s var(--ease);pointer-events:none}
 .cspot.none{outline:0;width:0!important;height:0!important}
@@ -348,7 +369,25 @@ dialog.wide{width:min(980px,calc(100vw - 32px))}
 .rdy{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ch2{height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .2s}
 .ch2:hover{border-color:var(--ink)}.ch2.def{background:var(--ink);color:#fff;border-color:var(--ink)}
-.olddone{margin-top:16px}.olddone summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mut);margin-bottom:10px}.olddone[hidden]{display:none}
+.ofilt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:16px 0 14px}.ofilt>span{margin-right:4px}
+.fch{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .2s,border-color .2s,color .2s}
+.fch::after{content:attr(data-n);min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--soft);font-size:12px;display:grid;place-items:center}
+.fch[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.fch[aria-pressed=true]::after{background:rgba(255,255,255,.2)}
+.lanes{display:grid;gap:16px;align-items:start}
+.lane{--lc:#8a8a8a;--lt:#f6f6f5;border:1px solid color-mix(in srgb,var(--lc) 28%,var(--line));border-radius:24px;background:var(--lt);padding:14px;display:grid;gap:10px}
+.lane.l-new{--lc:#d99a1e;--lt:#fdf8ee}.lane.l-prep{--lc:#2f7de1;--lt:#f2f7fe}.lane.l-done{--lc:#2e9e5b;--lt:#f3faf5}
+.lane header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lane h3{display:flex;align-items:center;gap:8px;font-size:16px;letter-spacing:-.01em}
+.lane h3 i{width:10px;height:10px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 18%,transparent)}
+.lane.l-new h3 i{animation:pulse 1.8s infinite}
+.lc{min-width:28px;height:28px;padding:0 9px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,var(--lc) 35%,var(--line));color:var(--lc);font-weight:700;font-size:14px;display:grid;place-items:center}
+.lhint{font-size:12.5px;color:var(--mut);margin-top:-6px}
+.lbody{display:grid;gap:10px}
+.lempty{border:1.5px dashed color-mix(in srgb,var(--lc) 30%,var(--line));border-radius:16px;padding:18px 14px;text-align:center;color:var(--mut);font-size:13.5px;background:rgba(255,255,255,.55)}
+.lane .icard{border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px -18px rgba(0,0,0,.3)}
+.lane .icard.oc.new{border-left:4px solid #d99a1e}.lane.l-done .icard{opacity:.85}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--lc) 8%,transparent)}}
+@media(min-width:1000px){.lanes{grid-template-columns:repeat(3,minmax(0,1fr))}.lane{min-height:220px}.lane .rdy .ch2{height:34px;padding:0 10px}}
 .ohd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#1f7a45;white-space:nowrap;margin-top:2px}.live i{width:8px;height:8px;border-radius:50%;background:#1f9d55;animation:lv 1.6s infinite}@keyframes lv{50%{opacity:.3}}
 .sw{position:relative;width:52px;height:30px;flex:none}.sw input{position:absolute;inset:0;opacity:0;width:100%!important;height:100%!important;margin:0;cursor:pointer;z-index:1}
@@ -759,8 +798,10 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="tbtns"><button type="button" class="btn ghost sm" id="pauseBtn"><span class="lbl">Pause orders</span></button><button type="button" class="btn ghost sm" id="wakeBtn" aria-pressed="false"><span class="lbl">Keep screen on</span></button><button type="button" class="btn ghost sm" id="notifBtn" aria-pressed="false"><span class="lbl">Alerts off</span></button></div>
 <div class="pausechips" id="pauseChips" hidden><span class="muted small">Pause for</span><button type="button" class="ch2" data-m="15">15 min</button><button type="button" class="ch2" data-m="30">30 min</button><button type="button" class="ch2" data-m="60">1 hour</button><button type="button" class="ch2" data-m="-1">Rest of today</button></div>
 <details class="soldq" id="soldQ"><summary>Sold out today <span class="muted" id="soldN"></span></summary><p class="muted small">Tap an item to mark it sold out or back on. Customers see it straight away.</p><div class="chips2" id="soldChips"></div></details></div>
-<div id="ordersList" class="list"></div>
-<details class="olddone" id="orDoneW" hidden><summary>Finished today (<span id="orDoneN">0</span>)</summary><div id="ordersDone" class="list"></div></details></section>
+<div class="ofilt" id="oFilt" role="group" aria-label="Show orders by payment"><span class="muted small">Show</span><button type="button" class="fch" data-pay="all" aria-pressed="true">All</button><button type="button" class="fch" data-pay="paynow" aria-pressed="false">PayNow</button><button type="button" class="fch" data-pay="counter" aria-pressed="false">At the counter</button><button type="button" class="fch" data-pay="unpaid" aria-pressed="false">Not paid yet</button></div>
+<div id="ordersList" class="lanes"><section class="lane l-new" aria-labelledby="lnH"><header><h3 id="lnH"><i></i>New</h3><span class="lc" id="lnN">0</span></header><p class="lhint">Accept and pick when it'll be ready</p><div class="lbody" id="oNew"></div></section>
+<section class="lane l-prep" aria-labelledby="lpH"><header><h3 id="lpH"><i></i>Preparing</h3><span class="lc" id="lpN">0</span></header><p class="lhint">Mark ready, then collected or served</p><div class="lbody" id="oPrep"></div></section>
+<section class="lane l-done" aria-labelledby="ldH"><header><h3 id="ldH"><i></i>Done today</h3><span class="lc" id="ldN">0</span></header><p class="lhint">Collected, served, declined or cancelled</p><div class="lbody" id="oDone"></div></section></div></section>
 <section class="tp" id="p-inbox" role="tabpanel"><p class="muted small intro">Questions your assistant couldn't answer, handed over to you. Reply to the customer if they left a contact, then tick it off.</p><div id="inboxList" class="list"></div></section>
 <section class="tp" id="p-bookings" role="tabpanel" hidden><p class="muted small intro" id="bkIntro">Booking requests from your website. Confirm, then message the customer on WhatsApp.</p><div id="bookingsList" class="list"></div></section>
 <section class="tp" id="p-info" role="tabpanel" hidden>
@@ -789,6 +830,10 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <p class="muted small">Customers pick a day and time on your website. You confirm each request in the Bookings tab.</p>
 <div id="bMore" class="omore"><div class="two2"><div><label class="lbl2" for="bMax">Biggest group online</label><input type="number" id="bMax" min="1" max="30"></div><div><label class="lbl2" for="bDays">How far ahead</label><select id="bDays"><option value="7">1 week</option><option value="14">2 weeks</option><option value="30">1 month</option><option value="60">2 months</option></select></div></div></div>
 <div class="ehd"><span class="muted small"></span><button type="button" class="btn sm" id="bSave"><span class="spin"></span><span class="lbl">Save</span></button></div></div>
+<div class="ecard" id="setDlv"><div class="ehd"><h3>Delivery apps</h3></div>
+<p class="muted small">On GrabFood, foodpanda or Deliveroo? Paste your shop link. Your website gets a Delivery button, and your assistant sends people there when they ask about delivery. Leave it empty if you don't deliver.</p>
+<label class="lbl2" for="dlvUrl">Your delivery shop link</label><input type="url" id="dlvUrl" inputmode="url" placeholder="https://food.grab.com/sg/en/restaurant/…" autocomplete="off">
+<div class="ehd"><span class="muted small"></span><button type="button" class="btn sm" id="dSave"><span class="spin"></span><span class="lbl">Save</span></button></div></div>
 <div class="ecard" id="qrCard"><h3>QR codes</h3><p class="muted small">Put these on your counter and tables. Table codes fill in the table number, so customers can order straight to their table.</p>
 <div class="qrsite"><div class="qrbox" id="qrSite"></div><div><b>Your website</b><p class="muted small" id="qrSiteUrl"></p><button type="button" class="btn ghost sm" id="qrCopy"><span class="lbl">Copy link</span></button></div></div>
 <div class="qrmake"><label class="lbl2" for="qrN">How many tables?</label><input type="number" id="qrN" min="1" max="60" value="10"><button type="button" class="btn sm" id="qrMake"><span class="spin"></span><span class="lbl">Make table codes</span></button><button type="button" class="btn ghost sm" id="qrPrint" hidden><span class="lbl">Print</span></button></div>
@@ -822,6 +867,10 @@ ${supportCafe ? `<div class="support">You're seeing this café's dashboard as it
 <div class="ctop"><span class="cstep" id="cStep"></span><button class="xbtn cx" type="button" id="cX" aria-label="Close the tour">${icon("x", 16)}</button></div>
 <div class="cbody" id="cBody"><h2 id="cH"></h2><p id="cP"></p><div class="tplan" id="cPlan" hidden></div></div>
 <div class="cfoot"><div class="tdots" id="cDots"></div><button type="button" class="btn ghost sm" id="cBack">Back</button><button type="button" class="btn sm" id="cNext">Next</button></div></div></div>
+<button type="button" class="hfab" id="hfab" aria-label="Open the hXe helper" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg><span>Help</span></button>
+<div class="hpan" id="hpan" role="dialog" aria-modal="false" aria-labelledby="hpT" hidden><div class="hph"><span class="hmk">h<i>X</i></span><div><b id="hpT">hXe helper</b><small>Sums up your day and takes you anywhere</small></div><button type="button" class="hx" id="hpX" aria-label="Close the helper">${icon("x", 16)}</button></div>
+<div class="hmsgs" id="hMsgs" aria-live="polite"></div><div class="hsug" id="hSug"></div>
+<form class="hform" id="hF" novalidate><input id="hIn" maxlength="200" autocomplete="off" placeholder="e.g. where do I change my hours?" aria-label="Ask the helper"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>
 <dialog id="dT" aria-labelledby="dTt"><div class="dh"><h2 id="dTt">Try your assistant</h2><button class="xbtn" type="button" data-close aria-label="Close">${icon("x", 18)}</button></div>
 <div class="db" style="display:grid;gap:10px"><p class="muted small">Ask what your customers usually ask. Test chats aren't saved and don't show in your Inbox or Report.</p>
 <div class="klog" id="tLog" aria-live="polite"></div><form class="kform" id="tF" novalidate><input id="tIn" maxlength="500" placeholder="Do you have halal food?" aria-label="Your test question" autocomplete="off"><button class="btn sm" id="tGo"><span class="spin"></span><span class="lbl">Send</span></button></form></div></dialog>
@@ -925,7 +974,7 @@ const H={setup:["We're setting up your assistant","Check your website and info b
 $('hero').hidden=!H;if(H){$('hh').textContent=H[0];$('hp').textContent=H[1]}
 
 renderSetup();if(!D.setup.tour&&D.role!=='admin'&&!tourAuto){tourAuto=true;setTimeout(openTour,600)}
-renderPause();renderSold();renderTeam();counts();renderOrders();renderInbox();renderBookings();renderReport();if(all||!dirty)renderInfo();if(all){renderSettings();renderAcct();renderFaq()}const staff=D.role==='staff';['setOrders','setBook','qrCard','teamCard','faqCard'].forEach(id=>$(id).hidden=staff);$('acctCard').hidden=D.role==='admin';if(!D.canEdit){$('tabInfo').hidden=true}
+renderPause();renderSold();renderTeam();counts();renderOrders();renderInbox();renderBookings();renderReport();if(all||!dirty)renderInfo();if(all){renderSettings();renderAcct();renderFaq()}const staff=D.role==='staff';['setOrders','setBook','setDlv','qrCard','teamCard','faqCard'].forEach(id=>$(id).hidden=staff);$('acctCard').hidden=D.role==='admin';if(!D.canEdit){$('tabInfo').hidden=true}
 if(all&&!firstShown){firstShown=true;if(!hadHash&&(D.settings.orders.on||D.orders.length))show('orders')}};
 document.querySelectorAll('dialog').forEach(d=>{const shut=d.close.bind(d);d.close=()=>{if(!d.open||d.classList.contains('out'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){shut();return}d.classList.add('out');setTimeout(()=>{d.classList.remove('out');shut()},190)};d.addEventListener('cancel',e=>{e.preventDefault();d.close()});d.addEventListener('click',e=>{if(e.target===d)d.close()})});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -1025,6 +1074,51 @@ $('cBack').onclick=()=>{if(ti>0){ti--;drawT()}};
 coach.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeTour()}else if(e.key==='ArrowRight')$('cNext').click();else if(e.key==='ArrowLeft')$('cBack').click();
 else if(e.key==='Tab'){const f=[...cBub.querySelectorAll('button')].filter(x=>!x.hidden);const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 addEventListener('resize',placeT);addEventListener('scroll',placeT,{passive:true});
+/* hXe helper: answers from the dashboard's own data and takes people to the right place (no AI needed) */
+const HP=$('hpan'),HM=$('hMsgs'),hfab=$('hfab');let hStarted=false;
+const hsay=(t,who)=>{const m=el('div',t,'hm '+(who||'bot'));HM.append(m);HM.scrollTop=HM.scrollHeight;return m};
+const hOpen=()=>{HP.hidden=false;hfab.setAttribute('aria-expanded','true');if(!hStarted){hStarted=true;const first=($('hi').textContent.split(', ')[1]||'').trim();hsay('Hi'+(first?' '+first:'')+'! I can sum up your day and take you to any part of your dashboard. What do you need?');hSugg()}setTimeout(()=>$('hIn').focus(),200)};
+const hClose=()=>{HP.hidden=true;hfab.setAttribute('aria-expanded','false')};
+hfab.onclick=hOpen;$('hpX').onclick=hClose;HP.addEventListener('keydown',e=>{if(e.key==='Escape'){hClose();hfab.focus()}});
+const flash=c=>{if(!c)return;if(c.tagName==='DETAILS')c.open=true;c.style.scrollMarginTop='140px';c.scrollIntoView({behavior:'smooth',block:c.offsetHeight>innerHeight*.6?'start':'center'});c.classList.remove('hflash');void c.offsetWidth;c.classList.add('hflash');setTimeout(()=>c.classList.remove('hflash'),1900)};
+const cardOf=(tab,txt)=>{const h=[...document.querySelectorAll('#p-'+tab+' h3')].find(x=>x.textContent.includes(txt));return h&&h.closest('.ecard')};
+const goTo=(tab,find)=>()=>{show(tab);setTimeout(()=>flash(typeof find==='string'?document.querySelector(find):find&&find()),90)};
+const can=sel=>{const e=typeof sel==='string'?document.querySelector(sel):sel;return !!e&&!e.hidden};
+const nOf=st=>D.orders.filter(o=>st.includes(o.status)).length;
+const unpaidOf=()=>D.orders.filter(o=>o.pay_status!=='paid'&&['new','accepted','ready','collected'].includes(o.status));
+const money=v=>'$'+Number(v||0).toFixed(2);
+const ownerOnly='Only the café owner can change that. Ask them, or they can do it from their login.';
+const HELP=[
+[/(set ?up|setting|change|add|connect|number|uen).{0,20}(pay ?now|payment)|(pay ?now|payment).{0,20}(set ?up|setting|number|uen|change)/i,()=>can('#setOrders')?['PayNow is set up in Settings, under Online orders. You can test it with your own bank app there.',[['PayNow settings',goTo('settings','#setOrders')]]]:[ownerOnly]],
+[/(unpaid|not paid|haven.?t paid|who.{0,10}paid|owe|check.{0,10}(bank|payment)|pay ?now)/i,()=>{const u=unpaidOf();return [u.length?u.length+' order'+(u.length>1?'s':'')+' not paid yet, '+money(u.reduce((a,o)=>a+o.total,0))+' in total.'+(u.some(o=>o.pay_status==='claimed')?' Some customers say they paid by PayNow: check your bank, then tap Mark paid.':''):'Everything is paid. Nice.',[['Show unpaid orders',()=>{show('orders');oPay='unpaid';renderOrders();setTimeout(()=>flash($('oFilt')),90)}],['Show PayNow orders',()=>{show('orders');oPay='paynow';renderOrders();setTimeout(()=>flash($('oFilt')),90)}]]]}],
+[/(pause|busy|stop (taking )?orders|too many|slow down|overwhelm)/i,()=>['You can pause new orders for 15 minutes up to the rest of today. Customers see that you’re busy.',[['Pause orders',()=>{show('orders');setTimeout(()=>{flash($('oTools'));$('pauseBtn').click()},120)}]]]],
+[/(sold ?out|run out|ran out|no more|finished (the|all))/i,()=>['Tap an item under Sold out today and customers see it straight away.',[['Sold out today',goTo('orders','#soldQ')]]]],
+[/(deliver|grab|foodpanda|deliveroo)/i,()=>can('#setDlv')?[D.settings.delivery?'Your website’s Delivery button goes to your delivery shop link. You can change it in Settings.':'Add your GrabFood, foodpanda or Deliveroo shop link in Settings. Your website then gets a Delivery button.',[['Delivery apps',goTo('settings','#setDlv')]]]:[ownerOnly]],
+[/(qr|print|sticker|table code)/i,()=>can('#qrCard')?['Your QR codes are in Settings. Pick how many tables, then Print.',[['QR codes',goTo('settings','#qrCard')]]]:[ownerOnly]],
+[/(staff|team|employee|worker|invite|add (someone|a person|my)|remove (someone|staff))/i,()=>can('#teamCard')?['Add or remove staff in Settings, under Your team. Each person gets their own link to set a password.',[['Your team',goTo('settings','#teamCard')]]]:[ownerOnly]],
+[/(password|log ?in|sign ?in|log ?out)/i,()=>['Change your password in Settings, under Your login.',[['Your login',goTo('settings','#acctCard')]]]],
+[/(home ?screen|install|\\bapp\\b)/i,()=>['You can add this dashboard to your phone’s home screen, so it opens like an app.',[['How to',goTo('settings',()=>cardOf('settings','home screen'))]]]],
+[/(alert|sound|notif|beep|miss(ed)? (an )?order|screen (off|sleep|on))/i,()=>['In the Orders tab, turn on Alerts and Keep screen on, and keep the page open at the counter. New orders play a sound.',[['Orders tools',goTo('orders','#oTools')]]]],
+[/(hour|opening|closing|open (on|at|till|until)|close (on|at|early)|holiday|public holiday|\\bph\\b|closed|notice|announcement|banner)/i,()=>{const ok=!!cardOf('info','Opening hours');return ['Opening hours and closures are in Your info. For a one-off, like a holiday, add a notice: it shows at the top of your website.'+(D.canEdit?'':' Only the owner can change them.'),[['Opening hours',goTo('info',()=>cardOf('info','Opening hours'))],['Notice for customers',goTo('info',()=>cardOf('info','Notice'))]]]}],
+[/(menu|price|item|dish|drink|food|allergen|add (a )?(new )?(drink|food|item|cake))/i,()=>['Your menu, prices and allergens are in Your info. Changes show on your website straight away.'+(D.canEdit?'':' Only the owner can change them.'),[['Edit menu',goTo('info',()=>cardOf('info','Menu'))]]]],
+[/(inbox|question|customer.{0,10}ask|teach|answer|reply|message)/i,()=>{const n=D.inbox.length;return [n?n+' question'+(n>1?'s':'')+' waiting in your Inbox. Tap Answer and teach and your assistant knows it from then on.':'Your Inbox is clear.',[['Open Inbox',goTo('inbox','#inboxList')],...(can('#faqCard')?[['Answers it knows',goTo('info','#faqCard')]]:[])]]}],
+[/(book|reserv|table for)/i,()=>{const w=D.bookings.filter(b=>b.status==='new').length,c=D.bookings.filter(b=>b.status==='confirmed').length;return [(w?w+' booking request'+(w>1?'s':'')+' waiting for you':'No booking requests waiting')+(c?', and '+c+' confirmed coming up.':'.'),[['Open Bookings',goTo('bookings','#bookingsList')],...(can('#setBook')?[['Booking settings',goTo('settings','#setBook')]]:[])]]}],
+[/(sales|revenue|earn|made|money|takings|how much)/i,()=>{const t=D.today||{};return ['Today: '+money(t.sales)+' from '+(t.orders||0)+' order'+(t.orders===1?'':'s')+'. For the week or month, see Report.',[['Open Report',goTo('report','#p-report .stats')]]]}],
+[/(download|csv|excel|spreadsheet|account(s|ing|ant)|export)/i,()=>['Download your orders as a spreadsheet from Report. Pick 7, 30 or 90 days first.',[['Download orders',goTo('report','#csvBtn')]]]],
+[/(best ?sell|popular|rating|review|feedback|report|stat|trend|busiest)/i,()=>['Report shows best sellers, ratings, what customers said and what they ask about most.',[['Best sellers',goTo('report','#rTopW')],['Reviews',goTo('report','#rRevW')]]]],
+[/(order|accept|preparing|ready|collect|kitchen)/i,()=>{const a=nOf(['new']),b=nOf(['accepted']),c=nOf(['ready']);return [a+b+c?[a&&a+' new',b&&b+' being prepared',c&&c+' ready for pickup'].filter(Boolean).join(', ')+'.':'No open orders right now. New ones pop up with a sound.',[['Open Orders',goTo('orders','#ordersList')]]]}],
+[/(website|\\bsite\\b|link|share|instagram|customers see)/i,()=>['Open your website to see what customers see. Share the link on Instagram or print the QR code.',[['My website',()=>$('site').click()],...(can('#qrCard')?[['QR codes',goTo('settings','#qrCard')]]:[])]]],
+[/(test|try).{0,20}(assistant|bot|chat|ai)|assistant|chatbot|\\bai\\b/i,()=>['Try your assistant the way a customer would. Test chats aren’t saved.',[['Try your assistant',()=>openTest()]]]],
+[/(tour|how (do i |to )?use|new here|show me around|get started|confus|lost)/i,()=>['The tour points out each part of the dashboard. It takes about a minute.',[['Start the tour',()=>openTour()]]]],
+[/(contact|hxe|support|human|call|whatsapp you|bug|broken|not working)/i,()=>['Message hXe on Instagram @hxeai.sg or email hxeai.sg@gmail.com. We usually reply the same day.']],
+[/(how.{0,12}(going|today|doing)|summary|what.?s (new|up|happening)|overview|catch me up|today)/i,()=>{const t=D.today||{},a=nOf(['new']),b=nOf(['accepted','ready']),u=unpaidOf().length,w=D.bookings.filter(x=>x.status==='new').length,q=D.inbox.length;
+ return ['Here’s today so far:\\n• '+a+' new order'+(a===1?'':'s')+', '+b+' being prepared\\n• '+u+' not paid yet\\n• '+w+' booking request'+(w===1?'':'s')+' waiting\\n• '+q+' question'+(q===1?'':'s')+' in your Inbox\\n• Sales: '+money(t.sales)+' from '+(t.orders||0)+' order'+(t.orders===1?'':'s'),
+ [a+b?['Open Orders',goTo('orders','#ordersList')]:null,w?['Open Bookings',goTo('bookings','#bookingsList')]:null,q?['Open Inbox',goTo('inbox','#inboxList')]:null].filter(Boolean)]}]];
+const hAnswer=t=>{for(const [re,f] of HELP){if(re.test(t)){const [msg,acts]=f();hsay(msg);if(acts&&acts.length){const r=el('div',null,'hacts');acts.forEach(([l,fn])=>{const b=el('button',l,'hgo');b.type='button';b.onclick=()=>{if(innerWidth<=600)hClose();fn()};r.append(b)});HM.append(r);HM.scrollTop=HM.scrollHeight}return}}
+ hsay('I’m not sure about that one. I can sum up your day, or take you to orders, payments, hours, the menu, bookings, staff, QR codes or your report. Or message hXe on Instagram @hxeai.sg.');hSugg()};
+const hSugg=()=>{const S=$('hSug');S.textContent='';S.hidden=false;["How’s today going?",'Show unpaid orders','Change my hours','Pause orders','Print QR codes','Add a staff member','Download my orders'].forEach(x=>{const b=el('button',x);b.type='button';b.onclick=()=>hAsk(x);S.append(b)})};
+const hAsk=t=>{t=t.trim();if(!t)return;hsay(t,'me');setTimeout(()=>hAnswer(t),250)};
+$('hF').onsubmit=e=>{e.preventDefault();const v=$('hIn').value;$('hIn').value='';hAsk(v)};
 /* orders */
 let firstShown=false;
 const OS={new:'New',accepted:'Preparing',ready:'Ready',collected:'Done',declined:'Declined',cancelled:'Cancelled'};
@@ -1034,7 +1128,7 @@ const whenOf=o=>o.mode==='dinein'?'Table '+o.table_no:o.pickup==='asap'?'Pickup 
 const payOf=o=>o.pay_status==='paid'?['Paid','active']:o.pay_method==='paynow'?(o.pay_status==='claimed'?['PayNow · customer says paid, check your bank','pilot']:['PayNow · not paid yet','paused']):['Pays at the counter','setup'];
 const oact=async(o,action,mins)=>{const r=await post('/api/owner/order',{id:o.id,action,mins,cafe:CAFE||undefined});if(r.ok)toast({accept:'Accepted',decline:'Declined',ready:'Marked ready',collected:'Done',cancel:'Cancelled',paid:'Marked paid'}[action]);else toast(r.d.message||'Could not update');load(false)};
 const orderCard=o=>{const c=el('article',null,'icard oc '+o.status);const top=el('div',null,'irow');const l=el('div');l.append(el('b','#'+o.code,'ocode'),el('span',whenOf(o),'owhen'));
-top.append(l,el('span',OS[o.status],'pill '+({new:'pilot',accepted:'active',ready:'active'}[o.status]||'paused')));c.append(top);
+top.append(l,el('span',OS[o.status],'pill '+({new:'pilot',accepted:'active',ready:'active',collected:'setup'}[o.status]||'paused')));c.append(top);
 c.append(el('div',o.name+' · '+o.phone+' · '+ago(o.created_at)+(o.ready_at&&o.status==='accepted'?' · ready by '+t12(o.ready_at):''),'muted small'));
 const ul=el('ul',null,'oitems');o.items.forEach(it=>{const li=el('li');li.append(el('b',it.q+' ×'),document.createTextNode(' '+it.n));if(it.note)li.append(el('em',' · '+it.note));ul.append(li)});c.append(ul);
 if(o.note)c.append(el('p','Note: '+o.note,'onote'));
@@ -1048,24 +1142,29 @@ if(['new','accepted','ready','collected'].includes(o.status)&&o.pay_status!=='pa
 const cn=D.cafe.name,msg=o.status==='ready'?'Hi '+o.name+', your order #'+o.code+' from '+cn+(o.mode==='dinein'?' is on its way.':' is ready for pickup!'):o.status==='declined'?'Hi '+o.name+', sorry, '+cn+' can’t take your order #'+o.code+' right now.':'Hi '+o.name+', thanks for your order #'+o.code+' at '+cn+(o.ready_at?'. It will be ready around '+t12(o.ready_at)+'.':'.');
 const link=['accepted','ready','declined'].includes(o.status)?wa({contact:o.phone},msg):null;if(link){const a=el('a','Message on WhatsApp','btn ghost xs');a.href=link;a.target='_blank';a.rel='noopener';row.append(a)}
 if(row.children.length)c.append(row);return c};
-const renderOrders=()=>{const box=$('ordersList'),dn=$('ordersDone');box.textContent='';dn.textContent='';const on=D.settings.orders.on;
-$('orIntro').textContent=on?'New orders appear here by themselves, with a sound. Accept each one, then mark it ready.':'Online ordering is off. Turn it on under Your info.';
-const act=D.orders.filter(o=>['new','accepted','ready'].includes(o.status)),fin=D.orders.filter(o=>!['new','accepted','ready'].includes(o.status));
-if(!act.length){const e=el('div',null,'empty');e.append(el('div','0','mono'),el('b',on?'No orders right now':'Ordering is off'),el('p',on?'Keep this page open. New orders pop up here with a sound.':'Customers can still see your menu, book and ask questions.'));box.append(e)}
-act.forEach(o=>box.append(orderCard(o)));fin.forEach(o=>dn.append(orderCard(o)));$('orDoneW').hidden=!fin.length;$('orDoneN').textContent=fin.length};
+let oPay='all';
+const PAYF={all:()=>true,paynow:o=>o.pay_method==='paynow',counter:o=>o.pay_method!=='paynow',unpaid:o=>o.pay_status!=='paid'&&!['declined','cancelled'].includes(o.status)};
+const LANES=[['oNew','lnN',o=>o.status==='new','No new orders. They pop up here with a sound.'],['oPrep','lpN',o=>o.status==='accepted'||o.status==='ready','Nothing being prepared.'],['oDone','ldN',o=>!['new','accepted','ready'].includes(o.status),'Finished orders show here.']];
+const renderOrders=()=>{const on=D.settings.orders.on;
+$('orIntro').textContent=on?'New orders appear here by themselves, with a sound. Accept each one, then mark it ready.':'Online ordering is off. Turn it on in Settings.';
+document.querySelectorAll('#oFilt .fch').forEach(b=>{const k=b.dataset.pay;b.setAttribute('aria-pressed',k===oPay);const n=D.orders.filter(o=>PAYF[k](o)&&o.status!=='declined'&&o.status!=='cancelled').length;b.dataset.n=n});
+const vis=D.orders.filter(PAYF[oPay]);
+LANES.forEach(([id,nid,f,empty])=>{const box=$(id),list=vis.filter(f);box.textContent='';$(nid).textContent=list.length;
+if(!list.length)box.append(el('p',oPay==='all'?(id==='oNew'&&!on?'Ordering is off. Customers can still see your menu, book and ask questions.':empty):'None with this payment.','lempty'));list.forEach(o=>box.append(orderCard(o)))})};
+document.querySelectorAll('#oFilt .fch').forEach(b=>b.onclick=()=>{oPay=b.dataset.pay;renderOrders()});
 /* ordering and booking settings */
 let pnType='mobile';
 const syncSet=()=>{$('oMore').hidden=!$('oOn').checked;$('pnBox').hidden=!$('oPn').checked;$('bMore').hidden=!$('bOn').checked;
 $('pnSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===pnType)));$('oPnId').placeholder=pnType==='mobile'?'e.g. 91234567':'e.g. 201912345K';$('pnLbl').textContent=pnType==='mobile'?'Mobile number registered for PayNow':'Business UEN registered for PayNow'};
 const renderSettings=()=>{const S=D.settings;$('oOn').checked=S.orders.on;$('oPick').checked=S.orders.pickup;$('oDine').checked=S.orders.dinein;$('oPrep').value=String(S.orders.prep);$('oCounter').checked=S.orders.counter;
-const pn=S.orders.paynow;$('oPn').checked=!!pn;pnType=pn?pn.type:'mobile';$('oPnId').value=pn?pn.id:'';$('oPnName').value=pn?pn.name:'';$('bOn').checked=S.bookings.on;$('bMax').value=S.bookings.max;$('bDays').value=String(S.bookings.days);$('pnTest').textContent='';syncSet()};
+const pn=S.orders.paynow;$('oPn').checked=!!pn;pnType=pn?pn.type:'mobile';$('oPnId').value=pn?pn.id:'';$('oPnName').value=pn?pn.name:'';$('bOn').checked=S.bookings.on;$('bMax').value=S.bookings.max;$('bDays').value=String(S.bookings.days);$('dlvUrl').value=S.delivery||'';$('pnTest').textContent='';syncSet()};
 ['oOn','oPn','bOn'].forEach(id=>$(id).onchange=syncSet);
 $('pnSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{pnType=b.dataset.v;$('pnTest').textContent='';syncSet()});
 $('pnTestBtn').onclick=async()=>{const box=$('pnTest');box.textContent='';const r=await fetch('/api/owner/paynow-test?type='+pnType+'&id='+encodeURIComponent($('oPnId').value)+'&name='+encodeURIComponent($('oPnName').value)+Q,{credentials:'same-origin'});const d=await r.json().catch(()=>({}));
 if(!r.ok){box.append(el('p',d.message||'Check the details.','err2'));return}const q=el('div',null,'pnq');q.innerHTML=d.svg;box.append(q,el('p','Scan this with your own banking app. It should show '+$('oPnName').value.trim()+' as who you are paying. Don’t finish the payment: just check the name, then cancel.','muted small'))};
-const saveSettings=async e=>{const b=e.currentTarget;busy(b,true);const r=await post('/api/owner/settings',{cafe:CAFE||undefined,orders:{on:$('oOn').checked,pickup:$('oPick').checked,dinein:$('oDine').checked,prep:+$('oPrep').value,counter:$('oCounter').checked,paynow:$('oPn').checked?{type:pnType,id:$('oPnId').value,name:$('oPnName').value}:null},bookings:{on:$('bOn').checked,max:+$('bMax').value,days:+$('bDays').value}});
+const saveSettings=async e=>{const b=e.currentTarget;busy(b,true);const r=await post('/api/owner/settings',{cafe:CAFE||undefined,orders:{on:$('oOn').checked,pickup:$('oPick').checked,dinein:$('oDine').checked,prep:+$('oPrep').value,counter:$('oCounter').checked,paynow:$('oPn').checked?{type:pnType,id:$('oPnId').value,name:$('oPnName').value}:null},bookings:{on:$('bOn').checked,max:+$('bMax').value,days:+$('bDays').value},delivery:$('dlvUrl').value.trim()});
 busy(b,false);if(r.ok){toast('Saved. Your website is updated.');load(false)}else toast(r.d.message||'Could not save')};
-$('oSave').onclick=saveSettings;$('bSave').onclick=saveSettings;
+$('oSave').onclick=saveSettings;$('bSave').onclick=saveSettings;$('dSave').onclick=saveSettings;
 /* live: check for new orders, bookings and questions every 20 seconds */
 let stamp=null,prevO=null,prevB=null;const baseTitle=document.title;
 const chime=()=>{try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach((t,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=i?1046:784;o.connect(g);g.connect(a.destination);const s=a.currentTime+t;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.4);o.start(s);o.stop(s+.45)})}catch(e){}};

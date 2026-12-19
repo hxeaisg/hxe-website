@@ -2,7 +2,7 @@
 // Owners and staff only ever reach their own café; the hXe admin can open any café (support view).
 import { now, audit, newId, createInvite, checkPassword, hashPassword, passwordProblem } from "./auth.js";
 import { qrSvg } from "./ui.js";
-import { buildProfile, ALL_DAYS } from "./cafe.js";
+import { buildProfile, ALL_DAYS, deliveryOf } from "./cafe.js";
 import { paynowQr, sgNow } from "./orders.js";
 
 const json = (data, status = 200) =>
@@ -104,7 +104,7 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
       role: me.role,
       canEdit: me.role !== "staff",
       info: { hours: p.hours, menu: p.menu, closures: p.closures, notice: p.notice, bookings: p.bookings, days: ALL_DAYS, faq: p.faq },
-      settings: { orders: p.orders, bookings: { on: p.bookings, max: p.book.max, days: p.book.days } },
+      settings: { orders: p.orders, bookings: { on: p.bookings, max: p.book.max, days: p.book.days }, delivery: p.delivery ? p.delivery.url : "" },
       me: { id: me.id, name: me.name, email: me.email, role: me.role },
       team,
       inbox,
@@ -308,7 +308,10 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
     const counter = so.counter !== false;
     if (so.on && !counter && !paynow) return fail("Choose at least one way for customers to pay.");
     if (so.on && so.pickup === false && so.dinein !== true) return fail("Choose pickup, dine-in or both.");
+    const dlvIn = String(body.delivery ?? info.settings?.delivery ?? "").trim();
+    if (dlvIn && !deliveryOf(dlvIn)) return fail("Paste the full delivery link, starting with https://");
     info.settings = {
+      delivery: dlvIn,
       orders: { on: so.on === true, pickup: so.pickup !== false, dinein: so.dinein === true, prep: Math.min(90, Math.max(5, Math.floor(Number(so.prep) || 15))), counter, paynow, paused_until: info.settings?.orders?.paused_until || null },
       bookings: { on: sb.on === true, max: Math.min(30, Math.max(1, Math.floor(Number(sb.max) || 8))), days: Math.min(60, Math.max(1, Math.floor(Number(sb.days) || 14))) },
     };

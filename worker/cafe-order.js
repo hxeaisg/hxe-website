@@ -132,10 +132,9 @@ textarea.inp{height:76px;padding:14px 16px;resize:none}
 export const trackerBar = `<button type="button" class="trk" id="trk" hidden><span class="pulse"></span><span id="trkT"></span><span>View ›</span></button>`;
 export function orderMarkup(p) {
   const o = p.orders;
-  return `<nav class="dock" aria-label="Quick actions">
+  return `${o.on || p.bookings ? `<nav class="dock" aria-label="Quick actions">
 ${o.on ? `<button type="button" class="dk pri" id="orderBtn">${IC.bag}Order</button><button type="button" class="dk pri cart" id="cartBtn" hidden>${IC.bag}<span>View order</span><b id="cartN">0</b><span id="cartT"></span></button>` : ""}
-${p.bookings ? `<button type="button" class="dk${o.on ? "" : " pri"}" data-book>${IC.cal}Book</button>` : ""}
-<button type="button" class="dk${o.on || p.bookings ? "" : " pri"}" data-chat>${IC.chat}Ask</button></nav>
+${p.bookings ? `<button type="button" class="dk${o.on ? "" : " pri"}" data-book>${IC.cal}Book</button>` : ""}</nav>` : ""}
 <dialog class="sheet" id="sItem" aria-labelledby="iH"><div class="sh"><h2 id="iH"></h2><button type="button" class="xb" data-x aria-label="Close">${IC.x}</button></div>
 <div class="sb itd"><span class="pr" id="iP"></span><p id="iD"></p><div class="tags" id="iA"></div>
 <div class="fld"><label class="lab" for="iN">Anything we should know?</label><input class="inp" id="iN" maxlength="120" placeholder="e.g. less sweet, no ice, warm it up"></div>

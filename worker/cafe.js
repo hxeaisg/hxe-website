@@ -32,6 +32,16 @@ const FONTS = {
   elegant: { face: ["Playfair Display", "PlayfairDisplay-Variable.woff2"], head: '"Playfair Display",Georgia,serif', body: "", w: 700, ls: "-.015em" },
 };
 
+// A delivery-app link the café gave us (GrabFood, foodpanda, Deliveroo…), shown as a Delivery button.
+export function deliveryOf(v) {
+  const s = String(v || "").trim();
+  if (!/^https:\/\/[^\s"<>]{4,300}$/.test(s)) return null;
+  let host = "";
+  try { host = new URL(s).hostname.toLowerCase(); } catch { return null; }
+  const name = /grab/.test(host) ? "GrabFood" : /foodpanda/.test(host) ? "foodpanda" : /deliveroo/.test(host) ? "Deliveroo" : "our delivery partner";
+  return { url: s, name };
+}
+
 export function buildProfile(cafe) {
   let info = {};
   try { info = JSON.parse(cafe.info || "{}"); } catch {}
@@ -72,6 +82,8 @@ export function buildProfile(cafe) {
   else if (menu.some((m) => m.sold)) ovLines.push("Sold out today: " + menu.filter((m) => m.sold).map((m) => m.n).join(", "));
   // ordering and booking settings the owner chose in the dashboard
   const st = info.settings || {}, so = st.orders || {}, sb = st.bookings || {};
+  const dlv = deliveryOf(st.delivery != null ? st.delivery : f["Delivery link"]);
+  if (dlv) ovLines.push("Delivery: we don't deliver ourselves, but customers can order delivery from us on " + dlv.name + " (" + dlv.url + "). Pickup and dine-in orders are on this website.");
   const orders = {
     on: so.on === true,
     pickup: so.pickup !== false,
@@ -118,6 +130,7 @@ export function buildProfile(cafe) {
     intro: f["Site intro"] || "",
     vibe: { feel: f["Ambience"] || "", known: f["Known for"] || "", sig: f["Signature item"] || "", crowd: f["Crowd"] || "", story: f["Our story"] || "", lead: f["Home page leads with"] || "" },
     languages: f["Languages"] || "",
+    delivery: dlv,
     handover: f["Handover contact"] || f["Phone / WhatsApp"] || "",
     avoid: f["Do not answer"] || "",
     // everything the assistant may answer from, minus private and internal fields
@@ -237,8 +250,10 @@ export function cafePage(nonce, p, { preview = false, embed = false, draft = fal
   const wa = phoneDigits ? "https://wa.me/" + (phoneDigits.startsWith("+") ? phoneDigits.slice(1) : phoneDigits.length === 8 ? "65" + phoneDigits : phoneDigits) : "";
   const o = p.orders;
   const canBuy = (m) => o.on && !m.sold && m.p != null && Number(m.p) > 0;
+  const dlvLabel = p.delivery ? (p.delivery.name === "our delivery partner" ? "Order delivery" : "Delivery on " + p.delivery.name) : "";
+  const dlvBtn = (cls) => (p.delivery ? `<a class="${cls} dlv" href="${esc(p.delivery.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>${esc(dlvLabel)}</a>` : "");
   const DATA = {
-    slug: p.slug, name: p.name, bot: p.bot, hours: p.hours, bookings: p.bookings, contact: p.handover, embed,
+    slug: p.slug, name: p.name, bot: p.bot, hours: p.hours, bookings: p.bookings, contact: p.handover, embed, delivery: p.delivery,
     orders: { on: o.on, pickup: o.pickup, dinein: o.dinein, prep: o.prep, counter: o.counter, paynow: !!o.paynow, paused: o.pausedUntil },
     book: p.book, menu: p.menu.map((m) => ({ n: m.n, p: m.p == null ? null : Number(m.p), d: m.d || "", a: m.a || [], sold: !!m.sold })),
     ic: { bag: IC.bag, minus: IC.minus, plus: IC.plus },
@@ -299,6 +314,24 @@ footer.cf{padding:44px 0 120px;color:var(--on);background:radial-gradient(circle
 footer.cf .big{display:block;width:100%;font-size:clamp(36px,7vw,72px);line-height:1;letter-spacing:-.03em;margin-bottom:22px;color:var(--on)}
 footer.cf a{color:inherit}footer.cf span{opacity:.85}footer.cf .big{opacity:1}
 @media(max-width:900px){.hgrid{grid-template-columns:1fr}.hart{display:none}section.s.tint::after{width:200px;height:200px;right:-120px;top:-100px}.hero::before{right:-260px;top:-260px}}
+.cfab{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom));z-index:32;width:62px;height:62px;border-radius:50%;border:0;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--g) 70%,#fff),var(--g) 60%);color:var(--on);display:grid;place-items:center;cursor:pointer;box-shadow:0 18px 40px -14px color-mix(in srgb,var(--g) 80%,#000),0 0 0 4px color-mix(in srgb,var(--g) 18%,transparent);transition:transform .3s var(--ease),opacity .25s;animation:fabIn .6s .3s var(--ease) both}
+.cfab:hover{transform:translateY(-3px) scale(1.03)}.cfab:active{transform:scale(.95)}
+.cfab .cav{position:absolute;left:-6px;top:-6px;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--card);color:var(--g);font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
+.cfab .cdot{position:absolute;right:4px;top:6px;width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px var(--g)}
+.cfab::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid color-mix(in srgb,var(--g) 45%,transparent);animation:ring 2.8s 1.5s infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes fabIn{from{opacity:0;transform:scale(.6) translateY(20px)}}
+body.chatting .cfab,body.chatting .ctip{opacity:0;pointer-events:none;transform:scale(.8)}
+.ctip{position:fixed;right:20px;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 76px);z-index:32;width:min(260px,calc(100vw - 40px));padding:14px 16px;border-radius:18px 18px 6px 18px;background:var(--card);color:var(--ink);box-shadow:0 20px 50px -20px rgba(0,0,0,.45),0 0 0 1px var(--line);display:grid;gap:3px;cursor:pointer;animation:tipIn .45s var(--ease)}
+.ctip[hidden]{display:none}.ctip b{font-size:15px}.ctip span{font-size:13.5px;color:var(--mut);line-height:1.4}
+.ctx{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:0;background:var(--soft);color:var(--mut);cursor:pointer;font-size:16px;line-height:1}
+@keyframes tipIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.navc{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 4px}
+.navb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--g);color:var(--on);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 8px 18px -10px color-mix(in srgb,var(--g) 80%,transparent)}
+.navb::after{content:"→";transition:transform .2s}.btn.dlv{display:inline-flex;align-items:center;gap:8px}.navb:hover::after{transform:translateX(3px)}
+.filters.flash{animation:flash 1.6s var(--ease)}@keyframes flash{20%,60%{box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 35%,transparent);border-radius:18px}}
+@media(max-width:760px){.cfab{right:14px;width:56px;height:56px}.cfab.up{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px)}.ctip{right:14px}.ctip.up{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 140px)}}
+@media(prefers-reduced-motion:reduce){.cfab,.cfab::after,.ctip{animation:none}}
 .ohead{padding:28px 0 4px}
 body:not(.ordering) .ohead{display:none}
 body.ordering main>section:not(#menu):not(.ohead){display:none}
@@ -396,7 +429,9 @@ ${embed ? "" : orderCss}`;
 <div class="msgs" id="msgs" aria-live="polite" style="--av:'${esc(initials(p.name)).replace(/'/g, "")}'"><div class="wel" aria-hidden="true"><span class="av">${esc(initials(p.name))}</span><b>${esc(p.name)}</b><p>Ask about the menu, allergens, hours${p.bookings ? " or bookings" : ""}.</p><ul><li>Replies in seconds</li><li>Knows our menu</li><li>Passes you to staff</li></ul></div><p class="day">Today</p></div>
 <div class="sugg" id="sugg"><button type="button">Are you open now?</button><button type="button">What's on the menu?</button>${p.bookings ? `<button type="button">I'd like to book a table</button>` : ""}<button type="button">Where are you?</button></div>
 <form class="in" id="f"><input id="q" autocomplete="off" maxlength="500" placeholder="Ask anything…" aria-label="Your message"><button aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
-<p class="note">AI assistant. Please tell staff about allergies when you order.</p></div>`;
+<p class="note">AI assistant. Please tell staff about allergies when you order.</p></div>${embed ? "" : `
+<button type="button" class="cfab${p.orders && p.orders.on || p.bookings ? " up" : ""}" id="cfab" data-chat aria-label="Chat with ${esc(p.bot)}"><span class="cav">${esc(initials(p.name))}</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><i class="cdot" aria-hidden="true"></i></button>
+<div class="ctip${p.orders && p.orders.on || p.bookings ? " up" : ""}" id="ctip" hidden><button type="button" class="ctx" id="ctipX" aria-label="Hide this tip">×</button><b>Hi! Need a hand?</b><span>Ask me about the menu, allergens${p.orders && p.orders.on ? ", ordering" : ""}${p.bookings ? " or booking a table" : ""}. I can take you there too.</span></div>`}`;
 
   const script = `const D=${JSON.stringify(DATA).replace(/</g, "\\u003c")};const $=id=>document.getElementById(id);
 const sgNow=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Singapore'}));return n};
@@ -417,18 +452,37 @@ document.querySelectorAll('.item').forEach(it=>{const a=(it.dataset.a||'').split
 const panel=$('panel'),msgs=$('msgs'),q=$('q');let hist=[],busy=false,started=false;
 const cid=(()=>{try{let v=sessionStorage.getItem('hxe-chat-'+D.slug);if(!v){v=crypto.randomUUID();sessionStorage.setItem('hxe-chat-'+D.slug,v)}return v}catch(e){return crypto.randomUUID()}})();
 const add=(t,who)=>{const m=document.createElement('div');m.className='m '+who;m.textContent=t;msgs.append(m);msgs.scrollTop=msgs.scrollHeight;return m};
-const addLink=(label,href,fn)=>{const m=document.createElement('div');m.className='m bot';const a=document.createElement('a');a.href=D.embed?'/c/'+D.slug+href:href;a.textContent=label;if(!D.embed)a.onclick=e=>{close();if(fn){e.preventDefault();fn()}};else a.target='_top';m.append(a);msgs.append(m);msgs.scrollTop=msgs.scrollHeight};
+/* take people where they need to go: chips under a reply, picked from what they asked and the assistant's hint */
+const leaveOrdering=()=>{if(document.body.classList.contains('ordering')){history.pushState(null,'',location.pathname+location.search);dispatchEvent(new HashChangeEvent('hashchange'))}};
+const go=(id,chips)=>{close();if(id!=='menu')leaveOrdering();const t=$(id);if(!t)return;setTimeout(()=>{t.scrollIntoView({behavior:'smooth',block:'start'});
+if(chips){const f=document.querySelector('.filters .chip');if(f){f.parentElement.classList.add('flash');setTimeout(()=>f.parentElement.classList.remove('flash'),1600);f.focus({preventScroll:true})}}},60)};
+const NAV={delivery:[D.delivery?(D.delivery.name==='our delivery partner'?'Order delivery':'Delivery on '+D.delivery.name):'','',/(deliver|grab|foodpanda|deliveroo|to my (house|home|office))/i,()=>{close();window.open(D.delivery.url,'_blank','noopener')},()=>!!D.delivery],
+order:['Start an order','#order',/\\b(order|takeaway|take ?away|pick ?up|collect|buy)/i,()=>window.HX&&window.HX.order(),()=>D.orders.on],
+book:['Book a table','#book',/(book|reserv|table for|\\bseats?\\b)/i,()=>window.HX&&window.HX.book(),()=>D.bookings],
+allergy:['Filter the menu','#menu',/(allerg|\\bnuts?\\b|peanut|gluten|dairy|lactose|\\beggs?\\b|vegan|vegetarian|halal|shellfish)/i,()=>go('menu',true),()=>!!document.querySelector('.filters')],
+menu:['See the menu','#menu',/(menu|\\beat\\b|food|drink|coffee|\\btea\\b|cake|price|recommend|signature|popular|vegan|vegetarian)/i,()=>go('menu'),()=>!!$('menu')],
+visit:['Hours and directions','#visit',/(where|address|direction|locat|park|\\bmrt\\b|\\bbus\\b|get there|hours?\\b|open|close|today|tonight)/i,()=>go('visit'),()=>!!$('visit')],
+about:['About us','#about',/(about|story|who are you|\\bvibe\\b)/i,()=>go('about'),()=>!!$('about')]};
+const navChips=(said,hint)=>{const keys=[];const push=k=>{if(k&&NAV[k]&&!keys.includes(k)&&NAV[k][4]())keys.push(k)};push(hint);Object.keys(NAV).forEach(k=>{if(NAV[k][2].test(said))push(k)});
+if(!keys.length)return;const row=document.createElement('div');row.className='navc';keys.slice(0,2).forEach(k=>{const n=NAV[k];let b;
+if(k==='delivery'){b=document.createElement('a');b.href=D.delivery.url;b.target='_blank';b.rel='noopener'}else if(D.embed){b=document.createElement('a');b.href='/c/'+D.slug+n[1];b.target='_top'}else{b=document.createElement('button');b.type='button';b.onclick=n[3]}
+b.className='navb';b.textContent=n[0];row.append(b)});msgs.append(row);msgs.scrollTop=msgs.scrollHeight};
 const greet=()=>{if(started)return;started=true;add(D.greet||'Hi! I\\'m the '+D.bot+' assistant. Ask me about the menu, allergens, hours'+(D.bookings?' or bookings':'')+'.','bot')};
-const open=()=>{panel.classList.add('on');greet();setTimeout(()=>q.focus(),300)};const close=()=>panel.classList.remove('on');
+const tip=$('ctip');
+const open=()=>{panel.classList.add('on');document.body.classList.add('chatting');if(tip)tip.hidden=true;greet();setTimeout(()=>q.focus(),300)};
+const close=()=>{panel.classList.remove('on');document.body.classList.remove('chatting')};
+if(tip){let seen=false;try{seen=!!sessionStorage.getItem('hxe-tip')}catch(e){}
+ if(!seen)setTimeout(()=>{if(!panel.classList.contains('on'))tip.hidden=false},6000);
+ $('ctipX').onclick=e=>{e.stopPropagation();tip.hidden=true;try{sessionStorage.setItem('hxe-tip','1')}catch(e){}};
+ tip.onclick=e=>{if(e.target.id!=='ctipX'){try{sessionStorage.setItem('hxe-tip','1')}catch(x){}open()}}}
 if(D.embed)greet();
 document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=open);if($('x'))$('x').onclick=close;
 const send=async t=>{t=t.trim();if(!t||busy)return;busy=true;$('sugg').hidden=true;add(t,'me');hist.push({role:'user',content:t});
 const ty=add('','bot ty');ty.innerHTML='<i></i><i></i><i></i>';
 try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cafe:D.slug,chat_id:cid,messages:hist.slice(-12)})});
  const d=await r.json().catch(()=>({}));ty.remove();
- if(!r.ok||typeof d.reply!=='string')throw 0;hist.push({role:'assistant',content:d.reply});add(d.reply,'bot');
- if(d.link==='menu')addLink('See the menu →','#menu');if(d.link==='visit')addLink('Hours and directions →','#visit');if(d.link==='book'&&D.bookings)addLink('Book a table →','#book',()=>window.HX&&window.HX.book());if(d.link==='order'&&D.orders.on)addLink('Start an order →','#order',()=>window.HX&&window.HX.order());
-}catch(e){ty.remove();hist.pop();add('Sorry, I can\\'t reply right now.'+(D.contact?' Please contact us at '+D.contact+'.':' Please try again in a moment.'),'bot')}
+ if(!r.ok||typeof d.reply!=='string')throw 0;hist.push({role:'assistant',content:d.reply});add(d.reply,'bot');navChips(t,d.link);
+}catch(e){ty.remove();hist.pop();add('Sorry, I can\\'t reply right now.'+(D.contact?' Please contact us at '+D.contact+'.':' Please try again in a moment.'),'bot');navChips(t)}
 busy=false};
 $('f').onsubmit=e=>{e.preventDefault();const t=q.value;q.value='';send(t)};
 $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent));`;
@@ -447,7 +501,7 @@ $('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent
 <main>
 <section class="hero"><div class="wrap"><div class="hgrid"><div><span class="kick" id="now"><span class="dot"></span><span>Hours below</span></span>
 <h1>${esc(p.name)}</h1><p>${esc(p.type)}${p.address ? " · " + esc(p.address.split("\n")[0]) : ""}</p>${vibeLine ? `<p class="vibe">${esc(vibeLine)}</p>` : ""}
-<div class="cta">${o.on ? `<button type="button" class="btn" data-order>Order now</button>` : `<a class="btn" href="#menu">See the menu</a>`}${p.bookings ? `<button type="button" class="btn ${o.on ? "o" : ""}" data-book>Book a table</button>` : ""}<button type="button" class="btn o" data-chat>Ask a question</button></div></div>${heroArt}</div>
+<div class="cta">${o.on ? `<button type="button" class="btn" data-order>Order now</button>` : `<a class="btn" href="#menu">See the menu</a>`}${p.bookings ? `<button type="button" class="btn ${o.on ? "o" : ""}" data-book>Book a table</button>` : ""}${dlvBtn("btn o")}<button type="button" class="btn o" data-chat>Ask a question</button></div></div>${heroArt}</div>
 <div class="facts"><div class="fact"><small>Today</small><b id="todayH">See our hours</b></div>
 <div class="fact"><small>Find us</small><b>${esc(p.address.split("\n")[0] || "Message us for directions")}</b></div>
 <div class="fact"><small>Contact</small><b>${esc(p.phone || (ig ? "@" + ig : "Chat with us"))}</b></div></div></div></section>
@@ -458,7 +512,7 @@ ${p.menu.length ? `<p class="warn">Allergen information is a guide. Please tell 
 <section class="s tint" id="visit"><div class="wrap"><p class="eye">Come by</p><h2>Visit</h2><div class="visit">
 <div class="box"><h3>Opening hours</h3>${hoursRows ? `<table>${hoursRows}</table>` : `<p>Ask our assistant for today's hours.</p>`}${p.closures ? `<p>${esc(p.closures)}</p>` : ""}</div>
 <div class="box"><h3>Find us</h3><p>${esc(p.address || "Message us for our address.")}</p>${p.mrt ? `<p>Nearest MRT: ${esc(p.mrt)}</p>` : ""}${p.parking ? `<p>Parking: ${esc(p.parking)}</p>` : ""}
-<div class="cta">${mapsUrl ? `<a class="btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}${wa ? `<a class="btn o" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp us</a>` : ""}${ig ? `<a class="btn o" href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">Instagram</a>` : ""}${site ? `<a class="btn o" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : ""}</div></div></div></div></section>
+<div class="cta">${mapsUrl ? `<a class="btn" href="${esc(mapsUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}${wa ? `<a class="btn o" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp us</a>` : ""}${ig ? `<a class="btn o" href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">Instagram</a>` : ""}${site ? `<a class="btn o" href="${esc(site)}" target="_blank" rel="noopener">Website</a>` : ""}${dlvBtn("btn o")}</div></div></div></div></section>
 ${p.good.length ? `<section class="s" id="good"><div class="wrap"><p class="eye">Before you come</p><h2>Good to know</h2><div class="good">${p.good.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div></div></section>` : ""}
 ${(p.faq || []).length ? `<section class="s tint" id="faq"><div class="wrap"><p class="eye">Asked often</p><h2>Questions people ask</h2><div class="faq">${p.faq.slice(0, 12).map((x) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("")}</div></div></section>` : ""}
 </main>

@@ -1,7 +1,7 @@
 // The sample café (Pandan & Co.) used by /demo, and the sample owner dashboard at /demo/dashboard.
 // The sample dashboard is the real dashboard page; a small script in the page answers its
 // /api/owner/* calls from sample data in the browser, so nothing is ever saved or sent.
-import { buildProfile, ALL_DAYS } from "./cafe.js";
+import { buildProfile, ALL_DAYS, deliveryOf } from "./cafe.js";
 import { sgNow, paynowQr } from "./orders.js";
 import { qrSvg } from "./ui.js";
 
@@ -35,6 +35,7 @@ export const DEMO_INFO = JSON.stringify({
 export const demoProfile = () => {
   const p = buildProfile({ name: "Pandan & Co.", slug: "pandan-and-co", info: DEMO_INFO });
   p.popular = ["Pandan latte", "Kaya toast set"];
+  p.delivery = deliveryOf("https://food.grab.com/sg/en/");
   return p;
 };
 
@@ -116,7 +117,7 @@ export function demoSeed() {
     cafe: { id: "demo", name: p.name, slug: p.slug, status: "pilot", plan: "growth" },
     role: "owner", canEdit: true,
     info: { hours: p.hours, menu: p.menu, closures: p.closures, notice: p.notice, bookings: p.bookings, days: ALL_DAYS, faq: p.faq },
-    settings: { orders: p.orders, bookings: { on: p.bookings, max: p.book.max, days: p.book.days } },
+    settings: { orders: p.orders, bookings: { on: p.bookings, max: p.book.max, days: p.book.days }, delivery: p.delivery ? p.delivery.url : "" },
     me: { id: "u1", name: "Sam Tan", email: "sam@pandanandco.sg", role: "owner" },
     team, inbox, bookings, orders,
     today: { orders: 0, sales: 0 },
@@ -164,7 +165,8 @@ else if(b.action==='paid'||b.action==='unpaid')o.pay_status=b.action;else return
 '/api/owner/faq-remove':(b)=>{const f=S.info.faq,i=Number(b.i);if(!f[i]||f[i].q!==b.q)return bad('That answer changed. Refresh and try again.',409);f.splice(i,1);return jr({ok:true,faq:f})},
 '/api/owner/password':()=>bad('This is a sample dashboard, so there\\'s no password to change.'),
 '/api/owner/settings':(b)=>{const so=b.orders||{},sb=b.bookings||{};const counter=so.counter!==false;const pn=so.paynow&&(so.paynow.id||so.paynow.name)?so.paynow:null;if(so.on&&!counter&&!pn)return bad('Choose at least one way for customers to pay.');if(so.on&&so.pickup===false&&so.dinein!==true)return bad('Choose pickup, dine-in or both.');
-S.settings={orders:Object.assign({},S.settings.orders,{on:so.on===true,pickup:so.pickup!==false,dinein:so.dinein===true,prep:Math.min(90,Math.max(5,Math.floor(Number(so.prep)||15))),counter:counter,paynow:pn}),bookings:{on:sb.on===true,max:Math.min(30,Math.max(1,Math.floor(Number(sb.max)||8))),days:Math.min(60,Math.max(1,Math.floor(Number(sb.days)||14)))}};S.info.bookings=S.settings.bookings.on;return jr({ok:true})},
+const dl=String(b.delivery==null?S.settings.delivery:b.delivery).trim();if(dl&&!/^https:\\/\\/\\S{4,300}$/.test(dl))return bad('Paste the full delivery link, starting with https://');
+S.settings={delivery:dl,orders:Object.assign({},S.settings.orders,{on:so.on===true,pickup:so.pickup!==false,dinein:so.dinein===true,prep:Math.min(90,Math.max(5,Math.floor(Number(so.prep)||15))),counter:counter,paynow:pn}),bookings:{on:sb.on===true,max:Math.min(30,Math.max(1,Math.floor(Number(sb.max)||8))),days:Math.min(60,Math.max(1,Math.floor(Number(sb.days)||14)))}};S.info.bookings=S.settings.bookings.on;return jr({ok:true})},
 '/api/owner/resolve':(b)=>{const n=S.inbox.length;S.inbox=S.inbox.filter(x=>x.id!==Number(b.id));if(S.inbox.length===n)return bad('Message not found.',404);bump();return jr({ok:true})},
 '/api/owner/progress':()=>jr({ok:true,allergens:S.setup.allergens}),
 '/api/owner/info':(b)=>{const h={};(S.info.days||[]).forEach(d=>{const v=b.hours&&b.hours[d];if(!v)return;if(v.closed)h[d]='closed';else if(/^\\d\\d:\\d\\d$/.test(v.open)&&/^\\d\\d:\\d\\d$/.test(v.close))h[d]=v.open+' to '+v.close});
