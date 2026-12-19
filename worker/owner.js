@@ -19,6 +19,28 @@ async function cafeFor(db, me, requested) {
 const BOOKING_STATUSES = ["new", "confirmed", "declined", "cancelled", "no_show", "done"];
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
+// The report's period, from the query string: ?days=1 (today, from midnight), 7, 30 or 90 (rolling),
+// or ?from=YYYY-MM-DD&to=YYYY-MM-DD (whole Singapore days, up to a year back). since <= created_at < until.
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const sgMidnight = (d) => Date.parse(d + "T00:00:00+08:00");
+function periodOf(url, fallback = 7) {
+  const t = now(), today = sgNow().date, q = url.searchParams;
+  const from = q.get("from"), to = q.get("to");
+  if (from || to) {
+    if (!DAY_RE.test(from || "") || !DAY_RE.test(to || "") || isNaN(sgMidnight(from)) || isNaN(sgMidnight(to))) return { error: "Pick a start and an end date." };
+    if (from > to) return { error: "The start date is after the end date." };
+    if (to > today) return { error: "The end date can't be in the future." };
+    const since = sgMidnight(from), until = sgMidnight(to) + 86400000;
+    if (until - since > 366 * 86400000) return { error: "Pick up to one year at a time." };
+    const days = Math.round((until - since) / 86400000);
+    return { kind: "range", since, until: Math.min(until, t + 1), from, to, days, hourly: days === 1 };
+  }
+  const n = Number(q.get("days"));
+  if (n === 1) return { kind: "today", since: sgMidnight(today), until: t + 1, from: today, to: today, days: 1, hourly: true };
+  const days = [7, 30, 90].includes(n) ? n : fallback;
+  return { kind: "rolling", since: t - days * 86400000, until: t + 1, from: new Date(t - days * 86400000 + 8 * 3600000).toISOString().slice(0, 10), to: today, days, hourly: false };
+}
+
 export async function ownerApi(req, env, me, path, sessionHash = null) {
   const db = env.DB, url = new URL(req.url);
   let body = null;
@@ -30,8 +52,9 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
   if (!cafe) return fail("Café not found.", 404);
 
   if (path === "/api/owner/data" && req.method === "GET") {
-    const days = [7, 30, 90].includes(Number(url.searchParams.get("days"))) ? Number(url.searchParams.get("days")) : 7;
-    const since = now() - days * 86400000;
+    const per = periodOf(url);
+    if (per.error) return fail(per.error);
+    const { since, until, days } = per;
     const p = buildProfile(cafe);
     // Inbox: questions the assistant handed to the team, newest first, with the chat around them
     const open = (await db
@@ -53,35 +76,35 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
       .prepare("SELECT COUNT(*) AS n, SUM(total_cents) AS c FROM orders WHERE cafe_id = ? AND created_at > ? AND status NOT IN ('declined','cancelled')")
       .bind(cafe.id, dayStart).first();
     const ord = await db
-      .prepare("SELECT COUNT(*) AS n, SUM(total_cents) AS c FROM orders WHERE cafe_id = ? AND created_at > ? AND status NOT IN ('declined','cancelled')")
-      .bind(cafe.id, since).first();
+      .prepare("SELECT COUNT(*) AS n, SUM(total_cents) AS c FROM orders WHERE cafe_id = ? AND created_at >= ? AND created_at < ? AND status NOT IN ('declined','cancelled')")
+      .bind(cafe.id, since, until).first();
     const bookings = (await db
       .prepare("SELECT id, code, name, contact, party, at_text, day, time, source, notes, status, created_at FROM bookings WHERE cafe_id = ? AND (status IN ('new','confirmed') OR created_at > ?) ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'confirmed' THEN 1 ELSE 2 END, created_at DESC LIMIT 100")
       .bind(cafe.id, now() - 30 * 86400000).all()).results;
     // Report for the chosen period
     const r1 = await db
-      .prepare("SELECT COUNT(DISTINCT chat_id) AS chats, SUM(role = 'user') AS questions, SUM(role = 'user' AND handoff = 1) AS handoffs FROM messages WHERE cafe_id = ? AND created_at > ?")
-      .bind(cafe.id, since).first();
+      .prepare("SELECT COUNT(DISTINCT chat_id) AS chats, SUM(role = 'user') AS questions, SUM(role = 'user' AND handoff = 1) AS handoffs FROM messages WHERE cafe_id = ? AND created_at >= ? AND created_at < ?")
+      .bind(cafe.id, since, until).first();
     const topics = (await db
-      .prepare("SELECT topic, COUNT(*) AS n FROM messages WHERE cafe_id = ? AND role = 'user' AND topic IS NOT NULL AND created_at > ? GROUP BY lower(topic) ORDER BY n DESC LIMIT 10")
-      .bind(cafe.id, since).all()).results;
+      .prepare("SELECT topic, COUNT(*) AS n FROM messages WHERE cafe_id = ? AND role = 'user' AND topic IS NOT NULL AND created_at >= ? AND created_at < ? GROUP BY lower(topic) ORDER BY n DESC LIMIT 10")
+      .bind(cafe.id, since, until).all()).results;
     const unanswered = (await db
-      .prepare("SELECT content, created_at FROM messages WHERE cafe_id = ? AND role = 'user' AND handoff = 1 AND created_at > ? ORDER BY created_at DESC LIMIT 15")
-      .bind(cafe.id, since).all()).results;
+      .prepare("SELECT content, created_at FROM messages WHERE cafe_id = ? AND role = 'user' AND handoff = 1 AND created_at >= ? AND created_at < ? ORDER BY created_at DESC LIMIT 15")
+      .bind(cafe.id, since, until).all()).results;
     const perDay = (await db
-      .prepare("SELECT date(created_at / 1000, 'unixepoch', '+8 hours') AS d, COUNT(*) AS n FROM messages WHERE cafe_id = ? AND role = 'user' AND created_at > ? GROUP BY d ORDER BY d")
-      .bind(cafe.id, since).all()).results;
+      .prepare(`SELECT ${per.hourly ? "strftime('%H:00', created_at / 1000, 'unixepoch', '+8 hours')" : "date(created_at / 1000, 'unixepoch', '+8 hours')"} AS d, COUNT(*) AS n FROM messages WHERE cafe_id = ? AND role = 'user' AND created_at >= ? AND created_at < ? GROUP BY d ORDER BY d`)
+      .bind(cafe.id, since, until).all()).results;
     const bk = await db
-      .prepare("SELECT COUNT(*) AS total, SUM(status = 'confirmed' OR status = 'done') AS ok, SUM(party) AS people FROM bookings WHERE cafe_id = ? AND created_at > ?")
-      .bind(cafe.id, since).first();
+      .prepare("SELECT COUNT(*) AS total, SUM(status = 'confirmed' OR status = 'done') AS ok, SUM(party) AS people FROM bookings WHERE cafe_id = ? AND created_at >= ? AND created_at < ?")
+      .bind(cafe.id, since, until).first();
     // Best sellers from online orders in the period
     const sold = {};
-    for (const o of (await db.prepare("SELECT items FROM orders WHERE cafe_id = ? AND created_at > ? AND status NOT IN ('declined','cancelled') ORDER BY created_at DESC LIMIT 1000").bind(cafe.id, since).all()).results) {
+    for (const o of (await db.prepare("SELECT items FROM orders WHERE cafe_id = ? AND created_at >= ? AND created_at < ? AND status NOT IN ('declined','cancelled') ORDER BY created_at DESC LIMIT 1000").bind(cafe.id, since, until).all()).results) {
       for (const it of JSON.parse(o.items || "[]")) { const k = it.n; sold[k] = sold[k] || { n: k, q: 0, sales: 0 }; sold[k].q += it.q; sold[k].sales += it.q * it.p; }
     }
     const topItems = Object.values(sold).sort((a, b) => b.q - a.q).slice(0, 8);
-    const rate = await db.prepare("SELECT AVG(rating) AS r, COUNT(rating) AS n FROM orders WHERE cafe_id = ? AND rated_at > ?").bind(cafe.id, since).first();
-    const reviews = (await db.prepare("SELECT code, name, rating, feedback, rated_at FROM orders WHERE cafe_id = ? AND rated_at > ? AND feedback IS NOT NULL ORDER BY rated_at DESC LIMIT 8").bind(cafe.id, since).all()).results;
+    const rate = await db.prepare("SELECT AVG(rating) AS r, COUNT(rating) AS n FROM orders WHERE cafe_id = ? AND rated_at >= ? AND rated_at < ?").bind(cafe.id, since, until).first();
+    const reviews = (await db.prepare("SELECT code, name, rating, feedback, rated_at FROM orders WHERE cafe_id = ? AND rated_at >= ? AND rated_at < ? AND feedback IS NOT NULL ORDER BY rated_at DESC LIMIT 8").bind(cafe.id, since, until).all()).results;
     const team = me.role === "staff" ? [] : (await db
       .prepare("SELECT id, name, email, role, pw_hash IS NULL AS pending, last_login_at FROM users WHERE cafe_id = ? ORDER BY role, created_at")
       .bind(cafe.id).all()).results;
@@ -113,6 +136,7 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
       today: { orders: today?.n || 0, sales: (today?.c || 0) / 100 },
       report: {
         days,
+        period: { kind: per.kind, from: per.from, to: per.to, hourly: per.hourly },
         chats: r1?.chats || 0,
         questions: r1?.questions || 0,
         handoffs: r1?.handoffs || 0,
@@ -145,14 +169,15 @@ export async function ownerApi(req, env, me, path, sessionHash = null) {
   // Orders as a spreadsheet (CSV) for the owner's accounts
   if (path === "/api/owner/export" && req.method === "GET") {
     if (me.role === "staff") return fail("Only the owner can download orders.", 403);
-    const d = Math.min(366, Math.max(1, Math.floor(Number(url.searchParams.get("days")) || 30)));
-    const rows = (await db.prepare("SELECT * FROM orders WHERE cafe_id = ? AND created_at > ? ORDER BY created_at DESC LIMIT 5000").bind(cafe.id, now() - d * 86400000).all()).results;
+    const per = periodOf(url, 30);
+    if (per.error) return fail(per.error);
+    const rows = (await db.prepare("SELECT * FROM orders WHERE cafe_id = ? AND created_at >= ? AND created_at < ? ORDER BY created_at DESC LIMIT 5000").bind(cafe.id, per.since, per.until).all()).results;
     const cell = (v) => { let x = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
     const sg = (t) => new Date(t + 8 * 3600000).toISOString().replace("T", " ").slice(0, 16);
     const head = ["Date and time", "Order", "Status", "Type", "Table", "Name", "Phone", "Items", "Total (SGD)", "Payment", "Paid", "Rating", "Feedback"];
     const lines = [head.join(",")].concat(rows.map((o) => [sg(o.created_at), "#" + o.code, o.status, o.mode === "dinein" ? "Table" : "Pickup", o.table_no || "", o.name, o.phone, JSON.parse(o.items || "[]").map((i) => i.q + " x " + i.n + (i.note ? " (" + i.note + ")" : "")).join("; "), (o.total_cents / 100).toFixed(2), o.pay_method === "paynow" ? "PayNow" : "Counter", o.pay_status === "paid" ? "Yes" : "No", o.rating || "", o.feedback || ""].map(cell).join(",")));
-    await audit(db, me, "orders_exported", String(d), cafe.id);
-    return new Response("\ufeff" + lines.join("\r\n"), { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${cafe.slug}-orders-${sgNow().date}.csv"`, "cache-control": "no-store" } });
+    await audit(db, me, "orders_exported", per.from + " to " + per.to, cafe.id);
+    return new Response("\ufeff" + lines.join("\r\n"), { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${cafe.slug}-orders-${per.from === per.to ? per.from : per.from + "-to-" + per.to}.csv"`, "cache-control": "no-store" } });
   }
 
   // QR codes to print: the café's website, and one per table for ordering at the table

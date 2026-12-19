@@ -52,7 +52,10 @@ function report(days, menu, t) {
   const w = [0.24, 0.19, 0.14, 0.1, 0.08, 0.07, 0.06, 0.05, 0.04, 0.03];
   const topics = TOPICS.map((topic, i) => ({ topic, n: Math.max(1, Math.round(questions * w[i] * (0.85 + r() * 0.3))) }));
   const perDay = [];
-  for (let i = days - 1; i >= 0; i--) {
+  if (days === 1) {
+    const h = Math.max(8, new Date(t + 8 * 3600000).getUTCHours());
+    for (let k = 8; k <= Math.min(h, 18); k++) perDay.push({ d: String(k).padStart(2, "0") + ":00", n: Math.round((k === 12 || k === 13 ? 4 : 1) + r() * 3) });
+  } else for (let i = days - 1; i >= 0; i--) {
     const d = new Date(t - i * 86400000 + 8 * 3600000), wd = d.getUTCDay();
     perDay.push({ d: d.toISOString().slice(0, 10), n: wd === 1 ? Math.round(2 + r() * 3) : Math.round((wd === 0 || wd === 6 ? 13 : 8) + r() * 6) });
   }
@@ -121,7 +124,7 @@ export function demoSeed() {
     me: { id: "u1", name: "Sam Tan", email: "sam@pandanandco.sg", role: "owner" },
     team, inbox, bookings, orders,
     today: { orders: 0, sales: 0 },
-    reports: { 7: report(7, m, t), 30: report(30, m, t), 90: report(90, m, t) },
+    reports: { 1: report(1, m, t), 7: report(7, m, t), 30: report(30, m, t), 90: report(90, m, t) },
     sgDate: sg.date,
   };
 }
@@ -148,7 +151,11 @@ d.bookings.sort((a,b)=>({new:0,confirmed:1}[a.status]??2)-({new:0,confirmed:1}[b
 let stamp=1;const bump=()=>{stamp++};
 const MOVE={accept:[['new'],'accepted'],decline:[['new'],'declined'],ready:[['new','accepted'],'ready'],collected:[['accepted','ready'],'collected'],cancel:[['new','accepted','ready'],'cancelled']};
 const H={
-'/api/owner/data':(q)=>jr(dataOf(Number(q.get('days'))||7)),
+'/api/owner/data':(q)=>{const f=q.get('from'),t=q.get('to'),today=sgDay();
+if(f||t){if(!f||!t)return bad('Pick a start and an end date.');if(f>t)return bad('The start date is after the end date.');if(t>today)return bad('The end date can\\'t be in the future.');
+const n=Math.round((Date.parse(t)-Date.parse(f))/864e5)+1;if(n>366)return bad('Pick up to one year at a time.');const d=dataOf(n===1?1:n<=7?7:n<=30?30:90);d.report=Object.assign({},d.report,{days:n,period:{kind:'range',from:f,to:t,hourly:n===1}});return jr(d)}
+const n=Number(q.get('days'));const d=dataOf([1,7,30,90].includes(n)?n:7);const k=n===1?'today':'rolling';d.report=Object.assign({},d.report,{period:{kind:k,from:k==='today'?today:new Date(Date.now()+288e5-d.report.days*864e5).toISOString().slice(0,10),to:today,hourly:n===1}});
+if(n===1){const td=todayOf();d.report.orders={total:td.orders,sales:td.sales}}return jr(d)},
 '/api/owner/poll':()=>jr({orders:S.orders.filter(o=>o.status==='new').length,bookings:S.bookings.filter(b=>b.status==='new').length,inbox:S.inbox.length,stamp:String(stamp)}),
 '/api/owner/paynow-test':()=>jr({svg:A.paynow}),
 '/api/owner/qr':(q)=>{const n=Math.min(12,Math.max(0,Math.floor(Number(q.get('tables'))||0)));return jr({site:A.site,tables:A.tables.slice(0,n)})},
